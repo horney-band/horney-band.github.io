@@ -2,6 +2,7 @@
   const room = document.querySelector('.room');
   const stage = room.querySelector('.stage');
   const changes = room.querySelector('.changes');
+  const lamp = stage.querySelector('.luz');
   const objects = [...room.querySelectorAll('[data-oraculo-input]')];
   const songs = document.querySelectorAll('#ep li a');
   const tall = matchMedia('(max-aspect-ratio: 157/100)');
@@ -27,10 +28,10 @@
       note: 'Guardei a passagem do meu primeiro show. Na volta a gente perdeu o último ônibus.',
       wide: [734, 356, 228, 196], tall: [484, 410, 224, 214],
     },
-    luz: {
-      title: 'O Olho na parede',
-      note: 'Recortei o Olho no papelão e prendi na luminária. De noite ele toma conta do quarto.',
-      wide: [76, 123, 584], tall: [118, 170, 466],
+    poster: {
+      title: 'O verso do pôster',
+      note: 'Só descobri na mudança que o pôster tinha dois lados. Minha capa favorita passou um ano virada pra parede.',
+      wide: [467, 64, 266], tall: [371, 107, 206],
     },
     foto: {
       title: 'No verso da foto',
@@ -63,7 +64,7 @@
         });
       };
     }
-    patch.src = `${key}${tall.matches ? '-m' : ''}.webp?v=contador`;
+    patch.src = `${key}${tall.matches ? '-m' : ''}.webp?v=poster`;
     changes.replaceChildren(patch);
   }
 
@@ -133,6 +134,10 @@
       fromLink();
     }
   }
+
+  lamp.addEventListener('click', () => {
+    lamp.setAttribute('aria-pressed', lamp.getAttribute('aria-pressed') === 'false');
+  });
 
   objects.forEach(button => button.addEventListener('click', () => {
     history.replaceState(null, '', `#${button.dataset.oraculoInput}`);

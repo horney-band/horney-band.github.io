@@ -8,6 +8,19 @@
   isolation: isolate;
   background: linear-gradient(#241d39, #7c4552 35%, #251528 70%, var(--ink));
 }
+#sacada:not(.pronta) :is(.sacada-cena, .sacada-filme) { visibility: hidden; }
+#sacada.pronta .sacada-espera { display: none; }
+.sacada-espera {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 1em;
+  text-align: center;
+  font: bold 1.125rem/1.35 var(--type);
+  pointer-events: none;
+}
+.sacada-espera button { pointer-events: auto; min-height: 44px; text-decoration: underline; }
 #sacada .sacada-cena {
   position: absolute;
   left: 50%;
@@ -78,6 +91,13 @@
 }
 #sacada .sacada-vizinho[aria-pressed="false"] { background: #2a2147; box-shadow: none; }
 #sacada .sacada-cinzeiro { --x: 943; --y: 420; --w: 62; --h: 54; }
+#sacada .sacada-baseado {
+  position: absolute;
+  width: 90%;
+  left: 5%;
+  top: 40.4%;
+  rotate: -16deg;
+}
 #sacada [data-vazio] :is(.sacada-baseado, .sacada-brilho) { display: none; }
 /* Mesmo lampejo dos objetos do quarto. */
 #sacada .sacada-brilho {
@@ -96,7 +116,6 @@
 }
 #sacada .sacada-gato {
   --x: 1018; --y: 293; --w: 190; --h: 192;
-  background: url(gata.webp) center / contain no-repeat;
   filter: drop-shadow(0 calc(2 * var(--u)) calc(1.5 * var(--u)) #110b2099);
 }
 #sacada .sacada-gato i {
@@ -208,7 +227,7 @@
 @media (prefers-reduced-motion: no-preference) {
   #sacada .sacada-luzes i { animation: sacada-acender 5s ease-in-out infinite; }
   #sacada .sacada-vizinho[aria-pressed="true"] { animation: sacada-tremer 7s steps(1) infinite; }
-  #sacada:not([hidden]) .sacada-cena { animation: aproximar .65s cubic-bezier(.21,.75,.26,1); }
+  #sacada.pronta:not([hidden]) .sacada-cena { animation: aproximar .65s cubic-bezier(.21,.75,.26,1); }
   @keyframes aproximar { from { transform: translate(-48%, -49%) scale(1.09); } }
   #sacada .sacada-brilho { opacity: 0; animation: sacada-lampejo 5s 1.2s infinite; }
   #sacada .sacada-cinzeiro:is(:hover, :focus-visible) .sacada-brilho { opacity: 1; animation: none; }

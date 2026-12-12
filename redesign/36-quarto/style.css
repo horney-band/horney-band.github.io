@@ -103,8 +103,11 @@ header .listen { margin-left: auto; }
     linear-gradient(var(--ink), transparent var(--fy)),
     linear-gradient(0deg, var(--ink), transparent var(--fy));
 }
-.art, .change { position: absolute; pointer-events: none; }
+.art, .azul, .change { position: absolute; pointer-events: none; }
 .art { inset: 0; height: 100%; }
+.azul { left: 6.3333%; top: 19.21875%; width: 48.6667%; opacity: 0; }
+.stage:has(.luz[aria-pressed="true"]) .azul { opacity: 1; }
+.stage:has(.luz[aria-pressed="true"]) .abajur { visibility: hidden; }
 .change { left: var(--x); top: var(--y); width: var(--w); }
 .change[data-key="caderno"] { object-fit: cover; object-position: bottom; }
 
@@ -176,14 +179,16 @@ header .listen { margin-left: auto; }
 .voz { left: 29%; top: 16%; width: 9.5%; height: 21%; }
 .solo { left: 32.5%; top: 41%; width: 7.5%; height: 12%; }
 .retrato.palco { left: 60.8%; top: 16.8%; width: 9.4%; height: 15.4%; }
-.turma { left: 58%; top: 35.8%; width: 9%; height: 7%; }
-.ingresso { left: 43.3%; top: 39.8%; width: 11.5%; height: 7.5%; }
-.fita { left: 52.92%; top: 47.34%; width: 7.5%; height: 7%; }
+.turma { left: 76.15%; top: 30.6%; width: 7.4%; height: 5.3%; }
+.ingresso { left: 41.6%; top: 47.6%; width: 10.5%; height: 6.7%; }
+.fita { left: 85.75%; top: 20.6%; width: 6.5%; height: 6.4%; }
+.poster { left: 39.9%; top: 11.75%; width: 20.1%; height: 35.5%; border-radius: 0; }
 .fita[aria-pressed="true"] { box-shadow: 0 0 17px #ff994d; }
 .olho-poster {
-  left: 43.47%;
-  top: 17.03%;
-  width: 3.04%;
+  z-index: 1;
+  left: 44.34%;
+  top: 13.55%;
+  width: 2.75%;
   aspect-ratio: 1;
   min-width: 0;
   min-height: 0;
@@ -226,7 +231,7 @@ header .listen { margin-left: auto; }
 .spark svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 0 1px #2b0f1d) drop-shadow(0 0 5px #ff9d5c); }
 .tv .spark { left: 67%; top: 88%; }
 .caderno .spark { left: 87%; top: 9%; }
-.luz .spark { left: 55%; top: 70%; }
+.poster .spark { left: 51%; top: 61%; }
 .foto .spark { left: 86%; top: 9%; }
 .spark span {
   position: absolute;
@@ -344,7 +349,7 @@ html:has(.papel[open]) { overflow: hidden; }
   margin: 0;
   filter: drop-shadow(3px 6px 0 #0905138f);
 }
-.papel:not([data-object="luz"]) { left: 4vw; right: auto; }
+.papel:not([data-object="poster"]) { left: 4vw; right: auto; }
 .papel::backdrop { background: #0a05172e; }
 .scrap, .aviso.fala {
   --edge: #ecae74;
@@ -370,12 +375,12 @@ html:has(.papel[open]) { overflow: hidden; }
   flex: none;
   width: 54px;
   aspect-ratio: 36/32;
-  background: url(lembrancas.webp) var(--item, 0%) center / 400% 100%;
+  background: url(lembrancas.webp?v=poster) var(--item, 0%) center / 400% 100%;
   image-rendering: pixelated;
   filter: drop-shadow(2px 3px #090614);
 }
 .papel[data-object="caderno"] { --item: 33.333%; }
-.papel[data-object="luz"] { --item: 66.667%; }
+.papel[data-object="poster"] { --item: 66.667%; }
 .papel[data-object="foto"] { --item: 100%; }
 .back, #copiar, #musica {
   min-height: 44px;
@@ -442,13 +447,15 @@ footer nav { flex-wrap: wrap; }
   .guitarra { left: 86.35%; top: 37.03%; width: 5.42%; height: 46.76%; }
   .tv { left: 60.31%; top: 47.16%; width: 13.65%; height: 15.4%; }
   .notebook { left: 37.81%; top: 47.84%; width: 22.71%; height: 21.08%; }
-  .olho-poster { left: 43.09%; top: 19.18%; width: 2.92%; }
+  .azul { left: 12.29167%; top: 22.97297%; width: 48.54167%; }
+  .poster { left: 39.65%; top: 15.65%; width: 19.4%; height: 23.7%; }
+  .olho-poster { left: 43.92%; top: 16.86%; width: 2.65%; }
   .voz { left: 29.5%; top: 18.5%; width: 9%; height: 14%; }
   .solo { left: 32%; top: 35%; width: 8%; height: 8%; }
   .retrato.palco { left: 59.6%; top: 19%; width: 9%; height: 10%; }
-  .turma { left: 57%; top: 31%; width: 8.8%; height: 5%; }
-  .ingresso { left: 43%; top: 34%; width: 11%; height: 6%; }
-  .fita { left: 57%; top: 37%; width: 7.5%; height: 5.6%; }
+  .turma { left: 74.55%; top: 28.2%; width: 7%; height: 3.5%; }
+  .ingresso { left: 41.25%; top: 39.5%; width: 10.1%; height: 4.6%; }
+  .fita { left: 82.1%; top: 20.5%; width: 7.25%; height: 5.1%; }
   .caderno { left: 51.25%; top: 68.51%; width: 21.56%; height: 14.86%; }
   .luz { left: 23.33%; top: 42.16%; width: 14.38%; height: 24.46%; }
   .foto { left: 69%; top: 19.4%; width: 8.6%; height: 11.6%; }
@@ -504,6 +511,9 @@ footer nav { flex-wrap: wrap; }
   header nav, header .listen { font-size: clamp(.8rem, 2vw, .89rem); }
   .scrap { padding: 14px 16px; }
   .papel, .papel[data-object] { width: min(350px, 52vw); bottom: 2vh; }
+  .room:has(.papel[data-object="poster"][open]) .stage {
+    translate: min(0px, 34vw - min(350px, 52vw)) 0;
+  }
   #lembranca { font-size: .93rem; margin: 0 0 8px; }
   q { font-size: 1.33rem; }
   blockquote { margin-bottom: 10px; }
@@ -515,7 +525,7 @@ footer nav { flex-wrap: wrap; }
   .spark svg { transition: scale .25s cubic-bezier(.3, 1.7, .5, 1), rotate .25s cubic-bezier(.3, 1.7, .5, 1), color .15s; }
   .object:not(.found, :hover, :focus-visible) .spark svg { animation: cintilar 2.8s ease-in-out infinite; }
   .caderno .spark svg { animation-delay: -.7s; }
-  .luz .spark svg { animation-delay: -1.4s; }
+  .poster .spark svg { animation-delay: -1.4s; }
   .foto .spark svg { animation-delay: -2.1s; }
   .spark span { transition: opacity .15s; }
   .cadeado { transition: scale .2s cubic-bezier(.3, 1.7, .5, 1), fill .15s, opacity .3s; }
@@ -528,9 +538,9 @@ footer nav { flex-wrap: wrap; }
   .pro-canto:is(:hover, :focus-visible) svg { animation: none; translate: 3px; }
   .girar svg { animation: deitar 2.4s ease-in-out infinite; }
   .papel[open] .scrap { animation: discover .32s .12s backwards; }
-  .change[data-key="luz"] { animation: switch .32s ease-out; }
+  .azul { transition: opacity .22s ease-out; }
   .change[data-key="tv"] { animation: tune .38s steps(4); }
-  .change[data-key="foto"] { animation: turn .32s ease-out; }
+  .change:is([data-key="foto"], [data-key="poster"]) { animation: turn .32s ease-out; }
   .vapor path { stroke-dasharray: 34 86; animation: subir 4.8s linear infinite; }
   .vapor path + path { animation-delay: -2.6s; animation-duration: 5.7s; }
   .poeira { animation: boiar 14s ease-in-out infinite; }
@@ -555,7 +565,6 @@ footer nav { flex-wrap: wrap; }
   @keyframes acenar { 82%, 100% { translate: 0; } 91% { translate: 4px; } }
   @keyframes deitar { 0%, 30% { rotate: 0deg; } 60%, 100% { rotate: -90deg; } }
   @keyframes discover { from { translate: 0 12px; opacity: 0; } }
-  @keyframes switch { from { opacity: 0; } }
   @keyframes tune { 15%, 50% { filter: brightness(1.5) grayscale(1); } 35% { filter: brightness(.6); } }
   @keyframes turn { from { transform: perspective(300px) rotateY(80deg); } }
 }

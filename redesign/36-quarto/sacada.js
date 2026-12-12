@@ -37,9 +37,6 @@
     <ellipse cx="30" cy="34" rx="25" ry="6.5" fill="#956478" stroke="#ffc68e"/>
     <ellipse cx="30" cy="34" rx="20" ry="4.5" fill="#231930"/>
     <path stroke="#ae8790" stroke-width="2" d="M21 35H26M16 33H19M32 36H37"/>
-    <g class="sacada-baseado">
-      <image href="baseado.webp?v=equilibrio" x="3" y="21" width="54" height="14" transform="rotate(-16 30 28)"/>
-    </g>
   </svg>`;
   // Lâmpadas do varal que cintilam, em pixels da arte.
   const luzes = [[404, 46], [481, 72], [557, 51], [638, 19], [715, 40], [793, 26], [911, 28], [987, 57], [1066, 62], [1141, 44], [1274, 39]];
@@ -47,6 +44,10 @@
   cena.innerHTML = `
     <h2 class="sr">Sacada</h2>
     <button class="sacada-voltar" type="button" data-voltar aria-label="Voltar ao quarto"><span aria-hidden="true">←</span> Quarto</button>
+    <div class="sacada-espera">
+      <p role="status">Abrindo a sacada…</p>
+      <button type="button" hidden>Tentar de novo</button>
+    </div>
     <div class="sacada-filme" role="group" aria-label="OFF! na sacada, pt. 15">
       <div class="sacada-barra">
         <button class="sacada-tocar" type="button" aria-label="Tocar">${icone(icones.tocar)}</button>
@@ -62,8 +63,8 @@
       <div class="sacada-luzes" aria-hidden="true">${luzes.map(([x, y], i) => `<i style="--x:${x};--y:${y};animation-delay:${i * -.7}s"></i>`).join('')}</div>
       <button class="sacada-jornal" type="button" aria-label="Jornal A Verdade">${jornal}</button>
       <button class="sacada-vizinho" type="button" aria-label="Luz do vizinho" aria-pressed="true"></button>
-      <button class="sacada-cinzeiro" type="button" aria-label="Cinzeiro com um baseado enrolado">${cinzeiro}<span class="sacada-brilho"></span></button>
-      <button class="sacada-gato" type="button" aria-label="Gata preta"><i></i><i></i></button>
+      <button class="sacada-cinzeiro" type="button" aria-label="Cinzeiro com um baseado enrolado">${cinzeiro}<img class="sacada-baseado" src="baseado.webp?v=equilibrio" alt=""><span class="sacada-brilho"></span></button>
+      <button class="sacada-gato" type="button" aria-label="Gata preta"><img src="gata.webp" loading="lazy" alt=""><i></i><i></i></button>
     </div>`;
 
   const part = selector => cena.querySelector(selector);
@@ -76,6 +77,10 @@
   const vizinho = part('.sacada-vizinho');
   const cinza = part('.sacada-cinzeiro');
   const gato = part('.sacada-gato');
+  const espera = part('.sacada-espera p');
+  const tentar = part('.sacada-espera button');
+  const imagens = [...cena.querySelectorAll('.sacada-cena img')];
+  let entrada = 0;
 
   const relogio = tempo => `${tempo / 60 | 0}:${String(tempo % 60 | 0).padStart(2, '0')}`;
   const pintar = () => linha.style.setProperty('--p', `${linha.value / linha.max * 100}%`);
@@ -109,12 +114,39 @@
     pintar();
   });
 
-  function entrar() {
+  async function entrar() {
+    const vez = ++entrada;
     if (!video.src) video.src = 'sacada-sol.mp4#t=0.1';
     if (quarto.has('baseado')) esvaziar();
-    // Entrar na sacada é um gesto: já toca com som.
-    toca();
+    if (cena.classList.contains('pronta')) return toca();
+
+    tentar.hidden = true;
+    espera.textContent = 'Abrindo a sacada…';
+    try {
+      await Promise.all(imagens.map(imagem => {
+        imagem.loading = 'eager';
+        return imagem.decode();
+      }));
+    } catch {
+      if (vez !== entrada) return;
+      espera.textContent = 'A sacada não carregou.';
+      tentar.hidden = false;
+      return;
+    }
+    if (vez !== entrada) return;
+    cena.classList.add('pronta');
+    // Paint the entire panorama once before the first frame can play.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (vez === entrada && !document.hidden) toca();
+    }));
   }
+
+  tentar.addEventListener('click', () => {
+    for (const imagem of imagens) {
+      if (imagem.complete && !imagem.naturalWidth) imagem.src = imagem.src;
+    }
+    entrar();
+  });
 
   function esvaziar() {
     cinza.dataset.vazio = '';
@@ -138,7 +170,7 @@
   ]);
 
   gato.addEventListener('click', () => {
-    for (const olho of gato.children) {
+    for (const olho of gato.querySelectorAll('i')) {
       mexer(olho, { transform: ['scaleY(1)', 'scaleY(3)', 'scaleY(1)'], backgroundColor: ['#fffbd3', '#fffbd3', '#ffcc7600'] }, 620);
     }
     miar();
@@ -162,6 +194,10 @@
     quarto.say('Baseado no bolso. Selecione o baseado e clique no pufe.');
   });
 
-  room.addEventListener('troca', event => event.detail === 'sacada' ? entrar() : video.pause());
+  room.addEventListener('troca', event => {
+    if (event.detail === 'sacada') return entrar();
+    entrada++;
+    video.pause();
+  });
   if (room.dataset.scene === 'sacada') entrar();
 })();
