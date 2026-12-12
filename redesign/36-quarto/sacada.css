@@ -1,0 +1,230 @@
+.room[data-scene="sacada"] { height: 100svh; }
+
+/* Um pixel da filmagem é um pixel do panorama (1600 × 540). */
+#sacada {
+  --u: min(100cqh / 540, 100cqw / 320);
+  --barra: 44px;
+  overflow: clip;
+  isolation: isolate;
+  background: linear-gradient(#241d39, #7c4552 35%, #251528 70%, var(--ink));
+}
+#sacada .sacada-cena {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(1600 * var(--u));
+  height: calc(540 * var(--u));
+  transform: translate(-50%, -50%);
+  mask-image: linear-gradient(90deg, transparent, black 7% 93%, transparent);
+}
+#sacada .sacada-arte, #sacada .sacada-varal {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#sacada video {
+  position: absolute;
+  left: calc(620 * var(--u));
+  top: 0;
+  width: calc(360 * var(--u));
+  height: calc(448 * var(--u));
+  cursor: pointer;
+  mask-image: linear-gradient(90deg, transparent, black 1.5% 99%, transparent);
+}
+#sacada .sacada-cena button {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+}
+/* Área de toque de 44px sem tirar o desenho do lugar. */
+#sacada .sacada-cena button::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+#sacada .sacada-cena svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#sacada .sacada-cena button:is(:hover, :focus-visible) svg { filter: brightness(1.18); }
+
+#sacada .sacada-luzes i {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(12 * var(--u));
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(#fff3c4, #ffb66866 35%, #0000 68%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+#sacada .sacada-jornal {
+  --x: 544; --y: 428; --w: 74; --h: 52;
+}
+#sacada .sacada-jornal svg {
+  transform: perspective(calc(95 * var(--u))) rotateX(51deg) rotateZ(-8deg);
+  filter: drop-shadow(0 calc(3 * var(--u)) calc(2 * var(--u)) #180f23ab);
+}
+#sacada .sacada-vizinho {
+  --x: 1028; --y: 248; --w: 5; --h: 7;
+  background: #ffcf7a;
+  box-shadow: 0 0 calc(3 * var(--u)) #ffb668;
+}
+#sacada .sacada-vizinho[aria-pressed="false"] { background: #2a2147; box-shadow: none; }
+#sacada .sacada-cinzeiro { --x: 957; --y: 425; --w: 54; --h: 47; }
+#sacada .sacada-fumaca { opacity: .3; }
+#sacada [data-vazio] :is(.sacada-baseado, .sacada-brilho) { display: none; }
+/* Mesmo lampejo dos objetos do quarto. */
+#sacada .sacada-brilho {
+  position: absolute;
+  left: 55%;
+  top: 54%;
+  width: clamp(9px, 8 * var(--u), 17px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background:
+    linear-gradient(#fffbd3 0 0) 50% / 100% 20% no-repeat,
+    linear-gradient(#fffbd3 0 0) 50% / 20% 100% no-repeat;
+  filter: drop-shadow(0 0 3px #ffb668);
+  opacity: .55;
+  pointer-events: none;
+}
+#sacada .sacada-gato {
+  --x: 1042; --y: 367; --w: 108; --h: 109;
+  background: url(gata.webp) center / contain no-repeat;
+  filter: drop-shadow(0 calc(2 * var(--u)) calc(1.5 * var(--u)) #110b2099);
+}
+#sacada .sacada-gato i {
+  position: absolute;
+  left: 15.3%;
+  top: 25.6%;
+  width: 6.48%;
+  height: 3.67%;
+}
+#sacada .sacada-gato i + i { left: 32.41%; }
+#sacada .sacada-gato:is(:hover, :focus-visible) i { box-shadow: 0 0 calc(4 * var(--u)) var(--u) #ffcc76; }
+
+#sacada .sacada-filme {
+  position: absolute;
+  z-index: 1;
+  bottom: max(0px, 5.4cqh - 22px);
+  left: 50%;
+  width: min(400px, 65cqw);
+  transform: translateX(-50%);
+}
+#sacada .sacada-barra { display: flex; align-items: center; height: var(--barra); filter: drop-shadow(0 2px 2px #0c091b); }
+#sacada .sacada-barra button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 100%;
+  color: var(--paper);
+}
+#sacada .sacada-barra svg { width: 16px; height: 16px; }
+#sacada .sacada-barra button:hover { color: var(--hot); }
+/* Parado, o botão de tocar chama. */
+#sacada .sacada-filme:not([data-tocando]) .sacada-tocar { background: var(--hot); color: var(--ink); }
+#sacada .sacada-filme:not([data-tocando]) .sacada-tocar:hover { background: var(--paper); }
+#sacada .sacada-barra :focus-visible { outline-offset: -5px; box-shadow: none; }
+
+#sacada .sacada-linha {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 100%;
+  margin: 0 4px;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+}
+#sacada .sacada-linha::-webkit-slider-runnable-track {
+  height: 4px;
+  background: linear-gradient(90deg, var(--hot) var(--p, 0%), #ffebc64d 0);
+}
+#sacada .sacada-linha::-webkit-slider-thumb {
+  appearance: none;
+  width: 10px;
+  height: 14px;
+  margin-top: -5px;
+  background: var(--paper);
+}
+#sacada .sacada-linha::-moz-range-track { height: 4px; background: #ffebc64d; }
+#sacada .sacada-linha::-moz-range-progress { height: 4px; background: var(--hot); }
+#sacada .sacada-linha::-moz-range-thumb {
+  width: 10px;
+  height: 14px;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
+}
+
+/* Voltar e a fonte do vídeo, nos cantos de cima. */
+#sacada .sacada-voltar, #sacada .sacada-fonte {
+  position: absolute;
+  z-index: 2;
+  top: clamp(6px, 2cqh, 18px);
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  min-height: 44px;
+  font: bold .8125rem/1 var(--type);
+}
+#sacada .sacada-voltar {
+  left: 4vw;
+  padding: 0 1em 0 .8em;
+  border: 1.5px solid #ffebc673;
+  border-radius: 100px;
+  background: #0c0c19b8;
+}
+#sacada .sacada-voltar:hover { border-color: var(--paper); background: var(--paper); color: var(--ink); }
+#sacada .sacada-fonte { right: 4vw; opacity: .8; text-shadow: 0 1px 3px var(--ink); }
+#sacada .sacada-fonte:hover { color: var(--hot); opacity: 1; }
+
+@media (max-aspect-ratio: 7/5) {
+  #sacada .sacada-jornal { --x: 661; --y: 433; --w: 62; --h: 42; }
+  #sacada .sacada-cinzeiro { --x: 818; }
+  #sacada .sacada-gato { --x: 876; --y: 386; --w: 84; --h: 85; }
+  #sacada .sacada-vizinho { --x: 931; --y: 278; }
+}
+@media (max-aspect-ratio: 16/27) {
+  #sacada .sacada-cena {
+    mask-image: linear-gradient(transparent, black 6% 92%, transparent);
+  }
+  #sacada .sacada-filme { bottom: max(8px, env(safe-area-inset-bottom)); }
+}
+@media (max-height: 540px) {
+  #sacada .sacada-voltar, #sacada .sacada-fonte { top: 4px; }
+  #sacada .sacada-filme { width: 36cqw; }
+}
+.room[data-scene="sacada"] .aviso {
+  inset-inline: 0;
+  bottom: max(56px, 12cqh);
+  max-width: min(34em, 90cqw);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #sacada .sacada-luzes i { animation: sacada-acender 5s ease-in-out infinite; }
+  #sacada .sacada-vizinho[aria-pressed="true"] { animation: sacada-tremer 7s steps(1) infinite; }
+  #sacada .sacada-fumaca { stroke-dasharray: 14 32; animation: sacada-fumaca 3.6s linear infinite; }
+  #sacada:not([hidden]) .sacada-cena { animation: aproximar .65s cubic-bezier(.21,.75,.26,1); }
+  @keyframes aproximar { from { transform: translate(-48%, -49%) scale(1.09); } }
+  #sacada .sacada-brilho { opacity: 0; animation: sacada-lampejo 5s 1.2s infinite; }
+  #sacada .sacada-cinzeiro:is(:hover, :focus-visible) .sacada-brilho { opacity: 1; animation: none; }
+  #sacada .sacada-gato i { animation: sacada-piscar 5.5s steps(1) infinite; }
+  #sacada .sacada-voltar, #sacada .sacada-barra button { transition: background-color .15s, color .15s, border-color .15s; }
+  @keyframes sacada-acender { 0%, 55%, 100% { opacity: 0; } 78% { opacity: .9; } }
+  @keyframes sacada-tremer { 91% { opacity: .55; } 93% { opacity: 1; } }
+  @keyframes sacada-fumaca {
+    from { opacity: 0; stroke-dashoffset: 14; }
+    35%, 58% { opacity: .5; }
+    to { opacity: 0; stroke-dashoffset: -32; }
+  }
+  @keyframes sacada-lampejo { 0%, 14%, 100% { opacity: 0; scale: .3; } 7% { opacity: 1; scale: 1; } }
+  @keyframes sacada-piscar { 0%, 94% { background: #0000; } 95%, 100% { background: #130f22; } }
+}
