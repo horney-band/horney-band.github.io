@@ -26,55 +26,47 @@
     if (swing > mean * .24 || reverse > mean * .24) {
       return {
         title: swing > 0 ? 'Você espera e dispara.' : 'Você corre e espera.',
-        text: 'Duas vozes disputam o mesmo microfone. Uma pede pra ficar. A outra já chamou o carro.',
         track: 1, notes: swing > 0 ? [0, 12, 7, 15, 10] : [12, 3, 10, 0, 7]
       };
     }
     if (Math.max(b, c) > Math.max(a, d) * 1.45 && Math.max(b, c) > mean * 1.35) {
       return {
         title: 'Um silêncio no meio.',
-        text: 'Nesse intervalo cabia o nome de alguém. Aposto que você ouviu.',
         track: 3, notes: [3, 10, 12, 7, 3]
       };
     }
     if (change < -.25) {
       return {
         title: 'Seu pulso acelerou.',
-        text: 'Você já desceu a escada de dois em dois degraus. A briga continua lá em cima.',
         track: 0, notes: [0, 3, 5, 7, 12]
       };
     }
     if (change > .25) {
       return {
         title: 'Você foi tirando o pé.',
-        text: 'Tem dias em que a melhor parte da volta pra casa é ficar no carro até a música acabar.',
         track: 2, notes: [15, 12, 10, 7, 0]
       };
     }
     if (Math.max(a, b, c, d) - Math.min(a, b, c, d) > mean * .4) {
       return {
         title: 'Uma quebra no passo.',
-        text: 'Você ensaiou a frase a noite inteira. Na hora, saiu outra. Era essa.',
         track: 1, notes: [0, 7, 3, 10, 5]
       };
     }
     if (mean < 340) {
       return {
         title: 'Firme e ligeiro.',
-        text: 'O show acabou. No ônibus de volta, seu tênis ainda faz o papel do bumbo.',
         track: 0, notes: [0, 0, 7, 3, 0]
       };
     }
     if (mean > 720) {
       return {
         title: 'Devagar, sem desviar.',
-        text: 'A rua já dormiu. Você ainda sabe de cor o barulho daquela chave no portão.',
         track: 2, notes: [0, 7, 14, 15, 12]
       };
     }
     return {
       title: 'Tudo no mesmo passo.',
-      text: 'Tem gente que você reconhece só pelo jeito de bater na porta. Quem reconheceria o seu?',
       track: 3, notes: [3, 7, 10, 12, 7]
     };
   }
@@ -110,7 +102,7 @@
 
     const track = tracks[reading.track];
     heading.textContent = reading.title;
-    result.querySelector('.leitura').textContent = reading.text;
+    result.querySelector('.leitura q').textContent = versoHorney(track);
     song.href = track.href;
     song.querySelector('span').textContent = 'Ouvir ' + track.querySelector('span').firstChild.textContent.trim();
     song.setAttribute('aria-label', song.textContent.trim() + ' no Spotify');

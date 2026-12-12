@@ -267,6 +267,8 @@ function finish() {
   const heading = result.querySelector('h2');
   heading.textContent = title;
   result.querySelector('p').textContent = text;
+  const trecho = versoHorney(track);
+  result.querySelector('q').textContent = trecho;
   const link = result.querySelector('a');
   link.href = track.href;
   link.querySelector('span').textContent = `Ouvir ${song}`;
@@ -276,5 +278,5 @@ function finish() {
   canvas.tabIndex = -1;
   heading.focus({preventScroll: true});
   canvas.setAttribute('aria-hidden', 'true');
-  reading.textContent = `${title}. ${text} Ouvir ${song} no Spotify.`;
+  reading.textContent = `${title}. ${text} HORNEY, ${song}: ${trecho}.`;
 }

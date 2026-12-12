@@ -23,31 +23,25 @@ const air = [
 const signals = [
   {
     position: 110,
-    phrase: 'A resposta ensaiada',
-    message: 'no chuveiro pode ficar por lá. Deixa a água levar o “desculpa a demora”. Hoje você demorou o tempo certo.',
     wave: [.38, -.17, .48, .28,  .64, .16, .81, -.34,  1.06, -.12, 1.16, .39,  1.3, .2, 1.5, -.1]
   },
   {
     position: 370,
-    phrase: 'A parte que ficou de fora',
-    message: 'da história começa logo depois do seu “mas tudo bem”. Volta duas palavras. É ali que a sua voz muda.',
     wave: [.34, -.08, .42, -.73,  .51, .86, .64, .15,  .74, -.24, .88, -.89,  1, .8, 1.1, .1]
   },
   {
     position: 630,
-    phrase: 'O susto de ouvir um sim',
-    message: 'foi maior do que você esperava. De passagem na mão, ainda está na calçada. Sobe. A mochila vai no colo.',
     wave: [.57, -.94, .68, -.11,  .96, .76, 1.22, .16,  1.3, -.46, 1.55, -.1,  1.6, .2, 1.7, .3]
   },
   {
     position: 890,
-    phrase: 'O último pedaço',
-    message: 'ficou no prato. Ninguém queria pedir a conta. Da próxima vez, diz “fica” em vez de pedir outra sobremesa.',
     wave: [.36, .03, .47, .82,  .67, .66, .8, -.72,  1.04, -.34, 1.24, .91,  1.3, .2, 1.5, .3]
   }
 ];
 
-for (const signal of signals) {
+for (const [i, signal] of signals.entries()) {
+  signal.verse = versoHorney(tracks[i]);
+  signal.phrase = signal.verse.slice(0, signal.verse.lastIndexOf(' '));
   const dot = document.createElement('span');
   dot.className = 'stop';
   dot.style.left = `${signal.position / 10}%`;
@@ -198,11 +192,10 @@ field.addEventListener('pointercancel', event => {
 });
 
 read.addEventListener('click', () => {
-  const signal = signals[selected];
-  const message = `${signal.phrase} ${signal.message}`;
+  const message = signals[selected].verse;
   const track = tracks[selected];
   const title = track.querySelector('span').textContent;
-  result.querySelector('p').textContent = message;
+  result.querySelector('q').textContent = message;
   listen.href = track.href;
   listen.querySelector('span').textContent = title;
   oracle.classList.add('locked');
@@ -210,7 +203,7 @@ read.addEventListener('click', () => {
   result.hidden = false;
   eye.piscar?.();
   listen.focus({ preventScroll: true });
-  announcement.textContent = `${message} Ouça ${title} no Spotify.`;
+  announcement.textContent = `HORNEY, ${title}: ${message}.`;
 });
 
 function reset() {

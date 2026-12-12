@@ -1,78 +1,65 @@
 (() => {
-  const garden = document.querySelector('.jardim');
-  const oracle = garden.querySelector('.oraculo');
-  const eye = garden.querySelector('horney-olho');
-  const graft = garden.querySelector('.enxerto');
-  const choices = garden.querySelector('.flores');
-  const invitation = garden.querySelector('.inicio-leitura');
-  const prompt = garden.querySelector('#convite');
-  const initialPrompt = prompt.textContent;
-  const result = garden.querySelector('[data-oraculo-result]');
-  const heading = result.querySelector('h3');
+  const oracle = document.querySelector('.oraculo');
+  const tape = oracle.querySelector('.fita');
+  const prompt = oracle.querySelector('#convite');
+  const result = oracle.querySelector('[data-oraculo-result]');
   const song = result.querySelector('a');
   const tracks = document.querySelectorAll('.faixas a');
-  const blooms = {
-    hibisco: 'o hibisco', maracuja: 'a flor de maracujá', lirio: 'o lírio', dalia: 'a dália'
-  };
-  const readings = {
-    'hibisco-maracuja': ['Maré vermelha', 'O vermelho furou o azul. Era só um banho de mar, até você ouvir a risada de quem não veio.', 2],
-    'hibisco-lirio': ['Beijo de pólen', 'O hibisco deixou o lírio corado. Tem um “cheguei bem” no seu celular que você ainda lê sorrindo.', 3],
-    'dalia-hibisco': ['Brasa dobrada', 'O hibisco acendeu cada dobra da dália. A discussão acabou faz horas e você ainda ensaia a resposta.', 0],
-    'lirio-maracuja': ['Lua partida', 'As pintas do lírio viraram ilhas no azul. Cada um de vocês lembra de um jeito a mesma madrugada.', 1],
-    'dalia-maracuja': ['Sol de ressaca', 'O azul engoliu o laranja. Você voltou de viagem, mas uma parte sua ainda pula onda de roupa e tudo.', 2],
-    'dalia-lirio': ['Luz de cozinha', 'O lírio acendeu a dália por dentro. Você foi ficando, ficando. Hoje já sabe onde a outra pessoa guarda o café.', 3]
-  };
-  let first;
+  const directions = ['ArrowLeft', 'ArrowUp', 'ArrowDown', 'ArrowRight'];
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  let start;
+  let previous = -1;
 
-  function clearSelection() {
-    first.setAttribute('aria-pressed', 'false');
-    first = null;
-    graft.replaceChildren();
-    delete garden.dataset.fase;
-    prompt.textContent = initialPrompt;
-  }
-
-  choices.addEventListener('click', event => {
-    const flower = event.target.closest('[data-oraculo-input]');
-    if (!flower) return;
-    const bounds = garden.getBoundingClientRect();
-    if (bounds.top < -8) garden.scrollIntoView({ block: 'start', behavior: 'instant' });
-    if (flower === first) {
-      clearSelection();
-      return;
-    }
-    const chosen = flower.dataset.oraculoInput;
-    eye.piscar?.();
-    if (!first) {
-      first = flower;
-      flower.setAttribute('aria-pressed', 'true');
-      garden.dataset.fase = 'escolha';
-      graft.innerHTML = enxertar(chosen);
-      prompt.textContent = `Combine ${blooms[chosen]} com outra flor.`;
-      return;
-    }
-    const base = first.dataset.oraculoInput;
-    const [title, text, index] = readings[[base, chosen].sort().join('-')];
+  function reveal(index) {
+    previous = index;
     const track = tracks[index];
-    graft.innerHTML = enxertar(base, chosen);
-    heading.textContent = title;
-    result.querySelector('p').textContent = text;
+    result.querySelector('q').textContent = versoHorney(track);
     song.href = track.href;
     song.querySelector('span').textContent = 'Ouvir ' + track.querySelector('span').firstChild.textContent.trim();
-    garden.dataset.fase = 'leitura';
-    invitation.hidden = true;
+    tape.hidden = prompt.hidden = true;
     result.hidden = false;
-    heading.focus({ preventScroll: true });
-    choices.inert = true;
-  });
+    result.querySelector('p').focus({ preventScroll: true });
+  }
 
-  result.querySelector('[data-oraculo-reset]').addEventListener('click', () => {
-    const previous = first;
-    clearSelection();
-    choices.inert = false;
-    invitation.hidden = false;
+  function release() {
+    start = null;
+    tape.style.transform = '';
+  }
+
+  tape.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    start = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    tape.setPointerCapture(start.id);
+  });
+  tape.addEventListener('pointermove', event => {
+    if (event.pointerId !== start?.id || !motion.matches) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    tape.style.transform = `translate(${dx * .8}px, ${dy * .8}px) rotate(${dx / 12}deg)`;
+  });
+  tape.addEventListener('pointerup', event => {
+    if (event.pointerId !== start?.id) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    release();
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 14) return;
+    const direction = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 0 : 3) : (dy < 0 ? 1 : 2);
+    reveal(direction);
+  });
+  tape.addEventListener('lostpointercapture', release);
+  tape.addEventListener('keydown', event => {
+    const index = directions.indexOf(event.key);
+    if (index === -1) return;
+    event.preventDefault();
+    reveal(index);
+  });
+  tape.addEventListener('click', () => {
+    if (result.hidden) reveal((previous + 1) % tracks.length);
+  });
+  result.querySelector('button').addEventListener('click', () => {
     result.hidden = true;
-    previous.focus({ preventScroll: true });
+    tape.hidden = prompt.hidden = false;
+    tape.focus({ preventScroll: true });
   });
   oracle.hidden = false;
 })();

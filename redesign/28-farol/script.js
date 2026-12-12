@@ -1,23 +1,19 @@
 const signals = [
   {
     title: 'O telefone',
-    story: 'Um telefone tocou no fundo do mar. Ninguém correu pra atender.',
-    prophecy: 'Uma noite dessas, você vai ler o nome na tela, virar o celular e voltar a dormir.'
+    story: 'Um telefone tocou no fundo do mar. Ninguém correu pra atender.'
   },
   {
     title: 'A chave',
-    story: 'Um mergulhador achou uma chave entre os dentes de um peixe.',
-    prophecy: 'A história que te contaram vai mudar quando você ouvir a outra voz.'
+    story: 'O mergulhador achou a chave. Pra virar na fechadura, precisava de mais um minuto de ar.'
   },
   {
     title: 'O barco de papel',
-    story: 'Uma criança dobrou um mapa até virar barco. A água levou os nomes das ruas.',
-    prophecy: 'Você vai reconhecer seu próximo endereço pelo cheiro de café na escada.'
+    story: 'Um barco de papel atravessou o reflexo da lua. Dois olhos seguiam a travessia.'
   },
   {
     title: 'A garrafa',
-    story: 'Dentro da garrafa, uma carta de duas palavras: “Chegou bem?”',
-    prophecy: 'Você ainda vai guardar uma lista de compras só por causa da letra de alguém.'
+    story: 'Dentro da garrafa, uma carta de duas palavras: “Chegou bem?”'
   }
 ];
 
@@ -108,7 +104,7 @@ function read(index) {
   active = index;
   result.querySelector('#signal-title').textContent = signal.title;
   result.querySelector('#story').textContent = signal.story;
-  result.querySelector('#prophecy q').textContent = signal.prophecy;
+  result.querySelector('#prophecy q').textContent = versoHorney(tracks[index]);
   listen.href = tracks[index].href;
   listen.querySelector('span').textContent = `Ouvir ${tracks[index].querySelector('span').firstChild.textContent.trim()}`;
   hero.classList.add('found');
