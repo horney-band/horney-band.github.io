@@ -63,7 +63,7 @@
         });
       };
     }
-    patch.src = `${key}${tall.matches ? '-m' : ''}.webp?v=porta`;
+    patch.src = `${key}${tall.matches ? '-m' : ''}.webp?v=mesa`;
     changes.replaceChildren(patch);
   }
 
