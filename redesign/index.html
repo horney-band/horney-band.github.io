@@ -18,16 +18,22 @@
   header img { width: clamp(104px, 10vw, 144px); height: auto; }
   nav { display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 13px; }
   nav a { color: var(--fg); padding: 12px 0; text-underline-offset: 5px; }
-  nav a:hover, nav a:focus-visible { color: var(--y); }
+  nav a[aria-current], nav a:hover, nav a:focus-visible { color: var(--y); }
+  nav a[aria-current] { text-decoration-thickness: 2px; }
+  @media (max-width: 560px) {
+    header { gap: 6px; }
+    nav { width: 100%; justify-content: space-between; gap: 4px; font-size: 12px; }
+  }
   .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
   .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; background: currentColor; vertical-align: -1px; }
   .mild { color: #7fd1a8; } .bold { color: var(--y); } .wild { color: #ff4d6d; } .r2 { color: #ff2bd6; }
-  section > h1 { font: 400 clamp(28px, 4vw, 44px)/1 Anton, Impact, sans-serif; letter-spacing: .02em; text-transform: uppercase; padding: 28px clamp(16px, 4vw, 48px) 6px; }
+  section > h1 { font: 400 clamp(28px, 4vw, 44px)/1 Anton, Impact, sans-serif; letter-spacing: .02em; text-transform: uppercase; padding: 28px clamp(16px, 4vw, 48px) 6px; scroll-margin-top: 10rem; }
   section > p { color: var(--muted); padding: 0 clamp(16px, 4vw, 48px) 20px; max-width: 80ch; font-size: 13px; }
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border-block: 1px solid var(--line); }
   @media (max-width: 1023px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 659px) { .grid { grid-template-columns: 1fr; } }
   .r3 { color: #95d8ff; }
+  .r4 { color: #b1dec2; }
   a.card { display: grid; grid-template-rows: auto 1fr; background: var(--bg); color: inherit; text-decoration: none; position: relative; overflow: hidden; }
   .thumb { aspect-ratio: 16 / 10; background: #151412 url("assets/eye.png") center / 30% no-repeat; overflow: hidden; }
   .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .35s ease-out; }
@@ -49,23 +55,29 @@
 <header>
   <img src="assets/logo-wordmark.png" alt="HORNEY" width="1200" height="519" />
   <nav aria-label="Rodadas de redesign">
+    <a href="#r4-title">Rodada 4</a>
     <a href="#r3-title">Rodada 3</a>
     <a href="#r2-title">Rodada 2</a>
     <a href="#r1-title">Rodada 1</a>
   </nav>
 </header>
 <main>
-  <section aria-labelledby="r3-title">
+  <section aria-labelledby="r4-title">
+    <h1 id="r4-title">Rodada 4 — 6 propostas</h1>
+    <p>O Olho acompanha seus movimentos. O que ele vê no seu traço, no seu ritmo ou nas palavras que você escolhe?</p>
+    <div class="grid" id="grid-r4"></div>
+  </section>
+  <section aria-labelledby="r3-title" hidden>
     <h1 id="r3-title">Rodada 3 — 6 propostas</h1>
     <p>Seis jeitos de ouvir ANTI-RASO e tirar uma carta de tarô com o Olho.</p>
     <div class="grid" id="grid-r3"></div>
   </section>
-  <section aria-labelledby="r2-title">
+  <section aria-labelledby="r2-title" hidden>
     <h1 id="r2-title">Rodada 2 — 6 propostas</h1>
     <p>Orkut, desktop, TV e o Olho como oráculo. Os recados ficam salvos no seu navegador.</p>
     <div class="grid" id="grid-r2"></div>
   </section>
-  <section aria-labelledby="r1-title">
+  <section aria-labelledby="r1-title" hidden>
     <h1 id="r1-title">Rodada 1 — 12 propostas</h1>
     <p class="legend"><span class="mild">Mild — redesign, mesma estrutura</span><span class="bold">Bold — nova narrativa</span><span class="wild">Wild — outra forma de experiência</span></p>
     <div class="grid" id="grid"></div>
@@ -73,6 +85,14 @@
 </main>
 <footer>Conteúdo: ANTI-RASO (2026), OFF!, MERGULHAR, Four Rooms for Four Fools · <a href="https://www.instagram.com/horney.band/">@horney.band</a> · <a href="../">site atual</a></footer>
 <script>
+  const round4 = [
+    ["25-rastro", "Rastro", "Desenho", "Trace uma linha. O Olho lê as voltas do seu gesto e transforma a tinta em uma imagem."],
+    ["26-pulso", "Pulso", "Ritmo", "Bata um ritmo no Olho. Escute o que ele devolve no seu tempo."],
+    ["27-entrelinhas", "Entrelinhas", "Poesia", "Escolha palavras em um poema. O Olho risca o resto e escreve de volta."],
+    ["28-farol", "Farol", "Exploração", "Varra o mar com o facho do farol. Cada sinal na água guarda uma história."],
+    ["29-sintonia", "Sintonia", "Frequência", "Ajuste as ondas até encontrar uma mensagem no meio da interferência."],
+    ["30-jardim", "Jardim", "Botânica", "Combine duas plantas e veja o que nasce dessa escolha."],
+  ];
   const round3 = [
     ["19-palco", "Palco", "Ao vivo", "A vista do palco abre o site. O Olho lê sua carta sob os refletores."],
     ["20-margem", "Margem", "Editorial", "Fotografia em preto e branco, papel claro e uma leitura à margem."],
@@ -114,9 +134,30 @@
       grid.append(a);
     }
   };
-  render(document.getElementById("grid-r3"), round3, "r3");
-  render(document.getElementById("grid-r2"), round2, "r2");
-  render(document.getElementById("grid"), round1);
+  const rounds = {
+    "#r4-title": [round4, "r4"],
+    "#r3-title": [round3, "r3"],
+    "#r2-title": [round2, "r2"],
+    "#r1-title": [round1],
+  };
+  const links = Array.from(document.querySelectorAll("nav a"));
+  function selectRound() {
+    const active = links.find(link => link.hash === location.hash) || links[0];
+    for (const link of links) {
+      const section = document.querySelector(link.hash).closest("section");
+      section.hidden = link !== active;
+      if (section.hidden) {
+        link.removeAttribute("aria-current");
+        continue;
+      }
+      link.setAttribute("aria-current", "page");
+      const grid = section.querySelector(".grid");
+      if (!grid.childElementCount) render(grid, ...rounds[link.hash]);
+      document.title = `HORNEY — redesign · ${link.textContent}`;
+    }
+  }
+  window.addEventListener("hashchange", selectRound);
+  selectRound();
 </script>
 </body>
 </html>

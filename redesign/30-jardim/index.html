@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1c102c">
+  <meta name="description" content="HORNEY, rock alternativo de Joinville. Ouça ANTI-RASO, conheça a banda e escolha duas flores no Jardim do Olho.">
+  <title>HORNEY — ANTI-RASO</title>
+  <link rel="icon" href="../assets/eye-tight.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="../assets/olho.js" defer></script>
+  <script src="gravuras.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <svg class="matrizes" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs id="gravuras">
+      <path id="tocar" d="M3 1Q4 .4 5 1L18 9Q20 10 18 11L5 19Q3 20 3 18Z" fill="currentColor"/>
+      <path id="seta" d="M1 19L20 2M5 3Q15 4 21 1Q18 9 19 17" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path id="brilho" d="M0-13Q.9-1.5 8 0Q1 1.8 0 13Q-1 1.6-8 0Q-1.2-2 0-13" fill="currentColor"/>
+    </defs>
+  </svg>
+  <main>
+    <section class="jardim" id="inicio" aria-labelledby="nome">
+      <div class="mata" aria-hidden="true">
+        <svg class="oeste" viewBox="0 0 600 1100" preserveAspectRatio="none"></svg>
+        <svg class="leste" viewBox="0 0 600 1100" preserveAspectRatio="none"></svg>
+      </div>
+      <nav class="sumario" aria-label="Principal">
+        <a href="#musica">Música</a>
+        <a href="#banda">A banda</a>
+        <a href="#videos">Vídeos</a>
+        <a href="#redes">Redes</a>
+      </nav>
+      <h1 id="nome">
+        <svg viewBox="0 0 1000 245" role="img" aria-label="HORNEY" fill="currentColor">
+          <path d="M5 19C24 22 66 22 92 17L92 23C79 25 71 29 71 43L69 109C91 111 117 94 143 101L143 45C143 30 139 26 122 23L122 17C146 21 176 22 204 18V24C185 28 179 33 179 52L175 167C175 191 179 198 196 200L196 206C167 203 139 202 113 206L113 200C135 198 140 193 140 173L143 115C122 103 94 124 69 119L67 178C67 209 44 233 3 231V226C22 222 32 208 32 179L35 50Q36 25 5 25Z"/>
+          <path fill-rule="evenodd" d="M284 14C344 14 369 64 366 115C363 166 330 210 277 210C224 210 194 169 197 114C200 55 236 14 284 14ZM284 22C254 22 237 60 235 115C234 170 246 202 278 202C309 202 326 166 328 112C330 58 316 22 284 22Z"/>
+          <path fill-rule="evenodd" d="M371 19C405 22 435 17 458 17C502 17 528 32 527 66C526 94 500 112 466 114C523 126 493 217 558 230L557 236C452 239 490 119 440 119H432L430 179Q430 199 456 200V206C431 204 395 204 368 206V200Q393 198 393 178L397 49Q397 26 371 25ZM432 109C469 111 490 101 490 65C490 35 475 22 434 26Z"/>
+          <path d="M535 19C552 20 571 21 591 19L675 151L677 55C677 30 671 26 648 24L648 18Q678 22 709 18L709 24C691 27 688 33 688 54L684 210H674L564 43L562 168C562 191 566 198 591 200L591 206Q558 203 531 206V200Q551 196 551 170L554 47Q554 27 535 25Z"/>
+          <path d="M712 19Q767 22 835 17L840 69H835C824 30 803 26 774 28L772 105C807 106 813 102 820 76H825L823 144H818Q813 113 772 114L770 182Q769 199 784 198C821 198 832 179 845 146H851L841 206Q798 203 705 206V200Q732 199 733 178L736 46Q736 27 712 25Z"/>
+          <path d="M845 18Q889 22 925 18V24C905 25 904 34 910 48L941 111C955 84 970 57 969 39C968 29 963 25 950 24V18Q979 21 999 18V24C990 27 985 33 979 50L945 122L944 177C943 205 951 221 977 226L976 232C931 232 906 212 907 175L908 131L864 43Q855 26 845 24Z"/>
+        </svg>
+      </h1>
+      <a class="ouvir disco" href="https://open.spotify.com/album/7EM81z5ydGQq04ZbkIE5aS"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#tocar"/></svg>Ouvir ANTI-RASO</a>
+      <div class="oraculo" role="group" aria-label="Jardim do Olho" aria-describedby="convite" hidden>
+        <div class="centro" aria-hidden="true">
+          <svg class="halo" viewBox="-160 -160 320 320"></svg>
+          <svg class="enxerto" viewBox="-170 -170 340 340"></svg>
+          <horney-olho aria-hidden="true"></horney-olho>
+        </div>
+        <div class="flores">
+          <button type="button" data-oraculo-input="hibisco" aria-label="Hibisco vermelho" aria-pressed="false"></button>
+          <button type="button" data-oraculo-input="maracuja" aria-label="Flor de maracujá azul" aria-pressed="false"></button>
+          <button type="button" data-oraculo-input="lirio" aria-label="Lírio amarelo" aria-pressed="false"></button>
+          <button type="button" data-oraculo-input="dalia" aria-label="Dália laranja" aria-pressed="false"></button>
+        </div>
+        <div class="legenda" aria-live="polite" aria-atomic="true">
+          <div class="inicio-leitura">
+            <h2 id="titulo-jardim">Jardim <i>do Olho</i></h2>
+            <p id="convite">Escolha duas flores e descubra sua música.</p>
+          </div>
+          <div data-oraculo-result hidden>
+            <h3 tabindex="-1"></h3>
+            <p></p>
+            <div class="acoes">
+              <a class="ouvir faixa"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#tocar"/></svg><span></span></a>
+              <button type="button" data-oraculo-reset>De novo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="musica" class="papel" aria-labelledby="ep">
+      <div class="miolo album">
+        <img class="capa" src="../assets/cover-anti-raso.jpg" width="640" height="640" loading="lazy" alt="Capa de ANTI-RASO: uma porta aberta no mar sob um céu cortado por raios.">
+        <div>
+          <p class="rubrica">EP <span>·</span> <time datetime="2026-07-30">30.07.2026</time></p>
+          <h2 id="ep">ANTI-RASO</h2>
+          <ol class="faixas" aria-label="Ouvir no Spotify">
+            <li><a href="https://open.spotify.com/track/7KteAUfbNB4CtxnbMudBad"><span>OFF!</span><time datetime="PT3M19S">3:19</time><svg viewBox="0 0 22 22" aria-hidden="true"><use href="#seta"/></svg></a></li>
+            <li><a href="https://open.spotify.com/track/3SYpLwh1ChHyNEOn5TNOWy"><span>QUEBRA-CABEÇA <i>com Dani Buarque</i></span><time datetime="PT4M20S">4:20</time><svg viewBox="0 0 22 22" aria-hidden="true"><use href="#seta"/></svg></a></li>
+            <li><a href="https://open.spotify.com/track/0aJtgSakI5r87CfAqNdDXP"><span>MERGULHAR</span><time datetime="PT3M45S">3:45</time><svg viewBox="0 0 22 22" aria-hidden="true"><use href="#seta"/></svg></a></li>
+            <li><a href="https://open.spotify.com/track/2p5r9m60eSDxMGey8GRubR"><span>ROMÂNTICA</span><time datetime="PT2M28S">2:28</time><svg viewBox="0 0 22 22" aria-hidden="true"><use href="#seta"/></svg></a></li>
+          </ol>
+          <a class="spotify" href="https://open.spotify.com/album/7EM81z5ydGQq04ZbkIE5aS">Ouvir o EP no Spotify</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="banda" aria-labelledby="titulo-banda">
+      <div class="miolo banda">
+        <div>
+          <h2 class="rubrica" id="titulo-banda">A banda</h2>
+          <blockquote>“ANTI-RASO significa mergulhar fundo nas coisas. <i>É se recusar a viver apenas na superfície.</i>”</blockquote>
+          <p class="assinatura">Duda Maiolini, voz e letras</p>
+        </div>
+        <div class="bio">
+          <p>A HORNEY é uma banda de rock alternativo de Joinville, em Santa Catarina. Duda Maiolini e Rafa Bello assinam as composições do quarteto.</p>
+          <p>O primeiro EP, <i lang="en">Four Rooms for Four Fools</i>, saiu em 2022. Em <i>ANTI-RASO</i>, de 2026, Dani Buarque divide o microfone com Duda em “Quebra-Cabeça”.</p>
+        </div>
+        <img loading="lazy" src="../assets/live-crowd.jpg" width="1366" height="768" alt="De costas para a câmera, Duda canta diante do público da HORNEY.">
+        <section id="videos" aria-labelledby="titulo-videos">
+          <h3 class="rubrica" id="titulo-videos">No YouTube</h3>
+          <a href="https://www.youtube.com/watch?v=9uP1P11at9M"><span lang="en">Fool’s Game</span> <i>Clipe oficial</i><svg viewBox="0 0 22 22" aria-hidden="true"><use href="#seta"/></svg></a>
+          <a href="https://www.youtube.com/watch?v=V9Rpgtc2vTs"><span>HORNEY ao vivo</span> <time datetime="PT38S">0:38</time><svg viewBox="0 0 22 22" aria-hidden="true"><use href="#seta"/></svg></a>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="miolo" id="redes">
+    <a href="#inicio" aria-label="HORNEY, voltar ao início">HORNEY</a>
+    <nav aria-label="Redes da HORNEY">
+      <a href="https://www.instagram.com/horney.band/">Instagram</a>
+      <a href="https://www.tiktok.com/@horney.band">TikTok</a>
+      <a href="https://www.youtube.com/@bandaHorney">YouTube</a>
+      <a href="https://open.spotify.com/artist/5zJVmieIGGEeOKbIrXmhZi">Spotify</a>
+    </nav>
+  </footer>
+</body>
+</html>
