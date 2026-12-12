@@ -130,9 +130,9 @@ header .listen { margin-left: auto; }
   width: 16%;
 }
 .tubo {
-  left: 75%;
-  top: 52%;
-  width: 21%;
+  left: 67.6%;
+  top: 52.8%;
+  width: 18%;
   background: radial-gradient(closest-side, #8fefff24, transparent);
 }
 .room:has(.papel[open]) :is(.abajur, .tubo) { visibility: hidden; }
@@ -163,11 +163,11 @@ header .listen { margin-left: auto; }
 :where(.stage) button:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; box-shadow: none; }
 .porta { left: 3%; top: 9%; width: 18.83%; height: 67%; }
 .porta::after { content: none; }
-.guitarra { left: 89.66%; top: 37.65%; width: 4.34%; height: 57%; min-width: 0; }
+.guitarra { left: 88.25%; top: 34.06%; width: 4.34%; height: 55.3%; min-width: 0; }
 .guitarra::after { inset: 42% -80% 0; border-radius: 30%; pointer-events: auto; }
-.tv { left: 67.5%; top: 37.2%; width: 18.83%; height: 31.25%; }
+.tv { left: 61.5%; top: 41.09%; width: 15.6%; height: 25.31%; }
 .notebook { left: 38.83%; top: 55.31%; width: 22.33%; height: 29.84%; }
-.caderno { left: 63%; top: 70.31%; width: 17.67%; height: 14.84%; }
+.caderno { left: 61.83%; top: 70.31%; width: 17.67%; height: 14.84%; }
 .luz { left: 18.5%; top: 40%; width: 13.5%; height: 32.66%; }
 .foto { left: 70.42%; top: 14.69%; width: 9%; height: 19.69%; }
 .fone { left: 24.08%; top: 72.5%; width: 12.33%; height: 14%; }
@@ -178,7 +178,7 @@ header .listen { margin-left: auto; }
 .retrato.palco { left: 60.8%; top: 16.8%; width: 9.4%; height: 15.4%; }
 .turma { left: 58%; top: 35.8%; width: 9%; height: 7%; }
 .ingresso { left: 43.3%; top: 39.8%; width: 11.5%; height: 7.5%; }
-.fita { left: 58%; top: 45%; width: 7.5%; height: 7%; }
+.fita { left: 52.92%; top: 47.34%; width: 7.5%; height: 7%; }
 .fita[aria-pressed="true"] { box-shadow: 0 0 17px #ff994d; }
 .olho-poster {
   left: 43.47%;
@@ -434,13 +434,13 @@ footer nav { flex-wrap: wrap; }
 /* The 960×740 painting takes over below 1.57:1, where the wide one would lose an object. */
 @media (max-aspect-ratio: 157/100) {
   .room { --a: 1.2973; --l: .045; --r: .965; --t: .13; --b: .9135; }
-  .vapor { left: 45.3%; bottom: 29%; }
+  .vapor { left: 43%; bottom: 29%; }
   .abajur { left: 34.3%; top: 50%; }
-  .tubo { left: 68.5%; top: 53.6%; }
+  .tubo { left: 65.1%; top: 54.32%; width: 16%; }
   .porta { left: 6%; top: 9%; width: 19.5%; height: 67%; }
   .cadeado { left: 12.5%; top: 55.95%; }
-  .guitarra { left: 86.15%; top: 43.51%; width: 5.42%; height: 49.2%; }
-  .tv { left: 61.67%; top: 43.51%; width: 19.17%; height: 22.16%; }
+  .guitarra { left: 86.35%; top: 37.03%; width: 5.42%; height: 46.76%; }
+  .tv { left: 60.31%; top: 47.16%; width: 13.65%; height: 15.4%; }
   .notebook { left: 37.81%; top: 47.84%; width: 22.71%; height: 21.08%; }
   .olho-poster { left: 43.09%; top: 19.18%; width: 2.92%; }
   .voz { left: 29.5%; top: 18.5%; width: 9%; height: 14%; }
@@ -449,7 +449,7 @@ footer nav { flex-wrap: wrap; }
   .turma { left: 57%; top: 31%; width: 8.8%; height: 5%; }
   .ingresso { left: 43%; top: 34%; width: 11%; height: 6%; }
   .fita { left: 57%; top: 37%; width: 7.5%; height: 5.6%; }
-  .caderno { left: 53.75%; top: 68.51%; width: 21.56%; height: 14.86%; }
+  .caderno { left: 51.25%; top: 68.51%; width: 21.56%; height: 14.86%; }
   .luz { left: 23.33%; top: 42.16%; width: 14.38%; height: 24.46%; }
   .foto { left: 69%; top: 19.4%; width: 8.6%; height: 11.6%; }
   .fone { left: 25.94%; top: 69.73%; width: 15%; height: 12.3%; }

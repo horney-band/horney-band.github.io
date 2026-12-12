@@ -38,7 +38,7 @@
     <ellipse cx="30" cy="34" rx="20" ry="4.5" fill="#231930"/>
     <path stroke="#ae8790" stroke-width="2" d="M21 35H26M16 33H19M32 36H37"/>
     <g class="sacada-baseado">
-      <image href="baseado.webp" x="1" y="21" width="57" height="15" transform="rotate(-16 30 28)"/>
+      <image href="baseado.webp?v=equilibrio" x="3" y="21" width="54" height="14" transform="rotate(-16 30 28)"/>
     </g>
   </svg>`;
   // Lâmpadas do varal que cintilam, em pixels da arte.

@@ -16,7 +16,7 @@
   function illustration(name) {
     const image = new Image();
     image.alt = '';
-    image.src = `${name}.webp`;
+    image.src = `${name}.webp?v=equilibrio`;
     return image;
   }
 
@@ -295,7 +295,7 @@
       if (!use('chave')) {
         tone(92, .09, 'square', .05);
         tone(80, .12, 'square', .05, .11);
-        say('a porta pra sacada está trancada. encontre a chave.');
+        say('A porta pra sacada está trancada. Encontre a chave.');
         return;
       }
       door.classList.add('destrancada');

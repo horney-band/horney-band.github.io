@@ -20,12 +20,12 @@
     tv: {
       title: 'Fita gravada por cima',
       note: 'Esperei três horas pelo clipe. Gravei em cima do último capítulo da novela da mãe.',
-      wide: [726, 152, 384], tall: [504, 220, 364],
+      wide: [640, 152, 384], tall: [447, 220, 364],
     },
     caderno: {
       title: 'Passagem de ônibus',
       note: 'Guardei a passagem do meu primeiro show. Na volta a gente perdeu o último ônibus.',
-      wide: [748, 356, 228, 196], tall: [508, 410, 224, 214],
+      wide: [734, 356, 228, 196], tall: [484, 410, 224, 214],
     },
     luz: {
       title: 'O Olho na parede',
@@ -63,7 +63,7 @@
         });
       };
     }
-    patch.src = `${key}${tall.matches ? '-m' : ''}.webp?v=mesa`;
+    patch.src = `${key}${tall.matches ? '-m' : ''}.webp?v=equilibrio`;
     changes.replaceChildren(patch);
   }
 

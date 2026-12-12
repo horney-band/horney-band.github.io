@@ -92,19 +92,25 @@
 }
 @keyframes calar { to { opacity: 0; } }
 
-/* On small stages, feedback takes the prompt's place beside the pocket. */
+/* Keep the headphones and key visible while the caption replaces the prompt. */
+.bolso:not(:empty) + .aviso { --pocket-width: 54px; }
+.room[data-scene="quarto"]:has(.aviso.fala) .prompt { opacity: 0; }
+.room[data-scene="quarto"] .aviso {
+  inset-inline: calc(4vw + var(--pocket-width, 0px)) 4vw;
+  bottom: max(9px, var(--chao));
+  max-width: min(36em, 92vw - var(--pocket-width, 0px));
+  padding: .5em .7em;
+  font-size: clamp(1.0625rem, 1.7vw, 1.5rem);
+}
 @media (max-width: 765px), (max-height: 600px), (max-aspect-ratio: 6/5) {
-  .room[data-scene="quarto"]:has(.aviso.fala) .prompt { opacity: 0; }
   .room[data-scene="quarto"] .bolso { bottom: max(4px, 3cqh - 14px); }
-  .room[data-scene="quarto"] .aviso { bottom: max(4px, 3cqh - 6px); }
-  .room:not([data-scene="canto"]) .aviso {
+  .room:where([data-scene="sacada"]) .aviso {
     inset-inline: auto 4vw;
     max-width: min(34em, 92vw - var(--pocket-width, 0px));
     padding: .5em .7em;
     font-size: .8125rem;
     line-height: 1.2;
   }
-  .bolso:not(:empty) + .aviso { --pocket-width: 54px; }
 }
 @media (max-aspect-ratio: 6/5) {
   .room[data-scene="sacada"] .aviso { bottom: 4px; }

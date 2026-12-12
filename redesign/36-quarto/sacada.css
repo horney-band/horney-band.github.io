@@ -77,7 +77,7 @@
   box-shadow: 0 0 calc(3 * var(--u)) #ffb668;
 }
 #sacada .sacada-vizinho[aria-pressed="false"] { background: #2a2147; box-shadow: none; }
-#sacada .sacada-cinzeiro { --x: 940; --y: 407; --w: 80; --h: 70; }
+#sacada .sacada-cinzeiro { --x: 943; --y: 420; --w: 62; --h: 54; }
 #sacada [data-vazio] :is(.sacada-baseado, .sacada-brilho) { display: none; }
 /* Mesmo lampejo dos objetos do quarto. */
 #sacada .sacada-brilho {
@@ -95,7 +95,7 @@
   pointer-events: none;
 }
 #sacada .sacada-gato {
-  --x: 1042; --y: 367; --w: 108; --h: 109;
+  --x: 1018; --y: 293; --w: 190; --h: 192;
   background: url(gata.webp) center / contain no-repeat;
   filter: drop-shadow(0 calc(2 * var(--u)) calc(1.5 * var(--u)) #110b2099);
 }
@@ -186,10 +186,10 @@
 #sacada .sacada-fonte { right: 4vw; opacity: .8; text-shadow: 0 1px 3px var(--ink); }
 #sacada .sacada-fonte:hover { color: var(--hot); opacity: 1; }
 
-@media (max-aspect-ratio: 7/5) {
+@media (max-aspect-ratio: 8/5) {
   #sacada .sacada-jornal { --x: 661; --y: 433; --w: 62; --h: 42; }
-  #sacada .sacada-cinzeiro { --x: 794; }
-  #sacada .sacada-gato { --x: 876; --y: 386; --w: 84; --h: 85; }
+  #sacada .sacada-cinzeiro { --x: 791; }
+  #sacada .sacada-gato { --x: 866; --y: 311; --w: 170; --h: 172; }
   #sacada .sacada-vizinho { --x: 931; --y: 278; }
 }
 @media (max-aspect-ratio: 16/27) {
@@ -203,9 +203,7 @@
   #sacada .sacada-filme { width: 36cqw; }
 }
 .room[data-scene="sacada"] .aviso {
-  inset-inline: 0;
   bottom: max(56px, 12cqh);
-  max-width: min(34em, 90cqw);
 }
 @media (prefers-reduced-motion: no-preference) {
   #sacada .sacada-luzes i { animation: sacada-acender 5s ease-in-out infinite; }
