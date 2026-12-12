@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" fill="#912f22">
+  <defs>
+    <path id="ray" d="M100 90 99.35-35h1.3z"/>
+    <g id="fan">
+      <use href="#ray"/>
+      <use href="#ray" transform="rotate(5 100 150)"/>
+      <use href="#ray" transform="rotate(10 100 150)"/>
+      <use href="#ray" transform="rotate(15 100 150)"/>
+      <use href="#ray" transform="rotate(20 100 150)"/>
+      <use href="#ray" transform="rotate(25 100 150)"/>
+    </g>
+    <g id="quarter">
+      <use href="#fan"/>
+      <use href="#fan" transform="rotate(30 100 150)"/>
+      <use href="#fan" transform="rotate(60 100 150)"/>
+    </g>
+  </defs>
+  <use href="#quarter"/>
+  <use href="#quarter" transform="rotate(90 100 150)"/>
+  <use href="#quarter" transform="rotate(180 100 150)"/>
+  <use href="#quarter" transform="rotate(270 100 150)"/>
+  <g fill="none" stroke="#912f22">
+    <circle cx="100" cy="150" r="64"/>
+    <circle cx="100" cy="150" r="60" stroke-width=".6"/>
+    <path d="M0 36A36 36 0 0 0 36 0M0 264a36 36 0 0 1 36 36m128 0a36 36 0 0 1 36-36M164 0a36 36 0 0 0 36 36"/>
+  </g>
+</svg>

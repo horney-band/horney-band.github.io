@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-320 -175 640 350" fill="none">
+  <defs>
+    <linearGradient id="ouro" x1="0" y1="0" x2="1" y2=".15">
+      <stop stop-color="#a17a4c"/><stop offset=".32" stop-color="#ead3a4"/>
+      <stop offset=".55" stop-color="#fff3d2"/><stop offset="1" stop-color="#b58956"/>
+    </linearGradient>
+    <radialGradient id="marfim" cx=".5" cy=".58" r=".52">
+      <stop stop-color="#fff8df"/><stop offset=".64" stop-color="#f3deb2"/>
+      <stop offset=".84" stop-color="#c29f6b"/><stop offset="1" stop-color="#856441"/>
+    </radialGradient>
+    <radialGradient id="iris">
+      <stop offset=".4" stop-color="#211e22"/><stop offset=".56" stop-color="#927345"/>
+      <stop offset=".68" stop-color="#40352b"/><stop offset=".91" stop-color="#161727"/><stop offset="1" stop-color="#080916"/>
+    </radialGradient>
+    <pattern id="risco" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(27)">
+      <path stroke="#171421" stroke-width="1.3" d="M1 0V5"/>
+    </pattern>
+    <path id="abertura" d="M-280 9C-194-40-131-118-8-119 123-120 203-33 282 6 193 48 124 113 7 115-121 117-193 49-280 9Z"/>
+    <clipPath id="recorte"><use href="#abertura"/></clipPath>
+    <g id="palpebra" stroke-width="1.4">
+      <path d="M-288 7C-218-18-137-98 1-99M-284 7C-216-14-132-90 1-91M-281 8C-214-10-136-79 1-82M-280 9C-213-6-144-69 1-72M-277 10C-206 0-130-60 1-62M-273 11C-204 7-141-51 1-51M-271 12C-209 14-135-42 1-39M-270 14C-209 20-133-27 1-23M-267 16C-205 26-136-11 1-6M-263 18C-198 34-127 6 1 8M-261 19C-192 43-130 21 1 24M-256 22C-183 52-127 39 1 41M-248 26C-173 61-118 55 1 56M-256 24C-177 68-115 71 1 71M-265 19C-168 75-103 84 1 85M-278 13C-181 72-96 97 1 97M-276 12C-185 73-95 108 1 107"/>
+      <path stroke-width="2.8" d="M-277 8C-188-37-113-111 1-109M-266 17C-176 69-99 114 1 112"/>
+      <path stroke-width=".9" d="M-253-9Q-252 14-236 33M-247-15Q-246 15-229 37M-240-19Q-239 13-219 42M-233-23Q-231 18-210 46M-226-27Q-226 12-201 50M-218-34Q-217 12-196 58M-210-37Q-208 19-184 62M-200-45Q-199 17-174 71M-189-51Q-189 17-164 73M-177-61Q-181 23-152 82M-164-66Q-177 19-139 88M-153-77Q-166 26-128 91M-143-81Q-156 27-120 98"/>
+    </g>
+    <g id="raio">
+      <path fill="#edd19a" d="M-1-70-2-85 0-112-1-129 2-111 1-88ZM6-74 4-83 6-107 9-123 8-106 9-99ZM14-72 14-86 21-110 19-93 23-105ZM22-69 22-83 31-118 26-89Z"/>
+      <path stroke="#a88956" stroke-width="1.2" d="M-3-83-4-99-2-126M3-85 3-112 5-134M10-78 12-101 17-133M11-79 17-104 21-119M16-68 22-93 26-104M20-77 23-98 30-130M25-83 30-103"/>
+      <path stroke="#100e1a" stroke-width="1.8" d="M3-68 0-87 4-108M7-69 10-87 9-91 11-105M12-73 15-91 20-107M17-70 21-86 20-92M24-77 30-102"/>
+      <path stroke="#ffe4a6" stroke-width="1.2" d="M0-80 1-92M8-79 6-97M12-84 14-96M18-84 23-105M11-108 12-115M29-111 34-131"/>
+      <path stroke="#e5ca90" stroke-width="1.5" d="M1-119v-4M5-126v-3M17-112l3-16M23-97l1-3M25-113l2-10M29-107l4-18"/>
+    </g>
+    <g id="quarto">
+      <use href="#raio"/><use href="#raio" transform="rotate(15)"/><use href="#raio" transform="rotate(30)"/>
+      <use href="#raio" transform="rotate(45)"/><use href="#raio" transform="rotate(60)"/><use href="#raio" transform="rotate(75)"/>
+    </g>
+    <g id="fio" stroke="url(#ouro)">
+      <path stroke-width="1.8" d="M-303 4C-221-26-157-154-1-148M-290-2C-228-36-151-164-5-155M-309 13C-248 11-123 143 10 136M-294 15C-223 31-134 151 12 143"/>
+      <path stroke-width="1.1" d="M-277-14C-196-86-128-166-9-161M-234-61C-183-113-108-170-18-167M-279 28C-181 71-119 158 0 150M-238 56C-175 95-104 160-16 156M-177 104Q-95 160-38 160"/>
+    </g>
+  </defs>
+  <path fill="#0b0b18" d="M-307 10C-225-29-143-145-3-143 131-145 224-36 306 7 196 42 142 139 10 139-129 143-231 36-307 10Z"/>
+  <use href="#fio"/><use href="#fio" transform="scale(-1 1) translate(0 -2)"/>
+  <path fill="url(#ouro)" d="M-316 10C-222-15-164-143-3-143 138-143 225-19 316 7 210 32 130 133 9 133-141 132-217 34-316 10Z"/>
+  <path fill="#0b0b17" d="M-298 10C-191-31-141-138-4-137 132-138 212-23 299 6 193 45 134 128 9 128-130 128-208 37-298 10Z"/>
+  <use href="#abertura" fill="url(#marfim)"/>
+  <g clip-path="url(#recorte)">
+    <g stroke="#181423">
+      <use href="#palpebra"/><use href="#palpebra" transform="scale(-1 1)"/>
+    </g>
+    <path fill="url(#risco)" d="M-275 10Q-115-103 0-68 125-104 283 9L274-123H-276ZM-278 11Q-172 96 0 79 138 101 281 10V120H-280Z"/>
+    <g transform="translate(0 -16)">
+      <circle r="151" stroke="#161421" stroke-width="1.6"/><circle r="146" stroke="#211820" stroke-width="2.1"/>
+      <circle r="143" fill="#070814"/>
+      <circle r="136" fill="url(#iris)" stroke="#997744" stroke-width="1.4"/>
+      <circle r="132" stroke="#c5a879" stroke-width="4" stroke-dasharray=".8 3.2"/>
+      <use href="#quarto"/><use href="#quarto" transform="rotate(90)"/><use href="#quarto" transform="rotate(180)"/><use href="#quarto" transform="rotate(270)"/>
+      <circle stroke="#e8cb8a" stroke-dasharray="1 3" stroke-width="13" r="75"/>
+      <circle r="69" fill="#070814" stroke="#110f17" stroke-width="4"/>
+      <circle r="66" stroke="#997744" stroke-width="1.3"/>
+      <path fill="#fff1d3" d="M-66-38Q-63-65-37-68C-24-69-13-59-15-45-17-32-27-23-41-22-54-21-68-25-66-38Z"/>
+      <circle cx="-70" cy="-11" r="6" fill="#eddcb3"/>
+      <path stroke="#f0d4a2" stroke-width="1.8" d="M-82-55Q-60-94-17-95M-79-64Q-53-98-23-98M43 102Q76 89 93 60"/>
+      <path fill="#fbdfab" d="M-96-30Q-87-83-33-94-80-77-96-30ZM47 93Q71 82 86 57 75 85 47 93Z"/>
+    </g>
+    <path fill="#070817" opacity=".46" d="M-283 10C-129-77-34-188 284 9V-139H-285Z"/>
+  </g>
+  <path stroke="url(#ouro)" stroke-width="1.6" d="M-278 3C-194-46-135-127-9-128 122-129 207-40 276 2M-281 13C-191 54-119 124 7 121 126 121 202 49 277 11"/>
+  <path fill="#0a0a16" d="M-273 7C-202-40-121-122-8-121 100-122 185-51 276 2 193-39 113-109-8-111-137-112-196-34-273 7Z"/>
+</svg>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-400 -323 800 646" fill="none" stroke="#c3a16c">
+  <defs>
+    <linearGradient id="luz" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#8a693f"/><stop offset=".4" stop-color="#f2d49c"/><stop offset="1" stop-color="#937044"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop offset=".45" stop-color="#e9c386" stop-opacity=".2"/><stop offset=".92" stop-color="#b89055" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="trama" patternUnits="userSpaceOnUse" width="3.5" height="3.5" patternTransform="rotate(-38)">
+      <path stroke-width="1.4" d="M0 0V3.5"/>
+    </pattern>
+    <path id="estrela" stroke="none" fill="#efd69f" d="M0-17C1-3 2-1 12 0 2 1 1 3 0 17-1 3-2 1-12 0-2-1-1-3 0-17Z"/>
+    <g id="raios">
+      <path fill="url(#luz)" stroke="none" d="M-3-126 0-247 3-126ZM5-123 9-208 8-125ZM12-120 21-220 15-119ZM18-124 27-196 20-123ZM25-124 47-233 28-123ZM30-124 47-197 32-122Z"/>
+      <path stroke-width="1.1" d="M-3-144-2-221M3-134 4-204M8-130 14-193M11-141 17-207M16-130 28-222M21-133 35-212M24-131 33-178M27-134 38-191M31-130 52-224M34-129 50-193"/>
+      <path stroke-width="1.4" stroke-dasharray="1.3 3.7" d="M0-249v-12M10-210 11-227M15-204 17-218M28-226 29-238M34-180 37-198M40-193 44-211M47-236 49-246"/>
+    </g>
+    <g id="leque">
+      <use href="#raios"/><use href="#raios" transform="rotate(15)"/><use href="#raios" transform="rotate(30)"/>
+      <use href="#raios" transform="rotate(45)"/><use href="#raios" transform="rotate(60)"/><use href="#raios" transform="rotate(75)"/>
+    </g>
+    <g id="escala">
+      <path d="M0-268V-291M24-270 24.5-278M47-267 49-275M69-260 73-273M92-255 95-262M115-246 118-253"/>
+    </g>
+    <g id="quadrante">
+      <use href="#escala"/><use href="#escala" transform="rotate(30)"/><use href="#escala" transform="rotate(60)"/>
+    </g>
+    <g id="poeira" stroke-linecap="round">
+      <path stroke-width="2" d="M-319-208h.2M-157-288h.2M-296-165h.2M-207-207h.2M-258-75h.2M-114-221h.2M-92-304h.2M-338-114h.2M-78-193h.2M-184-247h.2M-382-72h.2M-353-21h.2M-131-239h.2M-59-300h.2M-242-181h.2M-273-136h.2M-141-188h.2M-362-162h.2M-365-126h.2"/>
+      <path stroke-width="3.6" d="M-169-157h.2M-56-237h.2M-334-57h.2M-142-275h.2M-251-225h.2M-292-96h.2M-231-76h.2M-216-152h.2"/>
+    </g>
+    <g id="fase">
+      <circle r="12" fill="#101125" stroke-width="1.4"/>
+      <circle r="12" fill="url(#trama)" stroke="none"/>
+      <path stroke="none" fill="#e4c086" d="M0-12a12 12 0 0 1 0 24C8 5 8-6 0-12Z"/>
+    </g>
+    <g id="ponta">
+      <path d="M308 8 392 8M306 13 354 13"/>
+      <path stroke="none" fill="#debc83" d="M344 8 360 5 376 8 360 11Z"/>
+      <circle cx="392" cy="8" r="3.5" fill="#c49d62"/>
+    </g>
+  </defs>
+  <circle r="260" fill="url(#halo)" stroke="none"/>
+  <g opacity=".7">
+    <use href="#poeira"/><use href="#poeira" transform="rotate(180)"/>
+    <use href="#poeira" transform="scale(-.98 1.03)"/><use href="#poeira" transform="scale(.96 -.99)"/>
+  </g>
+  <g opacity=".65">
+    <circle r="284" stroke-width="1.4"/><circle r="269"/>
+    <circle r="292" stroke-dasharray=".9 5.1" stroke-width="2"/>
+    <circle r="277" stroke-dasharray=".8 3.34" stroke-width="5"/>
+    <circle r="253" stroke-dasharray="1 6" stroke-width="1.6"/>
+    <path d="M0-320V320M-211-211 211 211M-211 211 211-211" opacity=".64"/>
+    <path d="M-250-175A305 305 0 0 1-81-294M250-175A305 305 0 0 0 81-294M-250 175A305 305 0 0 0-81 294M250 175A305 305 0 0 1 81 294"/>
+    <use href="#quadrante"/><use href="#quadrante" transform="rotate(90)"/><use href="#quadrante" transform="rotate(180)"/><use href="#quadrante" transform="rotate(270)"/>
+  </g>
+  <g transform="rotate(-18)">
+    <ellipse rx="398" ry="120" stroke-width="1.3" opacity=".68"/>
+    <ellipse rx="391" ry="114" stroke-dasharray="1 5" stroke-width="1.3" opacity=".76"/>
+    <circle cx="-386" cy="-29" r="5" fill="#c9a66d"/>
+    <circle cx="344" cy="-60" r="16" fill="#111123"/>
+    <circle cx="344" cy="-60" r="16" fill="url(#trama)"/>
+    <path fill="#c5a16c" stroke="none" d="M328-60A16 16 0 0 1 360-60Q350-76 328-60Z"/>
+    <ellipse cx="344" cy="-60" rx="27" ry="4" transform="rotate(-12 344 -60)"/>
+  </g>
+  <g opacity=".88">
+    <use href="#leque"/><use href="#leque" transform="rotate(90)"/><use href="#leque" transform="rotate(180)"/><use href="#leque" transform="rotate(270)"/>
+  </g>
+  <use href="#ponta"/><use href="#ponta" transform="scale(-1 1)"/>
+  <use href="#fase" x="-201" y="-201"/><use href="#fase" transform="translate(201 -201) scale(-1 1)"/>
+  <use href="#fase" transform="translate(201 201) rotate(180)"/><use href="#fase" transform="translate(-201 201)"/>
+  <g transform="translate(0 -284)">
+    <circle r="31" fill="#101126"/><circle r="26" stroke-dasharray="1 3" stroke-width="2"/>
+    <path d="M13-16A21 21 0 1 0 13 16C-7 19-10-12 13-16Z" fill="url(#luz)"/>
+    <use href="#estrela" transform="translate(10 -1) scale(.63)"/>
+  </g>
+  <g transform="translate(0 284)">
+    <circle r="18" fill="#101126"/><circle r="23" stroke-dasharray="1 3" stroke-width="2"/>
+    <use href="#estrela" transform="rotate(45) scale(.66)"/><use href="#estrela" transform="scale(1.35 1.9)"/>
+  </g>
+  <use href="#estrela" x="-305" y="-137"/><use href="#estrela" x="300" y="119"/>
+  <use href="#estrela" transform="translate(105 -223) scale(.56)"/><use href="#estrela" transform="translate(-85 222) scale(.62)"/>
+  <use href="#estrela" transform="translate(-254 187) scale(.7)"/><use href="#estrela" transform="translate(346 63) scale(.71)"/>
+  <use href="#estrela" transform="translate(-125 -281) scale(.57)"/><use href="#estrela" transform="translate(149 253) scale(.52)"/>
+</svg>
