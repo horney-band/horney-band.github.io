@@ -544,7 +544,7 @@
       collected = true;
       window.quarto.take('cogumelos', drawer);
       window.quarto.say('Cogumelos no bolso. Selecione os cogumelos e clique no pufe.');
-      music.src = 'viagem.mp3';
+      music.src = '/redesign/36-quarto/viagem.mp3';
       bag.classList.remove('visto');
       blip(480, 960, .22);
     } else {
@@ -657,6 +657,6 @@
     wake();
   });
   // The drawing waits for the room's own painting to arrive.
-  addEventListener('load', () => atlas.src = 'canto.webp?v=pufe');
+  addEventListener('load', () => atlas.src = '/redesign/36-quarto/canto.webp?v=pufe');
   fit();
 })();

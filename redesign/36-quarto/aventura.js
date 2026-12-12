@@ -16,7 +16,7 @@
   function illustration(name) {
     const image = new Image();
     image.alt = '';
-    image.src = `${name}.webp?v=equilibrio`;
+    image.src = `/redesign/36-quarto/${name}.webp?v=equilibrio`;
     return image;
   }
 
@@ -217,7 +217,7 @@
     const [src, caption] = prints[photo];
     const image = album.querySelector('img');
     image.alt = caption;
-    image.src = src;
+    image.src = `/redesign/36-quarto/${src}`;
     album.querySelector('span').textContent = `${photo + 1}/${prints.length} · ${caption}`;
   }
   room.querySelectorAll('.retrato').forEach((button, i) => {
@@ -240,7 +240,7 @@
   const tape = part('.fita');
   const recording = new Audio();
   recording.preload = 'none';
-  recording.src = 'viagem.mp3';
+  recording.src = '/redesign/36-quarto/viagem.mp3';
   recording.addEventListener('play', () => tape.setAttribute('aria-pressed', 'true'));
   recording.addEventListener('pause', () => tape.setAttribute('aria-pressed', 'false'));
   tape.addEventListener('click', async () => {

@@ -11,7 +11,7 @@
       img: 'ig-post-1.jpg', corte: '150%', pos: '50% 100%',
       eu: '“Ser anti-raso é ser profundo ao ponto de não ser tão fácil de controlar.” — Duda',
       campos: [['cidade natal', 'Joinville, SC · 2018'], ['mora em', 'São Paulo · desde 2025'], ['humor', 'ANTI-RASO']],
-      link: ['perfil completo ↗', '../13-horkut/'],
+      link: ['perfil completo ↗', '/redesign/13-horkut/'],
     },
     off: {
       nome: 'OFF!', linha: 'ausente',
@@ -76,7 +76,7 @@
   const foto = ({ img, corte = 'cover', pos = '50%' }) => el('span', {
     className: 'hk-av',
     'aria-hidden': 'true',
-    style: `background-image:url(../assets/${img});background-size:${corte};background-position:${pos}`,
+    style: `background-image:url(/redesign/assets/${img});background-size:${corte};background-position:${pos}`,
   });
   const campos = pares => el('dl', { className: 'hk-campos' },
     ...pares.map(([nome, valor]) => el('div', null, el('dt', null, nome), el('dd', null, valor))));
@@ -179,7 +179,7 @@
     el('div', { className: 'hk-pagina' },
       el('div', { className: 'hk-topo' },
         el('span', { className: 'hk-logo', 'aria-hidden': 'true' },
-          'h', el('img', { src: '../assets/eye-sun.png', alt: '', width: 300, height: 300 }), 'rkut'),
+          'h', el('img', { src: '/redesign/assets/eye-sun.png', alt: '', width: 300, height: 300 }), 'rkut'),
         el('nav', { 'aria-label': 'horkut' }, ...abas),
         botao({ className: 'hk-sair', 'data-sair': '' }, 'sair')),
       el('div', { className: 'hk-corpo' },

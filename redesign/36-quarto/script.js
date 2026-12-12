@@ -64,7 +64,7 @@
         });
       };
     }
-    patch.src = `${key}${tall.matches ? '-m' : ''}.webp?v=mar`;
+    patch.src = `/redesign/36-quarto/${key}${tall.matches ? '-m' : ''}.webp?v=mar`;
     changes.replaceChildren(patch);
   }
 

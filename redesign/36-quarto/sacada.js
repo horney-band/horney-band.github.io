@@ -57,14 +57,14 @@
     </div>
     <a class="sacada-fonte" href="https://www.instagram.com/horney.band/reel/DUoblOREhz2/" target="_blank" rel="noopener" aria-label="Reel original de @horney.band no Instagram">@horney.band <span aria-hidden="true">↗</span></a>
     <div class="sacada-cena">
-      <img class="sacada-arte" src="sacada.webp" width="1600" height="540" loading="lazy" alt="Vista do 22º andar ao entardecer: prédios acesos, varal de luzinhas, vasos de planta e uma gata preta no parapeito.">
+      <img class="sacada-arte" src="/redesign/36-quarto/sacada.webp" width="1600" height="540" loading="lazy" alt="Vista do 22º andar ao entardecer: prédios acesos, varal de luzinhas, vasos de planta e uma gata preta no parapeito.">
       <video playsinline aria-label="A HORNEY toca um verso de OFF! na sacada."></video>
-      <img class="sacada-varal" src="varal.webp?v=luzes" width="1600" height="250" loading="lazy" alt="">
+      <img class="sacada-varal" src="/redesign/36-quarto/varal.webp?v=luzes" width="1600" height="250" loading="lazy" alt="">
       <div class="sacada-luzes" aria-hidden="true">${luzes.map(([x, y], i) => `<i style="--x:${x};--y:${y};animation-delay:${i * -.7}s"></i>`).join('')}</div>
       <button class="sacada-jornal" type="button" aria-label="Jornal A Verdade">${jornal}</button>
       <button class="sacada-vizinho" type="button" aria-label="Luz do vizinho" aria-pressed="true"></button>
-      <button class="sacada-cinzeiro" type="button" aria-label="Cinzeiro com um baseado enrolado">${cinzeiro}<img class="sacada-baseado" src="baseado.webp?v=equilibrio" alt=""><span class="sacada-brilho"></span></button>
-      <button class="sacada-gato" type="button" aria-label="Gata preta"><img src="gata.webp" loading="lazy" alt=""><i></i><i></i></button>
+      <button class="sacada-cinzeiro" type="button" aria-label="Cinzeiro com um baseado enrolado">${cinzeiro}<img class="sacada-baseado" src="/redesign/36-quarto/baseado.webp?v=equilibrio" alt=""><span class="sacada-brilho"></span></button>
+      <button class="sacada-gato" type="button" aria-label="Gata preta"><img src="/redesign/36-quarto/gata.webp" loading="lazy" alt=""><i></i><i></i></button>
     </div>`;
 
   const part = selector => cena.querySelector(selector);
@@ -116,7 +116,7 @@
 
   async function entrar() {
     const vez = ++entrada;
-    if (!video.src) video.src = 'sacada-sol.mp4#t=0.1';
+    if (!video.src) video.src = '/redesign/36-quarto/sacada-sol.mp4#t=0.1';
     if (quarto.has('baseado')) esvaziar();
     if (cena.classList.contains('pronta')) return toca();
 
