@@ -4,19 +4,19 @@
   const poster = part('.olho-poster');
   const headphones = part('.fone');
   const guitar = part('.guitarra');
-  const windowPane = part('.janela');
+  const door = part('.porta');
   const key = part('.chave');
   const pocket = part('.bolso');
   const status = part('.aviso');
   const scenes = { sacada: part('#sacada'), canto: part('#canto') };
-  const doors = { sacada: windowPane, canto: part('.pro-canto') };
+  const doors = { sacada: door, canto: part('.pro-canto') };
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const pixels = (box, shapes) => `<svg viewBox="0 0 ${box}" shape-rendering="crispEdges" aria-hidden="true">${shapes}</svg>`;
 
   const things = {
     chave: {
       name: 'Chave de latão',
-      hint: 'Cabe no trinco da janela.',
+      hint: 'Abre a porta da sacada.',
       art: pixels('13 5', '<path fill="#e8b04a" d="M1 0h3v1H1zM0 1h2v1H0zM3 1h2v1H3zM0 2h1v1H0zM4 2h9v1H4zM0 3h2v1H0zM3 3h2v1H3zM1 4h3v1H1zM10 3h1v2h-1zM12 3h1v1h-1z"/><path fill="#fff3b0" d="M1 0h2v1H1zM0 1h1v1H0zM6 2h3v1H6z"/><path fill="#a8742c" d="M3 3h2v1H3zM2 4h2v1H2zM10 4h1v1h-1z"/>'),
     },
     cogumelos: {
@@ -42,17 +42,12 @@
     'Conta pra alguém como tu tá antes de chegar no ponto de não conseguir sair da cama.',
     'Se era sério, tira o “kkkk” do fim da mensagem.',
   ];
-  const locked = [
-    'Trancada. O trinco é de latão, miudinho.',
-    'Não cede. Falta uma chave pequena.',
-    'Quem dorme de fone larga a chave por perto.',
-  ];
   // Open strings as MIDI notes; each chord is one fret per string.
   const strings = [40, 45, 50, 55, 59, 64];
   const chords = ['022000', 'x32010', '320003', 'xx0232'];
 
   const items = new Map();
-  let quiet, audio, oracle = 0, tries = 0, strums = 0, keyFound = false;
+  let quiet, audio, oracle = 0, strums = 0, keyFound = false;
 
   function hush() {
     clearTimeout(quiet);
@@ -152,7 +147,7 @@
     tone(2960, .35, 'sine', .04, .05);
   }
 
-  [poster, headphones, guitar, windowPane].forEach((target, i) => {
+  [poster, headphones, guitar, door].forEach((target, i) => {
     const glint = document.createElement('span');
     glint.className = 'lampejo';
     glint.style.animationDelay = `${2 + i * 1.7}s`;
@@ -258,15 +253,15 @@
     status.textContent = 'Chave no bolso.';
   });
 
-  windowPane.addEventListener('click', () => {
-    if (!windowPane.classList.contains('destrancada')) {
+  door.addEventListener('click', () => {
+    if (!door.classList.contains('destrancada')) {
       if (!use('chave')) {
         tone(92, .09, 'square', .05);
         tone(80, .12, 'square', .05, .11);
-        say(locked[Math.min(tries++, locked.length - 1)]);
+        say('a porta pra sacada está trancada. encontre a chave.');
         return;
       }
-      windowPane.classList.add('destrancada');
+      door.classList.add('destrancada');
       tone(1400, .03, 'square', .05);
       tone(700, .08, 'square', .06, .06);
     }

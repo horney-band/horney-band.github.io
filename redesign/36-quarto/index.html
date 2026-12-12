@@ -7,18 +7,18 @@
   <title>HORNEY — O quarto de ANTI-RASO</title>
   <meta name="description" content="Um quarto em Joinville, quatro lembranças e as quatro músicas de ANTI-RASO, EP da HORNEY.">
   <link rel="icon" href="../assets/eye.png">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="aventura.css">
+  <link rel="stylesheet" href="style.css?v=porta">
+  <link rel="stylesheet" href="aventura.css?v=porta">
   <link rel="stylesheet" href="horkut.css">
   <link rel="stylesheet" href="sacada.css">
   <link rel="stylesheet" href="canto.css">
   <script defer src="../assets/olho.js"></script>
   <script defer src="../assets/versos.js"></script>
-  <script defer src="script.js"></script>
-  <script defer src="aventura.js"></script>
+  <script defer src="script.js?v=porta"></script>
+  <script defer src="aventura.js?v=porta"></script>
   <script defer src="horkut.js"></script>
   <script defer src="sacada.js"></script>
-  <script defer src="canto.js"></script>
+  <script defer src="canto.js?v=porta"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -29,6 +29,11 @@
     <symbol id="ir" viewBox="0 0 12 20"><path d="M2 2 10 10 2 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></symbol>
     <symbol id="celular" viewBox="0 0 16 16"><rect x="4.5" y="1.5" width="7" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
   </svg>
+  <dialog class="girar" aria-labelledby="orientacao">
+    <svg aria-hidden="true"><use href="#celular"/></svg>
+    <h2 id="orientacao">Vire o celular</h2>
+    <p>O quarto da HORNEY abre na horizontal.</p>
+  </dialog>
   <main>
     <section class="room" id="inicio" data-scene="quarto" aria-labelledby="titulo">
       <h1 class="sr" id="titulo">HORNEY — O quarto de ANTI-RASO</h1>
@@ -43,8 +48,8 @@
       </header>
       <div class="stage">
         <picture>
-          <source media="(max-aspect-ratio: 157/100)" srcset="quarto-m.webp" width="960" height="740">
-          <img class="art" alt="Quarto de fã no 22º andar, ao entardecer. Fotos de shows, um ingresso e uma fita cercam o letreiro da HORNEY. Na escrivaninha, notebook aberto, luminária, fone, TV e caderno. Uma guitarra encostada na janela." src="quarto.webp" fetchpriority="high" width="1200" height="640">
+          <source media="(max-aspect-ratio: 157/100)" srcset="quarto-m.webp?v=porta" width="960" height="740">
+          <img class="art" alt="Quarto de fã no 22º andar, ao entardecer. Fotos de shows, um ingresso e uma fita cercam o letreiro da HORNEY. Na escrivaninha, notebook aberto, luminária, fone, TV e caderno. À esquerda, a porta de vidro da sacada. À direita, uma guitarra no pedestal." src="quarto.webp?v=porta" fetchpriority="high" width="1200" height="640">
         </picture>
         <div class="changes" aria-hidden="true"></div>
         <div class="atmosfera" aria-hidden="true">
@@ -56,7 +61,7 @@
           <span class="abajur"></span><span class="tubo"></span>
         </div>
         <div role="group" aria-label="Objetos do quarto" aria-describedby="instrucao">
-          <button class="janela" type="button" aria-label="Janela">
+          <button class="porta" type="button" aria-label="Porta da sacada">
             <svg class="cadeado" viewBox="0 0 10 12" shape-rendering="crispEdges" aria-hidden="true"><path class="arco" d="M2 6V3H3V2H7V3H8V6H7V3H3V6Z"/><path d="M1 6H9V12H1Z"/><path class="furo" d="M4 8H6V10H4Z"/></svg>
           </button>
           <button class="guitarra" type="button" aria-label="Guitarra"></button>
@@ -89,7 +94,6 @@
         <span class="progress" aria-live="polite">0 de 4</span>
       </div>
       <button class="pro-canto" type="button" aria-label="Ir pro canto do quarto"><svg aria-hidden="true"><use href="#ir"/></svg></button>
-      <button class="girar" type="button"><svg aria-hidden="true"><use href="#celular"/></svg>Vire o celular<span class="sr">. Dispensar dica</span></button>
       <div class="bolso" role="group" aria-label="Bolso"></div>
       <p class="aviso" role="status"></p>
       <dialog class="album" aria-label="Fotos e lembranças de shows">

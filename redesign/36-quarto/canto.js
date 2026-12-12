@@ -45,7 +45,7 @@
     <button class="voltar" type="button" data-voltar aria-label="Voltar ao quarto"><span aria-hidden="true">←</span> Quarto</button>
     <button class="viagem" type="button" hidden></button>
     <div class="palco">
-      <canvas role="img" aria-label="Uma gata dorme sobre o pufe entre duas lâmpadas de lava. No chão, um tapete redondo e uma caixa de discos."></canvas>
+      <canvas role="img" aria-label="Uma gata dorme no chão ao lado do pufe. Duas lâmpadas de lava iluminam o tapete redondo e a caixa de discos."></canvas>
       <button class="lava" type="button" aria-label="Lâmpada de lava da esquerda"><span class="lampejo" style="animation-delay: 3.4s"></span></button>
       <button class="gaveta" type="button" aria-label="Abrir gaveta" aria-expanded="false"><span class="lampejo"></span></button>
       <button class="pufe" type="button" aria-label="Pufe"><span class="lampejo" style="animation-delay: 1.2s"></span></button>
@@ -340,6 +340,7 @@
           if (cy + y < by + bh + 4 && cx + x > bx && cx + x < bx + bw) continue;
           if (Math.hypot((cx + x - ax) / 18, (cy + y - ay) / 8) < 1) continue;
           if (Math.hypot((cx + x - bx - bw + 11) / 18, (cy + y - by - bh) / 13) < 1) continue;
+          if (Math.hypot((cx + x - bx - 1.32 * bw) / (.26 * bw), (cy + y - by - .81 * bh) / (.2 * bh)) < 1) continue;
         }
         radius[i] = r;
         angle[i] = Math.atan2(y / h, x / w);
@@ -671,6 +672,6 @@
     wake();
   });
   // The drawing waits for the room's own painting to arrive.
-  addEventListener('load', () => atlas.src = 'canto.webp');
+  addEventListener('load', () => atlas.src = 'canto.webp?v=porta');
   fit();
 })();

@@ -63,7 +63,7 @@
         });
       };
     }
-    patch.src = `${key}${tall.matches ? '-m' : ''}.webp`;
+    patch.src = `${key}${tall.matches ? '-m' : ''}.webp?v=porta`;
     changes.replaceChildren(patch);
   }
 
@@ -118,10 +118,22 @@
     current.focus({ preventScroll: true });
   }
 
+  const rotate = document.querySelector('.girar');
+  const upright = matchMedia('(orientation: portrait) and (max-width: 767px), (orientation: portrait) and (pointer: coarse)');
   function fromLink() {
+    if (upright.matches) return;
     const button = objects.find(item => item.dataset.oraculoInput === location.hash.slice(1));
-    if (button) reveal(button);
-    else if (dialog.open) leave();
+    if (button && (!dialog.open || current !== button)) reveal(button);
+    else if (!button && dialog.open) leave();
+  }
+
+  function orient() {
+    if (upright.matches) {
+      rotate.showModal();
+    } else {
+      rotate.close();
+      fromLink();
+    }
   }
 
   objects.forEach(button => button.addEventListener('click', () => {
@@ -152,12 +164,13 @@
       input.select();
     }
   });
-  room.querySelector('.girar').addEventListener('click', event => event.currentTarget.remove());
+  rotate.addEventListener('cancel', event => event.preventDefault());
+  upright.addEventListener('change', orient);
   new ResizeObserver(makeSpace).observe(dialog);
   tall.addEventListener('change', () => {
     if (dialog.open) changeScene();
   });
   window.addEventListener('resize', makeSpace);
   window.addEventListener('hashchange', fromLink);
-  fromLink();
+  orient();
 })();

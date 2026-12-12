@@ -62,7 +62,7 @@
   pointer-events: none;
 }
 .visto .lampejo { display: none; }
-.janela.destrancada .lampejo { display: block; }
+.porta.destrancada .lampejo { display: block; }
 .room:has(dialog[open]) .lampejo { visibility: hidden; }
 
 .chave { display: grid; place-items: center; }
@@ -103,7 +103,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .bolso button { transition: border-color .15s, background-color .15s; }
   .lampejo { opacity: 0; animation: lampejar 7s infinite; }
-  .janela.destrancada .lampejo { animation-duration: 3.5s; }
+  .porta.destrancada .lampejo { animation-duration: 3.5s; }
   .chave svg { animation: achar .45s steps(5) backwards, reluzir 2.6s .6s infinite; }
   .nota { animation: flutuar .9s ease-out forwards; }
   @keyframes lampejar { 0%, 11%, 100% { opacity: 0; scale: .3; } 5% { opacity: 1; scale: 1; } }
@@ -112,4 +112,4 @@
   @keyframes flutuar { to { translate: var(--vai) -6cqh; opacity: 0; } }
 }
 /* A pointed or focused object holds its glint steady. */
-:is(.olho-poster, .fone, .guitarra, .janela):is(:hover, :focus-visible) .lampejo { opacity: 1; animation: none; }
+:is(.olho-poster, .fone, .guitarra, .porta):is(:hover, :focus-visible) .lampejo { opacity: 1; animation: none; }
