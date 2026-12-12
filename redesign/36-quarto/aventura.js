@@ -207,11 +207,9 @@
 
   const album = part('.album');
   const prints = [
-    ['retrato-voz.webp', 'Duda no microfone'],
-    ['retrato-guitarra.webp', 'Guitarra no palco'],
-    ['retrato-palco.webp', 'Do lado de cá do palco'],
-    ['retrato-plateia.webp', 'Na primeira fila'],
-    ['../assets/sympla-rock-night.jpg', 'Rock Night · São Paulo'],
+    ['retrato-sacada.webp', 'Ensaio na sacada'],
+    ['retrato-palco.webp?v=mar', 'HORNEY ao vivo'],
+    ['retrato-banda.webp', 'Adesivo da banda'],
   ];
   let photo;
   function showPrint(index) {

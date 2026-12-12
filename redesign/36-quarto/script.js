@@ -29,14 +29,14 @@
       wide: [734, 356, 228, 196], tall: [484, 410, 224, 214],
     },
     poster: {
-      title: 'O verso do pôster',
-      note: 'Só descobri na mudança que o pôster tinha dois lados. Minha capa favorita passou um ano virada pra parede.',
+      title: 'A porta no mar',
+      note: 'A gente dividia o fone no ônibus. Uma vez tu passou dois pontos só pra ouvir MERGULHAR até o fim.',
       wide: [467, 64, 266], tall: [371, 107, 206],
     },
     foto: {
       title: 'No verso da foto',
       note: 'Escrevi metade da pergunta. A outra metade, tu respondeu segurando a minha mão.',
-      wide: [840, 88, 124], tall: [649, 130, 109],
+      wide: [877, 109, 137], tall: [688, 140, 103],
     },
   };
 
@@ -64,7 +64,7 @@
         });
       };
     }
-    patch.src = `${key}${tall.matches ? '-m' : ''}.webp?v=poster`;
+    patch.src = `${key}${tall.matches ? '-m' : ''}.webp?v=mar`;
     changes.replaceChildren(patch);
   }
 
