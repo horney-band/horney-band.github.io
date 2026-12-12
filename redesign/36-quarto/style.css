@@ -179,9 +179,7 @@ header .listen { margin-left: auto; }
 .ensaio { left: 26.8%; top: 17.2%; width: 10.5%; height: 24%; }
 .retrato.palco { left: 62.75%; top: 18.3%; width: 8.7%; height: 15.4%; }
 .turma { left: 32.3%; top: 46.65%; width: 6.5%; height: 4.5%; translate: 0 -50%; }
-.fita { left: 85.75%; top: 20.6%; width: 6.5%; height: 6.4%; }
 .poster { left: 39.9%; top: 11.75%; width: 20.1%; height: 35.5%; border-radius: 0; }
-.fita[aria-pressed="true"] { box-shadow: 0 0 17px #ff994d; }
 .olho-poster {
   z-index: 1;
   left: 44.34%;
@@ -306,7 +304,7 @@ html:has(.girar[open]) { overflow: hidden; }
   color: var(--paper);
 }
 .girar::backdrop {
-  background: linear-gradient(#0c0c19a6, #130c21ed 45%, #0c0c19e6), url(quarto.webp?v=porta) 14% center / cover;
+  background: linear-gradient(#0c0c19a6, #130c21ed 45%, #0c0c19e6), url(quarto.webp?v=estante) 14% center / cover;
 }
 .girar svg { width: 72px; height: 72px; color: var(--hot); rotate: -90deg; }
 .girar h2 { font-size: clamp(1.7rem, 7vw, 2.5rem); letter-spacing: -.04em; }
@@ -451,7 +449,6 @@ footer nav { flex-wrap: wrap; }
   .ensaio { left: 27.1%; top: 19.3%; width: 10.1%; height: 16%; }
   .retrato.palco { left: 61.6%; top: 20%; width: 8.4%; height: 10.2%; }
   .turma { left: 32.4%; top: 39%; width: 6.2%; height: 3.3%; }
-  .fita { left: 82.1%; top: 20.5%; width: 7.25%; height: 5.1%; }
   .caderno { left: 51.25%; top: 68.51%; width: 21.56%; height: 14.86%; }
   .luz { left: 23.33%; top: 42.16%; width: 14.38%; height: 24.46%; }
   .foto { left: 72.95%; top: 21%; width: 8.2%; height: 11.7%; }
