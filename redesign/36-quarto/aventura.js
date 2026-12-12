@@ -237,28 +237,6 @@
     if (event.target === album) album.close();
   });
 
-  const tape = part('.fita');
-  const recording = new Audio();
-  recording.preload = 'none';
-  recording.src = '/redesign/36-quarto/viagem.mp3';
-  recording.addEventListener('play', () => tape.setAttribute('aria-pressed', 'true'));
-  recording.addEventListener('pause', () => tape.setAttribute('aria-pressed', 'false'));
-  tape.addEventListener('click', async () => {
-    if (!recording.paused) {
-      recording.pause();
-      hush();
-      return;
-    }
-    try {
-      await recording.play();
-      say('Lado B · OFF! (instrumental)');
-    } catch (error) {
-      if (error.name !== 'AbortError') say('A fita não tocou. Tenta de novo.');
-    }
-  });
-  room.addEventListener('troca', () => recording.pause());
-  addEventListener('pagehide', () => recording.pause());
-
   guitar.addEventListener('click', () => {
     strum(chords[strums % chords.length], strums % 2);
     if (++strums === chords.length) say('Quatro acordes. De madrugada isso vira música.');
