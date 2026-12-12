@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#061d25">
   <title>HORNEY — ANTI-RASO</title>
   <meta name="description" content="Rock alternativo de Joinville, SC. Ouça o EP ANTI-RASO, explore o mar com o Oráculo do Farol e conheça a HORNEY.">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=5">
   <script src="../assets/olho.js" defer></script>
   <script src="../assets/versos.js" defer></script>
-  <script src="script.js?v=a409fe8" defer></script>
+  <script src="script.js?v=5" defer></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -31,20 +31,31 @@
         <svg class="light" viewBox="0 0 1000 1000" preserveAspectRatio="none">
           <defs>
             <linearGradient id="amber" x2="0" y2="1">
-              <stop stop-color="#fff3a4" stop-opacity=".86"/>
-              <stop offset=".45" stop-color="#ffe990" stop-opacity=".48"/>
-              <stop offset=".85" stop-color="#ffe998" stop-opacity=".42"/>
-              <stop offset="1" stop-color="#ffffab" stop-opacity="0"/>
+              <stop stop-color="#fff9bb"/>
+              <stop offset=".34" stop-color="#ffdf77" stop-opacity=".56"/>
+              <stop offset=".77" stop-color="#ffca65" stop-opacity=".35"/>
+              <stop offset="1" stop-color="#ffef96" stop-opacity="0"/>
             </linearGradient>
+            <radialGradient id="reflection">
+              <stop stop-color="#ffef9c" stop-opacity=".95"/>
+              <stop offset=".38" stop-color="#ffca58" stop-opacity=".52"/>
+              <stop offset="1" stop-color="#ffb54e" stop-opacity="0"/>
+            </radialGradient>
           </defs>
           <g id="beam" fill="url(#amber)">
-            <path d="M-.04 0H.04L1 1.1H-1Z" opacity=".53"/>
-            <path d="M-.022 0H.015L.7 1.12H-.8Z" opacity=".35"/>
-            <path d="M0 0 .29 1.14H-.35Z" opacity=".27"/>
-            <path d="M0 0 .94 1.1H.89ZM0 0-.75 1.08H-.79Z" opacity=".36"/>
+            <path d="M-.1 0H.1L1.32 1.16H-1.32Z" opacity=".21"/>
+            <path d="M-.055 0H.055L1 1.15H-1Z" opacity=".56"/>
+            <path d="M-.02 0H.03L.67 1.19H-.76Z" opacity=".48"/>
+            <path d="M0 0 .35 1.15H-.24Z" opacity=".33"/>
+            <path d="M0 0 .96 1.13H.91ZM0 0-.72 1.1H-.78ZM0 0 .16 1.21H.11Z" opacity=".6"/>
+          </g>
+          <g id="pool" fill="url(#reflection)">
+            <ellipse rx="1.42" ry="1.32" opacity=".68"/>
+            <ellipse cy=".28" rx="1.13" ry=".45" opacity=".83"/>
+            <ellipse cy=".34" rx=".68" ry=".12"/>
           </g>
         </svg>
-        <horney-olho aria-hidden="true"></horney-olho>
+        <div class="lantern"><horney-olho aria-hidden="true"></horney-olho></div>
       </div>
       <header>
         <nav aria-label="Principal">
@@ -62,14 +73,15 @@
       </div>
       <section class="oracle" aria-labelledby="oracle-title" hidden>
         <div class="water" role="group" aria-label="Sinais no mar" aria-describedby="guidance">
-          <button type="button" data-oraculo-input aria-label="Ler o sinal do telefone"><svg aria-hidden="true"><use href="#flash"/></svg><img alt="" src="sinais.svg#telefone"></button>
-          <button type="button" data-oraculo-input aria-label="Ler o sinal da chave"><svg aria-hidden="true"><use href="#flash"/></svg><img alt="" src="sinais.svg#chave"></button>
-          <button type="button" data-oraculo-input aria-label="Ler o sinal do barco de papel"><svg aria-hidden="true"><use href="#flash"/></svg><img alt="" src="sinais.svg#barco"></button>
-          <button type="button" data-oraculo-input aria-label="Ler o sinal da garrafa"><svg aria-hidden="true"><use href="#flash"/></svg><img alt="" src="sinais.svg#garrafa"></button>
+          <button type="button" data-oraculo-input="telefone" aria-label="Ler o sinal do telefone"><svg aria-hidden="true"><use href="#flash"/></svg><span class="relic"></span></button>
+          <button type="button" data-oraculo-input="chave" aria-label="Ler o sinal da chave"><svg aria-hidden="true"><use href="#flash"/></svg><span class="relic"></span></button>
+          <button type="button" data-oraculo-input="barco" aria-label="Ler o sinal do barco de papel"><svg aria-hidden="true"><use href="#flash"/></svg><span class="relic"></span></button>
+          <button type="button" data-oraculo-input="garrafa" aria-label="Ler o sinal da garrafa"><svg aria-hidden="true"><use href="#flash"/></svg><span class="relic"></span></button>
         </div>
         <div class="invitation">
-          <h2 id="oracle-title">Oráculo do Farol</h2>
-          <p id="guidance"><span class="mouse">Mova a luz pelo mar e clique num sinal.</span><span class="touch">Arraste a luz pelo mar e toque num sinal.</span><span class="keys">Escolha um sinal com as setas e aperte Enter.</span></p>
+          <h2 class="eyebrow" id="oracle-title">Oráculo do Farol</h2>
+          <p id="preview"></p>
+          <p id="guidance"><span class="mouse">Mova a luz. Clique num sinal pra descobrir a música.</span><span class="touch">Arraste a luz. Toque pra descobrir a música.</span><span class="keys">Use as setas e aperte Enter pra ler.</span></p>
         </div>
         <div aria-live="polite" aria-atomic="true">
           <div class="reading" data-oraculo-result hidden tabindex="-1" role="group" aria-labelledby="signal-title" aria-describedby="story prophecy">
@@ -78,7 +90,8 @@
             <p id="prophecy"><q></q> — HORNEY</p>
             <div class="actions">
               <a class="listen"><svg aria-hidden="true"><use href="#spotify"/></svg><span></span></a>
-              <button data-oraculo-reset type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7.7 7.7 0 1 1 .5 6M4.5 4.5V11h6.4" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>Buscar outro sinal</button>
+              <button data-oraculo-reset type="button">Voltar ao mar</button>
+              <button id="next-story" type="button">Próxima história<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></button>
             </div>
           </div>
         </div>

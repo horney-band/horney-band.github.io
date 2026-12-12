@@ -7,10 +7,10 @@
   <title>HORNEY — ANTI-RASO</title>
   <meta name="description" content="Rock alternativo de Joinville, SC. Ouça ANTI-RASO, conheça a HORNEY e toque no Olho pra ouvir um riff no seu ritmo.">
   <link rel="preload" href="duda.webp" as="image">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=5">
   <script defer src="../assets/olho.js"></script>
   <script defer src="../assets/versos.js"></script>
-  <script defer src="script.js?v=a409fe8"></script>
+  <script defer src="script.js?v=5"></script>
 </head>
 <body id="inicio">
   <svg aria-hidden="true" width="0" height="0" class="simbolos" xmlns="http://www.w3.org/2000/svg">
@@ -22,13 +22,14 @@
       <symbol id="youtube" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M4 4.5q8-1 16 0 2.6.3 3 3a34 34 0 0 1 0 9q-.4 2.7-3 3-8 1-16 0-2.6-.3-3-3a34 34 0 0 1 0-9q.4-2.7 3-3Zm6 4v7l6-3.5Z"/></symbol>
       <symbol id="tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M13 2h3.5a5.6 5.6 0 0 0 5.3 5.2v3.6a10 10 0 0 1-5.3-1.7v6.3a6.8 6.8 0 1 1-7.8-6.7q.9-.1 1.8 0v3.6a3.3 3.3 0 1 0 2.5 3.2Z"/></symbol>
       <symbol id="som" viewBox="0 0 36 32"><path d="M0 16h6l3-9 4 19 5-25 4 29 5-21 3 7h6" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" fill="none"/></symbol>
-      <path id="pulso" d="M-9 0h1m2-3v6m3-11V8M0-16v32M3-10v20m3-14v8m2-4h1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <path id="pulso" d="M-16 0h2m3-2v4m3-6v8m3-13v15m3-20V9M1-20v40M4-12v20M7-9V6m3-9v7m3-6v4m2-2h1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
     </defs>
   </svg>
   <a href="#musica" class="atalho">Ir para as faixas</a>
   <main>
     <div class="palco">
       <img src="duda.webp" class="duda" alt="Duda Maiolini canta ao microfone sob a luz vermelha do palco." width="1920" height="1500" fetchpriority="high">
+      <div class="luzes" aria-hidden="true"><i></i><i></i><i></i></div>
       <header>
         <nav aria-label="Principal" class="menu">
           <a class="sinal" href="#olho" aria-label="Tocar no Olho"><svg aria-hidden="true"><use href="#som"/></svg></a>
@@ -45,34 +46,42 @@
         <h1><img src="horney.svg" alt="HORNEY" width="802" height="312"></h1>
         <a class="ouvir" href="https://open.spotify.com/album/7EM81z5ydGQq04ZbkIE5aS">
           <span class="disparo"><svg aria-hidden="true"><use href="#play"/></svg></span>
-          <span><strong>ANTI-RASO</strong>Ouvir no Spotify <svg aria-hidden="true"><use href="#externo"/></svg></span>
+          <span><strong>ANTI-RASO</strong>Ouvir o EP no Spotify <svg aria-hidden="true"><use href="#externo"/></svg></span>
         </a>
       </div>
       <section class="escuta" aria-label="O Olho lê o seu ritmo">
         <button type="button" id="olho" data-oraculo-input aria-describedby="como">
-          <span class="ressonancia"><horney-olho aria-hidden="true"></horney-olho></span>
-          <svg class="partitura" aria-hidden="true" viewBox="0 0 256 42">
-            <path d="M4 21H252" fill="none" stroke="currentColor" opacity=".35"/>
-            <g transform="translate(12 21)"><use href="#pulso"/></g>
-            <g transform="translate(70 21)"><use href="#pulso"/></g>
-            <g transform="translate(128 21)"><use href="#pulso"/></g>
-            <g transform="translate(186 21)"><use href="#pulso"/></g>
-            <g transform="translate(244 21)"><use href="#pulso"/></g>
+          <span class="ressonancia">
+            <svg class="arco" viewBox="0 0 240 240" aria-hidden="true">
+              <circle cx="120" cy="120" r="115" pathLength="360" stroke-dasharray=".55 2.45" stroke-width="5"/>
+              <path d="M0 120h13m214 0h13M120 0v10m0 220v10M11 97a111 111 0 0 1 86-86m46 218a111 111 0 0 0 86-86"/>
+            </svg>
+            <horney-olho aria-hidden="true"></horney-olho>
+          </span>
+          <svg class="partitura" aria-hidden="true" viewBox="0 0 300 44">
+            <path d="M0 22H300" fill="none" stroke="currentColor" opacity=".5"/>
+            <path d="M3 22H297" stroke="currentColor" stroke-width="5" stroke-dasharray="1 5" opacity=".55"/>
+            <path class="cursor" d="M24 2V42"/>
+            <g transform="translate(24 22)"><use href="#pulso"/></g>
+            <g transform="translate(150 22)"><use href="#pulso"/></g>
+            <g transform="translate(276 22)"><use href="#pulso"/></g>
           </svg>
-          <span class="convite">Toque 5 vezes no Olho</span>
+          <span class="convite">Toque 3 vezes no Olho</span>
         </button>
-        <p id="como">Ele lê seu ritmo e devolve um riff.</p>
+        <p id="como">Seu ritmo vira um riff.</p>
         <p class="oculto" role="status" aria-atomic="true" id="contagem"></p>
         <div aria-live="polite" aria-atomic="true">
           <div data-oraculo-result hidden>
-            <h2 tabindex="-1"></h2>
+            <p class="tempos" id="tempos"></p>
+            <h2 tabindex="-1" aria-describedby="tempos"></h2>
             <p class="leitura"><q></q> — HORNEY</p>
             <a class="faixa"><svg aria-hidden="true"><use href="#spotify"/></svg> <span></span> <svg aria-hidden="true"><use href="#externo"/></svg></a>
           </div>
         </div>
-        <div class="acoes" hidden>
-          <button type="button" data-ouvir><svg aria-hidden="true"><use href="#som"/></svg><span>Ouvir o riff</span></button>
-          <button type="button" data-oraculo-reset>Recomeçar</button>
+        <div class="acoes">
+          <button type="button" data-monitor aria-pressed="false"><span class="chave" aria-hidden="true"></span><span>Som dos toques</span></button>
+          <button type="button" data-ouvir hidden><svg aria-hidden="true"><use href="#som"/></svg><span>Ouvir o riff</span></button>
+          <button type="button" data-oraculo-reset hidden>Recomeçar</button>
         </div>
         <p role="alert" class="erro"></p>
       </section>
@@ -99,7 +108,7 @@
       <img src="../assets/live-crowd.jpg" width="1366" height="768" loading="lazy" alt="De costas para a câmera, Duda levanta o braço diante da plateia.">
       <div>
         <h2 class="rotulo" id="titulo-banda">A banda</h2>
-        <blockquote>“ANTI-RASO significa mergulhar fundo nas coisas. <em>É se recusar a viver apenas na superfície.</em>”</blockquote>
+        <blockquote>“Ser anti-raso é ser profundo ao ponto de <em>não ser tão fácil de controlar</em>”</blockquote>
         <p>Duda Maiolini, voz e letras</p>
       </div>
       <div class="bio">

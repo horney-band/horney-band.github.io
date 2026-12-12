@@ -12,6 +12,15 @@ const result = dialog.querySelector('[data-oraculo-result]');
 const position = dialog.querySelector('#position');
 const reading = dialog.querySelector('#reading');
 const tracks = document.querySelectorAll('.tracks a');
+const proof = dialog.querySelector('.proof');
+const download = result.querySelector('.download');
+const pad = dialog.querySelector('.pad');
+const paper = dialog.querySelector('#paper');
+const stamp = dialog.querySelector('#stamp');
+const logo = document.querySelector('h1 img');
+const plate = document.querySelector('.plate');
+const red = '#b1361c';
+let sheet;
 const line = [];
 let pointer = null;
 let start;
@@ -21,14 +30,14 @@ let cursor;
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const clamp = value => Math.min(size - 12, Math.max(12, value));
 
-function dab({x, y}, radius, color) {
+function dab(ctx, {x, y}, radius, color) {
   ctx.fillStyle = color;
   ctx.beginPath();
   ctx.arc(x, y, radius, 0, Math.PI * 2);
   ctx.fill();
 }
 
-function segment(a, b, width, color) {
+function segment(ctx, a, b, width, color) {
   ctx.strokeStyle = color;
   ctx.lineWidth = width;
   ctx.beginPath();
@@ -46,8 +55,8 @@ function moveNib(point) {
 function mark(point) {
   const last = line.at(-1);
   if (last && distance(last, point) < 4) return;
-  if (last) segment(last, point, 14, '#0b447d');
-  dab(point, last ? 7 : 13, '#0b447d');
+  if (last) segment(ctx, last, point, 14, red);
+  dab(ctx, point, last ? 7 : 13, red);
   line.push(point);
   moveNib(point);
   erase.disabled = false;
@@ -55,6 +64,7 @@ function mark(point) {
 }
 
 function clearDrawing() {
+  discardPrint();
   pointer = null;
   line.length = 0;
   ctx.clearRect(0, 0, size, size);
@@ -78,6 +88,7 @@ document.querySelector('[data-oraculo-open]').addEventListener('click', () => {
   dialog.showModal();
 });
 dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('close', discardPrint);
 dialog.querySelector('[data-oraculo-reset]').addEventListener('click', reset);
 erase.addEventListener('click', reset);
 readButton.addEventListener('click', finish);
@@ -206,7 +217,7 @@ function interpret(path, length) {
   return [2, 'Correnteza', 'Você saiu da linha reta. Quando foi que o caminho mais longo pra casa virou o único pedaço do dia só seu?'];
 }
 
-function inkblot(path) {
+function inkblot(ctx, path) {
   const xs = path.map(p => p.x), ys = path.map(p => p.y);
   const left = Math.min(...xs), right = Math.max(...xs), top = Math.min(...ys), bottom = Math.max(...ys);
   const scale = Math.min(390 / (right - left), 545 / (bottom - top));
@@ -219,7 +230,6 @@ function inkblot(path) {
     y: (p.y - (top + bottom) / 2) * scale - 125,
     width: (10 + 22 * Math.sin(Math.PI * i / (path.length - 1)) + random() * 11)
   }));
-  ctx.clearRect(0, 0, size, size);
   ctx.save();
   ctx.translate(size / 2, size / 2);
   ctx.lineCap = 'round';
@@ -228,7 +238,7 @@ function inkblot(path) {
     ctx.scale(scaleX, scaleY);
     ctx.rotate(angle);
     ctx.globalAlpha = opacity;
-    for (let i = 1; i < wing.length; i++) segment(wing[i - 1], wing[i], weight * wing[i].width, color);
+    for (let i = 1; i < wing.length; i++) segment(ctx, wing[i - 1], wing[i], weight * wing[i].width, color);
     ctx.restore();
   }
   for (const side of [1, -1]) {
@@ -252,10 +262,111 @@ function inkblot(path) {
     const radius = .8 + random() ** 5 * 10;
     const color = random() < .4 ? black : blue;
     ctx.globalAlpha = .25 + .74 * random();
-    dab({x, y}, radius, color);
-    dab({x: -x, y}, radius, color);
+    dab(ctx, {x, y}, radius, color);
+    dab(ctx, {x: -x, y}, radius, color);
   }
   ctx.restore();
+}
+
+function discardPrint() {
+  sheet = null;
+  if (proof.hasAttribute('src')) {
+    URL.revokeObjectURL(proof.src);
+    proof.removeAttribute('src');
+  }
+  proof.hidden = true;
+  pad.hidden = false;
+  download.removeAttribute('href');
+}
+
+function printDrawing(ink, path) {
+  ink.save();
+  ink.translate(60, 184);
+  ink.scale(.9, .9);
+  ink.drawImage(plate, 0, 0, size, size);
+  ink.globalCompositeOperation = 'source-over';
+  inkblot(ink, path);
+  ink.drawImage(stamp, 450, 463, 300, 274);
+
+  // The wings use equal-distance samples. Preserve every original mark on top.
+  ink.strokeStyle = '#fff8e4';
+  ink.lineWidth = 20;
+  ink.lineJoin = ink.lineCap = 'round';
+  ink.beginPath();
+  ink.moveTo(line[0].x, line[0].y);
+  for (let i = 1; i < line.length; i++) ink.lineTo(line[i].x, line[i].y);
+  ink.stroke();
+  ink.drawImage(canvas, 0, 0);
+  const end = line.at(-1);
+  ink.strokeStyle = red;
+  ink.lineWidth = 3;
+  ink.beginPath();
+  ink.arc(end.x, end.y, 18, 0, Math.PI * 2);
+  ink.stroke();
+  ink.restore();
+}
+
+async function makePrint(path, index, title, song, lyric) {
+  const page = document.createElement('canvas');
+  sheet = page;
+  const label = download.querySelector('span');
+  label.textContent = 'Preparando o pôster…';
+  await Promise.all([paper, logo, plate, stamp].map(image => image.decode()));
+  if (sheet !== page) return;
+
+  page.width = 1800;
+  page.height = 2250;
+  const ink = page.getContext('2d', {alpha: false});
+  ink.scale(1.5, 1.5);
+  ink.fillStyle = '#fff9e9';
+  ink.fillRect(0, 0, 1200, 1500);
+  ink.globalCompositeOperation = 'multiply';
+  ink.globalAlpha = .68;
+  ink.fillStyle = ink.createPattern(paper, 'repeat');
+  ink.fillRect(0, 0, 1200, 1500);
+  ink.globalAlpha = 1;
+  ink.drawImage(logo, 46, 39, 378, 143);
+
+  const number = String(index + 1).padStart(2, '0');
+  ink.textAlign = 'right';
+  ink.fillStyle = red;
+  ink.font = 'bold 25px monospace';
+  ink.fillText(`ANTI-RASO   /   ${number}`, 1132, 82);
+  ink.fillStyle = '#093c76';
+  ink.font = 'italic 64px Georgia, serif';
+  ink.fillText(title, 1132, 151);
+  printDrawing(ink, path);
+  ink.textAlign = 'center';
+  ink.fillStyle = '#111c27';
+  ink.font = 'italic 68px Georgia, serif';
+  ink.fillText(`“${lyric}”`, 600, 1354, 1080);
+  ink.font = 'bold 29px monospace';
+  ink.fillStyle = '#093c76';
+  ink.fillText(`HORNEY  /  ${song}`, 600, 1424);
+  ink.strokeStyle = red;
+  ink.lineWidth = 3;
+  ink.beginPath();
+  ink.moveTo(509, 1451);
+  ink.quadraticCurveTo(611, 1442, 706, 1448);
+  ink.lineTo(546, 1456);
+  ink.stroke();
+
+  page.toBlob(blob => {
+    if (sheet !== page) return;
+    sheet = null;
+    if (!blob) {
+      label.textContent = 'Não foi possível gerar o PNG.';
+      return;
+    }
+    const url = URL.createObjectURL(blob);
+    proof.alt = `${title}: seu traço em vermelho sobre o Olho e duas asas de tinta azul e preta.`;
+    proof.src = url;
+    proof.hidden = false;
+    pad.hidden = true;
+    download.href = url;
+    download.download = `HORNEY-ANTI-RASO-${number}-${song}.png`;
+    label.textContent = 'Baixar pôster (PNG)';
+  }, 'image/png');
 }
 
 function finish() {
@@ -267,12 +378,12 @@ function finish() {
   const heading = result.querySelector('h2');
   heading.textContent = title;
   result.querySelector('p').textContent = text;
-  const trecho = versoHorney(track);
+  const trecho = window.versoHorney(track);
   result.querySelector('q').textContent = trecho;
-  const link = result.querySelector('a');
+  const link = result.querySelector('a.brush');
   link.href = track.href;
   link.querySelector('span').textContent = `Ouvir ${song}`;
-  inkblot(path);
+  makePrint(path, index, title, song, trecho);
   studio.classList.add('done');
   result.hidden = false;
   canvas.tabIndex = -1;

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HORNEY · Recados com música</title>
+  <meta name="description" content="Ouça ANTI-RASO e mande um recado com uma música da HORNEY escolhida pelo Olho.">
+  <meta name="theme-color" content="#142e8b">
+  <link rel="icon" href="asas.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../assets/olho.js"></script>
+  <script defer src="../assets/versos.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body id="inicio">
+  <svg class="icones" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 16 16"><path fill="currentColor" d="M3 1h2v1h2v2h3v1h2v2h2v2h-2v2h-2v1H7v2H5v1H3Z"/></symbol>
+    <symbol id="seta" viewBox="0 0 16 16"><path fill="currentColor" d="M4 1h11v11h-2V5h-2v2H9v2H7v2H5v2H3v2H1v-3h2v-2h2V8h2V6h2V4h2V3H4Z"/></symbol>
+    <symbol id="carta" viewBox="0 0 24 18">
+      <path fill="#171e55" d="M0 1h24v16H0Z"/><path fill="#fff9f4" d="M1 2h22v14H1Z"/>
+      <path fill="#a1b3e4" d="M2 14h2v-2h2v-2h2v-2h8v2h2v2h2v2h2v1H2Z"/>
+      <path fill="#465c97" d="M1 3h3v2h3v2h3v2h4V7h3V5h3V3h3v2h-2v2h-3v2h-3v2H9V9H6V7H3V5H1Z"/>
+      <path fill="#eb3587" d="M8 7h3v1h2V7h3v4h-2v2h-1v1h-2v-1h-1v-2H8Z"/>
+    </symbol>
+    <symbol id="local" viewBox="0 0 14 17"><path fill="currentColor" fill-rule="evenodd" d="M4 0h6v1h2v2h1v6h-2v3H9v2H8v2H6v-2H5v-2H3V9H1V3h1V1h2Zm1 4v4h4V4Z"/></symbol>
+  </svg>
+  <header class="barra">
+    <div class="largura topo">
+      <a class="perfil" href="#inicio" aria-label="HORNEY, início"><img src="asas.svg" alt="" width="65" height="29"><b>horney.band</b></a>
+      <nav aria-label="Perfil da HORNEY">
+        <a href="#recados">Recados</a><a href="#musicas">Músicas</a><a href="#banda">A banda</a><a href="#videos">Vídeos</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="largura destaque">
+      <section class="artista" aria-label="Perfil da HORNEY">
+        <div class="colagem">
+          <h1><img class="marca" src="cromo.webp" alt="HORNEY" fetchpriority="high"></h1>
+          <div class="foto"><img src="quarteto.webp" alt="Os quatro integrantes da HORNEY lado a lado, recortados como um adesivo." width="1510" height="508" fetchpriority="high"></div>
+        </div>
+        <a class="tocar" href="https://open.spotify.com/album/7EM81z5ydGQq04ZbkIE5aS" aria-label="Ouvir o EP ANTI-RASO no Spotify">
+          <img src="../assets/cover-anti-raso.jpg" width="640" height="640" alt="">
+          <span class="nome-ep"><small>EP · 2026</small><strong>ANTI-RASO</strong></span>
+          <span class="metal"><svg aria-hidden="true"><use href="#play"/></svg>Ouvir no Spotify</span>
+        </a>
+        <p class="lugar"><svg aria-hidden="true"><use href="#local"/></svg>Joinville, SC <span> / </span> Rock alternativo</p>
+      </section>
+
+      <section id="recados" aria-label="Recados com música">
+        <div class="folha">
+          <div class="selo"><horney-olho aria-hidden="true"></horney-olho></div>
+          <p class="carimbo"><svg aria-hidden="true"><use href="#carta"/></svg> Correio da HORNEY</p>
+          <form id="escrever">
+            <h2>Dedique um <em>som</em></h2>
+            <p class="dica">Escreva um recado. O Olho escolhe uma faixa de <i>ANTI-RASO</i> pra você mandar junto.</p>
+            <div class="nomes">
+              <label>De: <input id="de" maxlength="24" placeholder="seu nome" aria-label="De quem, opcional" autocomplete="off"></label>
+              <label>Pra: <input id="pra" maxlength="24" placeholder="quem vai ler" aria-label="Para quem, opcional" autocomplete="off"></label>
+            </div>
+            <textarea id="recado" data-oraculo-input maxlength="160" rows="3" aria-label="Seu recado" placeholder="A gente ainda vai cantar essa no mesmo show…" required></textarea>
+            <div class="limite"><span>Nomes opcionais</span><span id="letras">0 / 160</span></div>
+            <button class="botao" type="submit">Criar dedicatória <svg aria-hidden="true"><use href="#seta"/></svg></button>
+            <p class="nota">Só quem tiver o link vai ler seu recado.</p>
+          </form>
+          <div id="dedicatoria" data-oraculo-result hidden>
+            <h2 id="destino" tabindex="-1" dir="auto"></h2>
+            <p id="mensagem" dir="auto"></p>
+            <p id="assinatura" dir="auto"></p>
+            <div class="resposta">
+              <p><b>O Olho:</b> <span id="leitura"></span></p>
+              <a id="faixa"><span class="ouvir"><svg aria-hidden="true"><use href="#play"/></svg></span><span><q></q><br><strong></strong></span><svg aria-hidden="true"><use href="#seta"/></svg></a>
+            </div>
+            <button id="copiar" class="botao" type="button"><svg aria-hidden="true"><use href="#carta"/></svg> Copiar link do recado</button>
+            <p id="aviso" class="nota" role="status"></p>
+            <input id="endereco" aria-label="Link do recado para copiar" type="text" readonly hidden>
+            <div class="acoes"><button id="editar" type="button">Editar</button><button type="button" data-oraculo-reset>Novo recado</button></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="ficha">
+      <div class="largura detalhes">
+        <section id="musicas" aria-label="Músicas">
+          <div class="disco">
+            <img src="../assets/cover-anti-raso.jpg" alt="Capa do EP: porta aberta no mar sob um céu com raios." width="640" height="640" loading="lazy">
+            <div><p class="rubrica">EP · <time datetime="2026-07-30">30.07.2026</time></p><h2>ANTI-RASO</h2></div>
+          </div>
+          <ol id="faixas" aria-label="Ouvir no Spotify">
+            <li><a href="https://open.spotify.com/track/7KteAUfbNB4CtxnbMudBad"><svg aria-hidden="true"><use href="#play"/></svg><b>OFF!</b><time datetime="PT3M19S">3:19</time></a></li>
+            <li><a href="https://open.spotify.com/track/3SYpLwh1ChHyNEOn5TNOWy"><svg aria-hidden="true"><use href="#play"/></svg><span><b>QUEBRA-CABEÇA</b> <small>com Dani Buarque</small></span><time datetime="PT4M20S">4:20</time></a></li>
+            <li><a href="https://open.spotify.com/track/0aJtgSakI5r87CfAqNdDXP"><svg aria-hidden="true"><use href="#play"/></svg><b>MERGULHAR</b><time datetime="PT3M45S">3:45</time></a></li>
+            <li><a href="https://open.spotify.com/track/2p5r9m60eSDxMGey8GRubR"><svg aria-hidden="true"><use href="#play"/></svg><b>ROMÂNTICA</b><time datetime="PT2M28S">2:28</time></a></li>
+          </ol>
+        </section>
+        <section id="banda">
+          <h2>Quem somos</h2>
+          <p>A HORNEY é uma banda de rock alternativo de Joinville, Santa Catarina. Duda Maiolini e Rafa Bello assinam as composições do quarteto.</p>
+          <p>O primeiro EP, <i lang="en">Four Rooms for Four Fools</i>, saiu em 2022. Em <i>ANTI-RASO</i>, de 2026, Dani Buarque divide o microfone com Duda em “Quebra-Cabeça”.</p>
+          <section id="videos" aria-label="Vídeos no YouTube">
+            <a href="https://www.youtube.com/watch?v=9uP1P11at9M"><img src="../assets/yt-fools-game.jpg" alt="" width="1280" height="720" loading="lazy"><span lang="en">Fool’s Game</span><svg aria-hidden="true"><use href="#seta"/></svg></a>
+            <a href="https://www.youtube.com/watch?v=V9Rpgtc2vTs"><img src="../assets/yt-live.jpg" alt="" width="1280" height="720" loading="lazy"><span>HORNEY ao vivo</span><svg aria-hidden="true"><use href="#seta"/></svg></a>
+          </section>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="largura">
+    <a href="#inicio" aria-label="Voltar ao início"><img src="asas.svg" alt="" width="65" height="29"></a>
+    <nav aria-label="Redes da HORNEY">
+      <a href="https://www.instagram.com/horney.band/">Instagram</a><a href="https://www.tiktok.com/@horney.band">TikTok</a><a href="https://www.youtube.com/@bandaHorney">YouTube</a><a href="https://open.spotify.com/artist/5zJVmieIGGEeOKbIrXmhZi">Spotify</a>
+    </nav>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HORNEY — ANTI-RASO · Carbono</title>
+  <meta name="description" content="Rock alternativo de Joinville. Ouça ANTI-RASO e faça sua estampa da HORNEY com duas tintas e um verso do EP.">
+  <meta name="theme-color" content="#cecbc0">
+  <link rel="icon" type="image/png" href="../assets/eye-tight.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../assets/olho.js"></script>
+  <script defer src="../assets/versos.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body id="inicio">
+  <svg class="simbolos" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="externo" viewBox="0 0 20 20"><path d="M2 18 17 3M3 3h14v14"/></symbol>
+    <symbol id="mira" viewBox="0 0 40 40"><circle cx="20" cy="20" r="13"/><path d="M20 0v40M0 20h40"/></symbol>
+    <symbol id="tocar" viewBox="0 0 20 20"><path d="M3 1 19 10 3 19Z" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+  <a class="pular" href="#musica">Pular para as faixas</a>
+  <header class="faixa">
+    <div class="origem"><svg aria-hidden="true"><use href="#mira"/></svg> <span>Joinville / SC</span></div>
+    <nav aria-label="Principal">
+      <a href="#musica">Música</a>
+      <a href="#banda">Banda</a>
+      <a href="#videos">Vídeos</a>
+      <a href="#redes">Redes</a>
+    </nav>
+  </header>
+  <main>
+    <section class="prova faixa" aria-labelledby="titulo">
+      <div class="assinatura">
+        <h1 id="titulo">
+          <img src="horney.webp" alt="HORNEY" width="1098" height="441" id="logo">
+          <img src="anti-raso.webp" alt="ANTI-RASO" width="900" height="218" id="carimbo">
+        </h1>
+        <a class="ouvir" href="https://open.spotify.com/album/7EM81z5ydGQq04ZbkIE5aS">
+          <svg aria-hidden="true"><use href="#tocar"/></svg> Ouvir o EP no Spotify
+        </a>
+      </div>
+      <button class="arte" type="button" data-oraculo-input aria-label="Mover a lâmina para a próxima marca" aria-describedby="descricao">
+        <span class="lamina"><img id="laranja" src="ferrugem.webp" alt="" width="1380" height="1500" draggable="false"></span>
+        <img src="grafite.webp" id="preto" alt="" width="1800" height="1500" draggable="false">
+      </button>
+      <span id="descricao" class="sr">Duda canta de costas, com asas de inseto desenhadas a grafite. Arraste a lâmina com o sol laranja para sobrepor as tintas. Você também pode usar as setas ou escolher uma das quatro marcas.</span>
+      <div class="trilho" role="group" aria-label="Marcas da estampa. Use as setas ou escolha um número.">
+        <button data-oraculo-input type="button" aria-label="Marca 1" aria-pressed="false"><svg aria-hidden="true"><use href="#mira"/></svg>01</button>
+        <button data-oraculo-input type="button" aria-label="Marca 2" aria-pressed="false"><svg aria-hidden="true"><use href="#mira"/></svg>02</button>
+        <button data-oraculo-input type="button" aria-label="Marca 3" aria-pressed="false"><svg aria-hidden="true"><use href="#mira"/></svg>03</button>
+        <button data-oraculo-input type="button" aria-label="Marca 4" aria-pressed="false"><svg aria-hidden="true"><use href="#mira"/></svg>04</button>
+        <span class="cursor" aria-hidden="true"><horney-olho aria-hidden="true"></horney-olho></span>
+      </div>
+      <div class="legenda" aria-live="polite" aria-atomic="true">
+        <div class="convite">
+          <h2>Faça sua estampa</h2>
+          <p>Deslize o Olho ou toque numa das quatro marcas para revelar um verso.</p>
+          <svg class="rabisco" viewBox="0 0 140 66" aria-hidden="true"><path d="M2 63C25 28 70 4 124 15M8 61C34 25 78 8 129 15L99 3M110 1l25 15-32 17 13-9"/></svg>
+        </div>
+        <div data-oraculo-result hidden>
+          <q></q>
+          <p>HORNEY <span aria-hidden="true"> / </span> <a class="direta"><svg aria-hidden="true"><use href="#tocar"/></svg><span></span></a></p>
+          <div class="acoes">
+            <button id="baixar" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1v14m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>Baixar estampa</button>
+            <button data-oraculo-reset type="button">Recomeçar</button>
+          </div>
+          <p id="aviso" role="status"></p>
+        </div>
+      </div>
+    </section>
+    <section id="musica" aria-labelledby="ep">
+      <div class="faixa disco">
+        <img class="capa" loading="lazy" src="../assets/cover-anti-raso.jpg" alt="Capa de ANTI-RASO: uma porta aberta sobre o mar, sob raios cor-de-rosa." width="640" height="640">
+        <div>
+          <p class="etiqueta">EP / <time datetime="2026-07-30">30.07.2026</time></p>
+          <h2 id="ep">ANTI-RASO</h2>
+          <ol class="musicas" aria-label="Faixas no Spotify">
+            <li><a href="https://open.spotify.com/track/7KteAUfbNB4CtxnbMudBad"><span><b>OFF!</b></span><time datetime="PT3M19S">3:19</time><svg aria-hidden="true"><use href="#externo"/></svg></a></li>
+            <li><a href="https://open.spotify.com/track/3SYpLwh1ChHyNEOn5TNOWy"><span><b>QUEBRA-CABEÇA</b> <small>com Dani Buarque</small></span><time datetime="PT4M20S">4:20</time><svg aria-hidden="true"><use href="#externo"/></svg></a></li>
+            <li><a href="https://open.spotify.com/track/0aJtgSakI5r87CfAqNdDXP"><span><b>MERGULHAR</b></span><time datetime="PT3M45S">3:45</time><svg aria-hidden="true"><use href="#externo"/></svg></a></li>
+            <li><a href="https://open.spotify.com/track/2p5r9m60eSDxMGey8GRubR"><span><b>ROMÂNTICA</b></span><time datetime="PT2M28S">2:28</time><svg aria-hidden="true"><use href="#externo"/></svg></a></li>
+          </ol>
+          <a class="texto" href="https://open.spotify.com/album/7EM81z5ydGQq04ZbkIE5aS">Ouvir o EP no Spotify <svg aria-hidden="true"><use href="#externo"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section class="faixa banda" id="banda" aria-labelledby="sobre">
+      <div>
+        <h2 id="sobre">A HORNEY</h2>
+        <p>A HORNEY é uma banda de rock alternativo de Joinville, Santa Catarina. Duda Maiolini e Rafa Bello assinam as composições do quarteto.</p>
+        <p>Em 2022, a banda lançou o primeiro EP, <i lang="en">Four Rooms for Four Fools</i>. No segundo, <i>ANTI-RASO</i>, de 2026, Dani Buarque divide o microfone com Duda em “Quebra-Cabeça”.</p>
+        <section id="videos" aria-labelledby="youtube">
+          <h3 class="etiqueta" id="youtube">Vídeos / YouTube</h3>
+          <a href="https://www.youtube.com/watch?v=9uP1P11at9M"><b lang="en">Fool’s Game</b><small>Clipe oficial</small><svg aria-hidden="true"><use href="#externo"/></svg></a>
+          <a href="https://www.youtube.com/watch?v=V9Rpgtc2vTs"><b>HORNEY ao vivo</b><time datetime="PT38S">0:38</time><svg aria-hidden="true"><use href="#externo"/></svg></a>
+        </section>
+      </div>
+      <img loading="lazy" src="../assets/ig-post-2.jpg" alt="Duda canta ao microfone em um show da HORNEY." width="640" height="640">
+    </section>
+  </main>
+  <footer class="faixa" id="redes">
+    <a href="#inicio" aria-label="HORNEY, voltar ao início"><img src="horney.webp" alt="HORNEY" width="1098" height="441"></a>
+    <nav aria-label="Redes da HORNEY">
+      <a href="https://www.instagram.com/horney.band/">Instagram</a>
+      <a href="https://www.tiktok.com/@horney.band">TikTok</a>
+      <a href="https://www.youtube.com/@bandaHorney">YouTube</a>
+      <a href="https://open.spotify.com/artist/5zJVmieIGGEeOKbIrXmhZi">Spotify</a>
+    </nav>
+  </footer>
+</body>
+</html>

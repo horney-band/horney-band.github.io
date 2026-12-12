@@ -34,7 +34,7 @@ img { width: 100%; height: auto; }
 .sumario a, footer a { text-decoration: none; padding: 14px 0; }
 .sumario a:hover, footer a:hover, .lista:hover, .acoes button:hover, #videos a:hover { color: var(--vermelho); }
 .titulo { width: 45vw; position: relative; }
-h1 { width: 108%; margin: 0 0 clamp(26px, 5vw, 92px) -2%; rotate: -6deg; }
+h1 { width: 105%; margin: 0 0 clamp(26px, 5vw, 92px) -2%; rotate: -6deg; }
 h1 img { filter: drop-shadow(-3px 3px #951c10); }
 .ouvir { display: inline-flex; justify-content: center; align-items: center; gap: .85em; background: var(--papel); padding: .95em 1.3em; text-transform: uppercase; text-decoration: none; color: #111; font-weight: 900; letter-spacing: -.035em; }
 .ouvir svg { width: .85em; height: .85em; }
@@ -49,24 +49,87 @@ h1 img { filter: drop-shadow(-3px 3px #951c10); }
 .foto { position: absolute; z-index: -1; right: 0; top: 0; width: 56%; height: 100%; isolation: isolate; }
 .retrato { height: 100%; object-fit: cover; object-position: 50% 36%; user-select: none; }
 .foto::before { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #0d0e0c8f, transparent 34%); }
-.fita {
+.rasgo {
   position: absolute;
-  top: 36%; left: 51%; translate: -50% -50%; rotate: -7deg;
-  display: grid; place-items: center; width: 83%; aspect-ratio: 3.2;
-  touch-action: none; user-select: none; cursor: grab;
-  filter: drop-shadow(1px 5px 3px #0007);
+  top: 36%; left: 54%; translate: -50% -50%; rotate: -7deg;
+  width: min(78%, 80svh); aspect-ratio: 4.4;
 }
-.fita::before { content: ''; position: absolute; width: 100%; height: 74%; background: url(fita.webp) center / 100% 100% no-repeat; }
+.fita, .frente, .pano, .dobra { position: absolute; inset: 0; }
+.fita {
+  --trama: repeating-linear-gradient(88deg, #2c0c0121 0 .8px, transparent .8px 3px),
+           repeating-linear-gradient(-1deg, #ffefca29 0 .8px, transparent .8px 2.5px);
+  width: 100%; height: 100%; touch-action: none; -webkit-user-select: none; user-select: none; cursor: grab;
+  filter: drop-shadow(0 2px 0 #4a1107b3) drop-shadow(2px 6px 4px #0007);
+}
 .fita:active { cursor: grabbing; }
-.fita:focus-visible { outline: 3px dashed white; }
-horney-olho { width: 36%; --luz: #faf5da; --tinta: #0f100f; rotate: 7deg; pointer-events: none; }
-.legenda { position: absolute; bottom: 7%; inset-inline: 10% 6%; text-align: center; }
-#convite, [data-oraculo-result] { margin-inline: auto; width: fit-content; padding: 1rem 1.6rem; background: #111 url(toner.webp); box-shadow: -4px 3px 0 #be281c; }
-#convite { rotate: -3deg; font: bold clamp(.88rem, 1.18vw, 1.25rem)/1.35 var(--mono); max-width: 36ch; text-wrap: balance; }
-#convite strong { display: block; font: 900 clamp(1.5rem, 2.25vw, 3rem)/1 Arial, sans-serif; text-transform: uppercase; letter-spacing: -.05em; margin-bottom: .32em; }
-[data-oraculo-result] p { font: 700 clamp(1.45rem, 2.2vw, 3rem)/1.1 Arial,sans-serif; letter-spacing: -.055em; outline: none; text-wrap: balance; }
+.fita:focus-visible { outline: 3px dashed white; outline-offset: 12px; }
+.fita > * { pointer-events: none; }
+.pano {
+  background: var(--trama),
+    linear-gradient(101deg, #6e130442, transparent 5% 18%, #640d0438 18.4%, #ffb79a47 19%, transparent 21% 75%, #ffdbc64d 78%, #48090038 78.4%, transparent 80%),
+    linear-gradient(#ffcbb432, transparent 5% 87%, #5a0f025e 98%),
+    var(--vermelho) url(fita.webp) center / 100% 100%;
+  clip-path: polygon(1% 0, 15% 1.2%, 32% .4%, 38% 1%, 62% 0, 83% 1.3%, 99.5% 0, 99% 6%, 100% 7%, 99.2% 16%, 99.6% 18%, 99.2% 21%, 100% 35%, 99.2% 49%, 100% 51%, 99.5% 55%, 99.8% 65%, 99% 77%, 100% 80%, 99.6% 88%, 100% 92%, 99% 99%, 84% 100%, 62% 99%, 40% 100%, 13% 99%, .3% 100%, 1% 91%, .5% 86%, 1% 83%, 0 79%, .7% 77%, 0 69%, .4% 62%, 0 61%, 1.2% 48%, .3% 51%, 1% 37%, 0 34%, .8% 26%, .3% 20%, .9% 15%, .2% 11%);
+}
+.fita:not(.puxando) .frente { clip-path: polygon(0 -30%, 100% -30%, 100% 35%, 89% 100%, 89% 130%, 0 130%); }
+.orelha { position: absolute; inset: 35% 0 0 89%; filter: drop-shadow(-5px -4px 5px #340600a8); }
+.orelha::after {
+  content: ''; position: absolute; inset: 0;
+  background: var(--trama), linear-gradient(39deg, #ad5442 2%, #f4ab86 14%, #ffe0ae 34%, #d87553 45%, #781c10 53%);
+  clip-path: polygon(0 100%, 4% 67%, 2% 53%, 6% 34%, 4% 16%, 21% 14%, 24% 10%, 45% 11%, 50% 6%, 77% 7%, 100% 0);
+}
+.risco { position: absolute; width: 17%; right: 12%; top: 28%; fill: none; stroke: #1a100ee6; stroke-width: 4; }
+horney-olho { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 33%; --luz: #faf5da; --tinta: #0f100f; rotate: 7deg; }
+.puxando .orelha, .fita:not(.puxando) .dobra { display: none; }
+.dobra {
+  transform-origin: left center;
+  filter: drop-shadow(10px 7px 9px #340900a8);
+  --sentido: to right;
+}
+.vertical .dobra {
+  transform-origin: center top;
+  filter: drop-shadow(2px 9px 7px #340900a8);
+  --sentido: to bottom;
+}
+.dobra::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--trama),
+    linear-gradient(var(--sentido), #751d0e, #ff8d6b 6%, #ffe2b6 16%, #f7b391 28%, #bc654b 59%, #e88860 79%, #fbbc97 99%, #6a2118);
+  clip-path: polygon(0 0, 32% 0, 99% 1%, 96% 11%, 100% 20%, 96% 36%, 99% 41%, 94% 58%, 99% 69%, 96% 78%, 100% 91%, 97% 100%, 41% 102%, 0 100%);
+}
+.vertical .dobra::before { clip-path: polygon(0 0,100% 0,100% 100%,86% 96%,82% 99%,79% 95%,66% 98%,45% 94%,39% 100%,29% 97%,21% 99%,9% 95%,0 100%); }
+.carimbo {
+  position: absolute; right: 9%; top: 6%; height: 88%; aspect-ratio: 1;
+  rotate: 12deg; color: #210f0c;
+  filter: drop-shadow(2px 3px 1px #10080080);
+}
+.carimbo.esquerda { left: 8%; right: auto; rotate: -6deg; }
+.carimbo::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--papel) url(toner.webp); background-blend-mode: screen;
+  clip-path: polygon(1% 3%, 94% 0, 98% 8%, 96% 19%, 100% 30%, 98% 80%, 92% 97%, 25% 96%, 18% 99%, 0 97%, 3% 64%, 1% 52%, 4% 48%);
+}
+.carimbo svg { position: absolute; inset: 9% 10%; width: 80%; height: 80%; fill: none; stroke: currentColor; stroke-width: 5; filter: drop-shadow(-2px 2px var(--vermelho)); }
+.carimbo span { position: absolute; bottom: 1%; right: 0; padding: .18em .36em; color: black; background: var(--vermelho); font: 700 clamp(.65rem, 1vw, 1rem)/1 var(--mono); rotate: -9deg; }
+
+.legenda { position: absolute; bottom: 6%; inset-inline: 10% 4%; text-align: center; }
+#convite, [data-oraculo-result] { margin-inline: auto; padding: 1rem; background: #111 url(toner.webp); box-shadow: -4px 3px 0 #be281c; }
+#convite { rotate: -2deg; font: bold clamp(.875rem, 1.05vw, 1.15rem)/1.3 var(--mono); width: min(100%, 26em); }
+#convite strong { display: block; font: 900 clamp(1.5rem, 2.25vw, 3rem)/1 Arial, sans-serif; text-transform: uppercase; letter-spacing: -.05em; margin-bottom: .25em; }
+.rumos { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: .65em; }
+.rumos button { display: grid; justify-items: center; align-content: center; gap: .25em; min-height: 54px; font: 700 1em/1 Arial,sans-serif; }
+.rumos svg { width: 1.9em; height: 1.45em; margin-bottom: .2em; color: var(--vermelho); }
+[data-tecla="ArrowLeft"] svg { rotate: 180deg; }
+[data-tecla="ArrowUp"] svg { rotate: -90deg; }
+[data-tecla="ArrowDown"] svg { rotate: 90deg; }
+.rumos button::after { content: ''; width: 6px; height: 6px; border: 1px solid #eee9d592; border-radius: 50%; margin-top: 2px; }
+.rumos button.descoberto::after { background: var(--vermelho); border-color: var(--vermelho); box-shadow: 0 0 0 2px #ff4c3140; }
+.rumos button:hover, .rumos .alvo { color: var(--vermelho); }
+.rumos button:hover svg, .rumos .alvo svg { color: var(--papel); }
+[data-oraculo-result] { width: fit-content; }
+[data-oraculo-result] p { font: 700 clamp(1.45rem, 2.2vw, 3rem)/1.1 Arial,sans-serif; letter-spacing: -.055em; text-wrap: balance; }
 [data-oraculo-result] small { font: bold .875rem var(--mono); display: block; margin: 10px auto; letter-spacing: .06em; }
-.acoes { display: flex; justify-content: center; align-items: center; gap: 1.25em; font-size: .94rem; }
+.acoes { display: flex; justify-content: center; align-items: center; gap: .5em 1.25em; font-size: .94rem; flex-wrap: wrap; }
 .acoes button { min-height: 44px; text-decoration: underline; text-underline-offset: .3em; }
 
 .papel { background: var(--papel); color: var(--tinta); }
@@ -106,15 +169,15 @@ footer > a { font: 900 32px/1 Arial,sans-serif; letter-spacing: -.07em; }
   h1 { width: min(82vw, 43svh); margin: 0 auto 3.2svh; }
   .disco { font-size: clamp(.91rem, 3.65vw, 1.2rem); padding: .9em 1.1em; }
   .lista { margin-left: 1em; }
-  .foto { position: relative; width: 100%; flex: 1; min-height: max(59svh, 94vw); }
+  .foto { position: relative; width: 100%; flex: 1; min-height: max(59svh, 94vw, 360px); }
   .retrato { position: absolute; inset: 0; z-index: -1; }
   .foto::before { background: linear-gradient(#161615, transparent 12%, transparent 70%, #0606049e); }
-  .fita { width: min(94%, 54svh); }
-  .legenda { inset-inline: 4%; bottom: 6%; }
-  #convite, [data-oraculo-result] { padding: .85rem 1rem; }
-  #convite { font-size: .83rem; }
-  .acoes { gap: .85em; font-size: .83rem; flex-wrap: wrap; }
-  .faixa { padding: .85em; min-height: 44px; }
+  .rasgo { left: 50%; width: min(90%, 54svh); }
+  .legenda { inset-inline: 4%; bottom: 4%; }
+  #convite, [data-oraculo-result] { padding: .7rem .55rem; }
+  #convite { font-size: clamp(.79rem, 3.5vw, 1rem); }
+  .acoes { gap: .35em .8em; font-size: clamp(.77rem, 3.35vw, .94rem); }
+  .faixa { padding: .7em; min-height: 44px; }
   .rodape { display: none; }
 }
 @media (max-width: 760px) {
@@ -127,8 +190,10 @@ footer > a { font: 900 32px/1 Arial,sans-serif; letter-spacing: -.07em; }
   .faixas a, #videos a { gap: .7em; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .fita:hover:not(:active) { rotate: -5deg; }
-  .fita { transition: rotate .18s ease-out; }
+  .fita:not(.puxando) .orelha { transition: scale .18s ease-out; transform-origin: right bottom; }
+  .fita:is(:hover, :focus-visible) .orelha { scale: 1.14; }
+  .rumos svg { transition: translate .15s ease-out; }
+  .rumos button:is(:hover, :focus-visible, .alvo) svg { translate: 0 -3px; }
   [data-oraculo-result] p { animation: rasgo .21s ease-out; }
   @keyframes rasgo { from { clip-path: polygon(0 0, 5% 0, 0 100%, 0 100%); } to { clip-path: polygon(0 0, 115% 0, 100% 100%, 0 100%); } }
 }

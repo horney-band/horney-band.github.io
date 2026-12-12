@@ -7,16 +7,35 @@
   <meta name="description" content="HORNEY, rock alternativo de Joinville. Ouça ANTI-RASO e arranque a fita do Olho pra descobrir seu verso.">
   <title>HORNEY — ANTI-RASO</title>
   <link rel="icon" href="../assets/eye-tight.png">
-  <link rel="stylesheet" href="style.css?v=a409fe8">
+  <link rel="stylesheet" href="style.css?v=5">
   <script src="../assets/olho.js" defer></script>
   <script src="../assets/versos.js" defer></script>
-  <script src="script.js?v=a409fe8" defer></script>
+  <script src="script.js?v=5" defer></script>
 </head>
 <body>
   <svg class="matrizes" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <path id="tocar" d="M3 1Q4 .4 5 1L18 9Q20 10 18 11L5 19Q3 20 3 18Z" fill="currentColor"/>
       <path id="seta" d="M1 19L20 2M5 3Q15 4 21 1Q18 9 19 17" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path id="puxar" d="M2 14 26 11 16 3 19 2 32 11 29 14 28 13 17 24 15 21 23 14 3 17ZM5 12 23 10 12 12Z" fill="currentColor"/>
+      <g id="aviao">
+        <path d="M6 49 88 10 57 88 40 56 13 49ZM41 57 87 12 33 52 28 78 47 66M28 78 40 57M48 62 56 77"/>
+        <path d="M3 84 11 79M14 73 19 69M6 68 20 59" stroke-width="2.8"/>
+      </g>
+      <g id="ar">
+        <path d="M46 7 45 41 26 58M55 8 54 41 74 57M22 60 27 57 28 65M71 65 73 57 80 59"/>
+        <path d="M35 29C22 19 2 66 7 86 9 94 35 84 41 77L43 56M65 28C78 23 99 70 91 88 86 94 63 83 58 77L57 56"/>
+        <path d="M25 9 31 17M14 20 21 23M76 7 70 16M86 20 78 23" stroke-width="3"/>
+      </g>
+      <g id="onda">
+        <path d="M5 44Q44 -14 94 43 48 97 5 44ZM31 27Q27 58 51 59T68 26"/>
+        <path fill="currentColor" d="M43 40C45 21 66 35 55 49Q43 55 43 40Z"/>
+        <path d="M5 69Q16 82 29 71T53 71 75 70 94 68M9 83Q19 94 31 84T54 84 77 83 92 81"/>
+      </g>
+      <g id="coracao">
+        <path d="M52 89C45 78 -12 43 13 18 29 2 47 22 49 32 64 -2 104 13 87 46 79 63 55 79 52 89Z"/>
+        <path d="M7 73 89 22 86 12M90 22 98 23M79 29 74 18M79 29 91 31M10 60 6 74 20 74"/>
+      </g>
     </defs>
   </svg>
   <main>
@@ -37,11 +56,34 @@
       <div class="foto">
         <img class="retrato" src="palco.webp" width="1320" height="1400" alt="Duda Maiolini cantando ao microfone, em preto e branco." fetchpriority="high">
         <div class="oraculo" hidden>
-          <button class="fita" type="button" data-oraculo-input aria-label="Arrancar a fita" aria-describedby="convite">
-            <horney-olho aria-hidden="true"></horney-olho>
-          </button>
+          <div class="rasgo">
+            <div class="carimbo" hidden aria-hidden="true">
+              <svg viewBox="0 0 100 100"><use/></svg>
+              <span></span>
+            </div>
+            <button class="fita" type="button" data-oraculo-input aria-label="Arrancar a fita" aria-describedby="instrucao">
+              <span class="frente">
+                <span class="pano"></span>
+                <svg class="risco" viewBox="0 0 120 54" aria-hidden="true">
+                  <path d="M2 20Q51 -2 102 38L79 34 111 44 96 12M28 10Q69 5 106 40"/>
+                </svg>
+                <horney-olho aria-hidden="true"></horney-olho>
+                <span class="orelha"></span>
+              </span>
+              <span class="dobra"></span>
+            </button>
+          </div>
           <div class="legenda">
-            <p id="convite"><strong>Arranque a fita.</strong> Arraste o Olho ou use as setas pra revelar um verso.</p>
+            <div id="convite">
+              <strong>Arranque a fita.</strong>
+              <p id="instrucao">Arraste o Olho ou use as setas.<br>Cada direção revela um verso.</p>
+              <div class="rumos" role="group" aria-label="Escolha uma direção">
+                <button type="button" data-tecla="ArrowLeft" data-desenho="aviao" aria-label="Esquerda: sumir"><svg viewBox="0 0 34 26" aria-hidden="true"><use href="#puxar"/></svg>Sumir</button>
+                <button type="button" data-tecla="ArrowUp" data-desenho="ar" aria-label="Cima: respirar"><svg viewBox="0 0 34 26" aria-hidden="true"><use href="#puxar"/></svg>Respirar</button>
+                <button type="button" data-tecla="ArrowDown" data-desenho="onda" aria-label="Baixo: ir fundo"><svg viewBox="0 0 34 26" aria-hidden="true"><use href="#puxar"/></svg>Ir fundo</button>
+                <button type="button" data-tecla="ArrowRight" data-desenho="coracao" aria-label="Direita: amar"><svg viewBox="0 0 34 26" aria-hidden="true"><use href="#puxar"/></svg>Amar</button>
+              </div>
+            </div>
             <div data-oraculo-result hidden>
               <p tabindex="-1"><q></q> <small>— HORNEY</small></p>
               <div class="acoes">

@@ -7,10 +7,10 @@
   <meta name="description" content="HORNEY, rock alternativo de Joinville. Ouça ANTI-RASO, veja os vídeos da banda e sintonize o Oráculo do Olho.">
   <title>HORNEY — ANTI-RASO</title>
   <link rel="icon" href="../assets/eye-tight.png" type="image/png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=5">
   <script defer src="../assets/olho.js"></script>
   <script defer src="../assets/versos.js"></script>
-  <script defer src="script.js?v=a409fe8"></script>
+  <script defer src="script.js?v=5"></script>
 </head>
 <body id="inicio">
   <a class="skip" href="#musica">Pular para a música</a>
@@ -58,25 +58,44 @@
       <section class="oracle" aria-label="Oráculo do Olho">
         <div class="field">
           <canvas aria-hidden="true"></canvas>
-          <horney-olho aria-hidden="true"></horney-olho>
+          <div class="dial" aria-hidden="true">
+            <div class="rotor"></div>
+            <horney-olho aria-hidden="true"></horney-olho>
+          </div>
         </div>
         <div class="console">
-          <div class="tuning">
-            <h2><span>Oráculo <i>do Olho</i></span><i class="fragment" hidden></i></h2>
+          <div class="receiver">
+            <div class="readout" aria-hidden="true">
+              <span class="fm">FM <i></i></span>
+              <span class="frequency">98,0</span>
+              <span class="unit">MHz</span>
+            </div>
             <div class="scale">
-              <div class="ticks" aria-hidden="true"></div>
-              <div class="needle" aria-hidden="true">
-                <svg viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m8 2-5 5 5 5M20 2l5 5-5 5"/></svg>
+              <div class="presets" role="group" aria-label="Revelar um verso por frequência"></div>
+              <div class="track">
+                <div class="ticks" aria-hidden="true"></div>
+                <div class="needle" aria-hidden="true"></div>
+                <input data-oraculo-input type="range" min="0" max="1000" step="1" value="500" aria-label="Sintonia do Oráculo do Olho" aria-valuetext="98,0 MHz, entre sinais" aria-describedby="instrucoes">
               </div>
-              <input data-oraculo-input type="range" min="0" max="1000" step="1" value="500" aria-label="Sintonia do Oráculo do Olho" aria-valuetext="Entre sinais" aria-describedby="instrucoes">
             </div>
-            <div class="action">
-              <p id="instrucoes">Arraste as ondas ou toque nos pontos para captar um sinal.</p>
-              <button type="button" class="pill" data-oraculo-read hidden>Fixar sinal <svg viewBox="0 0 23 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M0 8h21m-7-7 7 7-7 7"/></svg></button>
+            <button type="button" class="sound" aria-label="Som da sintonia" title="Som da sintonia" aria-pressed="false" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true">
+                <path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/>
+                <path class="muted" d="m16 10 5 5m0-5-5 5"/>
+                <path class="audible" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+              </svg>
+              Som
+            </button>
+          </div>
+          <div class="tuning">
+            <div>
+              <h2><span>Oráculo <i>do Olho</i></span><i class="fragment" hidden></i></h2>
+              <p id="instrucoes">Arraste a agulha ou toque numa frequência.</p>
             </div>
+            <button type="button" class="pill" data-oraculo-read>Revelar verso <svg viewBox="0 0 23 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M0 8h21m-7-7 7 7-7 7"/></svg></button>
           </div>
           <div data-oraculo-result hidden>
-            <p><q></q> — HORNEY</p>
+            <p><q></q><span>HORNEY</span></p>
             <div class="result-actions">
               <a class="pill"><svg aria-hidden="true"><use href="#play"/></svg>Ouvir <span></span></a>
               <button type="button" data-oraculo-reset>Sintonizar de novo</button>
@@ -88,7 +107,7 @@
     </div>
 
     <section class="release inset" id="musica" aria-labelledby="ep">
-      <img class="cover" src="../assets/cover-anti-raso.jpg" width="640" height="640" alt="Capa de ANTI-RASO: uma porta aberta no mar, sob o Olho.">
+      <img class="cover" src="../assets/cover-anti-raso.jpg" width="640" height="640" alt="Capa de ANTI-RASO: uma porta aberta no mar sob um céu cortado por raios.">
       <div class="record">
         <div class="details"><p class="tag">EP &nbsp; / &nbsp; 2026</p><a href="https://open.spotify.com/album/7EM81z5ydGQq04ZbkIE5aS">Ouvir no Spotify <svg aria-hidden="true"><use href="#externo"/></svg></a></div>
         <h2 id="ep">ANTI-RASO</h2>
