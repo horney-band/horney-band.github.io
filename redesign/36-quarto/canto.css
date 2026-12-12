@@ -1,0 +1,71 @@
+/* The chill corner: one canvas and its touch targets.
+   --a is the drawing's ratio and --b how far down it must stay in view: the stage
+   covers the room from the top, and shrinks only to keep the ashtray on screen. */
+#canto { --a: 1.875; --b: .87; }
+#canto .palco {
+  --sw: min(max(100cqw, 100cqh * var(--a)), 100cqh * var(--a) / var(--b));
+  position: absolute;
+  top: 0;
+  left: calc((100cqw - var(--sw)) / 2);
+  width: var(--sw);
+  height: calc(var(--sw) / var(--a));
+}
+/* Where the drawing ends inside the room, it melts into the ink. */
+#canto .palco::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --fx: min(max(0px, 100cqw - var(--sw)) * 4, 9cqh);
+  background:
+    linear-gradient(90deg, var(--ink), transparent var(--fx)),
+    linear-gradient(270deg, var(--ink), transparent var(--fx));
+}
+#canto canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: saturate(1.12) contrast(1.04);
+}
+#canto .palco button {
+  position: absolute;
+  min-width: 44px;
+  min-height: 44px;
+  translate: -50% 0;
+  border-radius: 40%;
+  -webkit-tap-highlight-color: transparent;
+}
+#canto .palco button:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; box-shadow: none; }
+#canto .palco .gaveta { border-radius: 12%; }
+#canto .gaveta:not(.visto) .lampejo { animation-duration: 4s; }
+#canto .gaveta[aria-expanded="true"] .lampejo { display: none; }
+.room:has(.bolso button:nth-child(2)) .aviso { --pocket-width: 106px; }
+.room:has(.bolso button:nth-child(3)) .aviso { --pocket-width: 158px; }
+#canto :is(.voltar, .viagem) {
+  position: absolute;
+  z-index: 1;
+  top: clamp(6px, 2cqh, 18px);
+  left: 4vw;
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  min-height: 44px;
+  padding: 0 1em 0 .8em;
+  border: 1.5px solid #ffebc673;
+  border-radius: 100px;
+  background: #0c0c19b8;
+  font: bold .8125rem/1 var(--type);
+}
+#canto .viagem { left: auto; right: 4vw; padding-inline: 1em; }
+#canto .viagem::before { content: '▶'; color: var(--hot); }
+#canto.viajando .viagem::before { content: '■'; }
+#canto :is(.voltar, .viagem):hover { border-color: var(--paper); background: var(--paper); color: var(--ink); }
+/* A pointed or focused thing holds its glint steady, as in the room. */
+#canto .palco button:is(:hover, :focus-visible) .lampejo { opacity: 1; animation: none; }
+
+@media (max-aspect-ratio: 7/5) {
+  #canto { --a: 1.2973; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #canto :is(.voltar, .viagem) { transition: background-color .15s, color .15s, border-color .15s; }
+}

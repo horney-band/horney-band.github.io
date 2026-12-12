@@ -1,0 +1,353 @@
+/* Horkut: a tela do notebook. O ID vence as regras globais de dialog em style.css. */
+#horkut {
+  --hk-fundo: #d4e6fb;
+  --hk-painel: #fff;
+  --hk-faixa: #e8f0fc;
+  --hk-faixa2: #f5f8fe;
+  --hk-borda: #a9bfe3;
+  --hk-tinta: #1c1c1c;
+  --hk-fraco: #4a5568;
+  --hk-link: #1d4fa3;
+  --hk-rosa: #c2006b;
+  --hk-cab: #bfd0ea;
+  --hk-azul: #17366e;
+  inset: 0;
+  margin: auto;
+  width: min(720px, 94vw);
+  height: min(470px, 100dvh - 24px);
+  max-height: none;
+  padding: 0;
+  overflow: visible;
+  transform: none;
+  transform-origin: var(--hk-ox, 50%) var(--hk-oy, 50%);
+  filter: none;
+  color: var(--hk-tinta);
+  color-scheme: light;
+  font: 13px/1.45 Verdana, Tahoma, 'DejaVu Sans', sans-serif;
+}
+#horkut::backdrop { background: #0c0c19c7; }
+#horkut [hidden] { display: none !important; }
+#horkut :focus-visible { outline: 2px solid var(--hk-rosa); outline-offset: 2px; box-shadow: none; }
+#horkut [tabindex="-1"]:focus { outline: 0; }
+#horkut h2, #horkut h3, #horkut ul, #horkut dl, #horkut dd { margin: 0; }
+#horkut ul { padding: 0; list-style: none; }
+#horkut button:active { transform: translateY(1px); }
+
+/* A tampa: moldura escura, câmera, luz de energia. */
+#horkut .hk-tela {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0 8px 9px;
+  border: 1px solid #2c2942;
+  border-radius: 12px 12px 8px 8px;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px #05040a, 0 20px 50px #05040ab3, 0 0 80px #8fb4ee2e;
+}
+#horkut .hk-tela::after {
+  content: '';
+  position: absolute;
+  right: 18px;
+  bottom: 3px;
+  width: 5px;
+  height: 2px;
+  background: #7fe9e0;
+}
+#horkut .hk-aro { display: flex; flex: none; align-items: center; justify-content: flex-end; height: 32px; }
+#horkut .hk-aro::before {
+  content: '';
+  position: absolute;
+  left: calc(50% - 3px);
+  top: 13px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #2f2c48;
+}
+#horkut .hk-fechar {
+  position: relative;
+  height: 100%;
+  padding: 0 4px;
+  color: var(--paper);
+  font: bold 12px/1 var(--type);
+  letter-spacing: .04em;
+}
+#horkut .hk-fechar span { font: 18px/0 Arial, sans-serif; vertical-align: -2px; }
+#horkut .hk-fechar:hover { color: var(--hot); }
+#horkut .hk-fechar:focus-visible { outline-color: var(--paper); }
+
+/* Área de toque de 44px sem mexer no layout de época. */
+#horkut :is(.hk-fechar, .hk-aba, .hk-sair, .hk-link, .hk-botao, .hk-troca)::before {
+  content: '';
+  position: absolute;
+  inset: -7px -3px;
+}
+
+/* A página. */
+#horkut .hk-pagina {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--hk-fundo);
+}
+#horkut .hk-topo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 14px;
+  min-height: 42px;
+  padding: 0 12px;
+  border-bottom: 1px solid #98b2dc;
+  background: linear-gradient(#eef4fd, var(--hk-cab));
+}
+#horkut .hk-logo {
+  display: inline-flex;
+  align-items: center;
+  color: #d4006f;
+  font: 700 24px/1 'Trebuchet MS', Verdana, sans-serif;
+  letter-spacing: -1px;
+}
+#horkut .hk-logo img { position: relative; top: .07em; width: auto; height: .74em; margin: 0 1px; }
+#horkut nav { display: flex; align-items: center; gap: 2px; }
+#horkut .hk-aba, #horkut .hk-sair {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 5px;
+  color: var(--hk-azul);
+  font-size: 12px;
+  font-weight: 700;
+}
+#horkut .hk-aba:hover { background: #ffffff73; }
+#horkut .hk-aba[aria-current] { background: var(--hk-painel); color: var(--hk-link); }
+#horkut .hk-sair { margin-left: auto; padding: 0 2px; font-weight: 400; text-decoration: underline; }
+#horkut .hk-sair:hover { color: var(--hk-rosa); }
+#horkut .hk-novo {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--hk-rosa);
+  color: #fff;
+  font-size: 11px;
+}
+
+#horkut .hk-corpo {
+  display: grid;
+  flex: 1;
+  grid-template: minmax(0, 1fr) / 128px minmax(0, 1fr);
+  gap: 10px;
+  min-height: 0;
+  padding: 10px;
+}
+#horkut .hk-caixa { border: 1px solid var(--hk-borda); border-radius: 8px; background: var(--hk-painel); }
+#horkut .hk-cab {
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--hk-borda);
+  border-radius: 7px 7px 0 0;
+  background: var(--hk-cab);
+  color: var(--hk-azul);
+  font-size: 13px;
+  font-weight: 700;
+}
+#horkut .hk-miolo { padding: 10px 12px; }
+#horkut .hk-vista {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hk-borda) transparent;
+}
+
+/* Fotos: recortes dos posts, como na tela desenhada. */
+#horkut .hk-av {
+  display: block;
+  aspect-ratio: 1;
+  border: 1px solid var(--hk-borda);
+  border-radius: 6px;
+  background: var(--hk-faixa) no-repeat;
+}
+#horkut .hk-eu { align-self: start; padding: 8px; text-align: center; }
+#horkut .hk-meu { display: grid; gap: 6px; width: 100%; color: var(--hk-azul); font-weight: 700; }
+#horkut .hk-meu:hover { color: var(--hk-rosa); }
+#horkut .hk-humor { color: var(--hk-fraco); font-size: 12px; overflow-wrap: anywhere; }
+
+/* Links e botões. */
+#horkut .hk-link { position: relative; color: var(--hk-link); text-decoration: underline; }
+#horkut .hk-link:hover, #horkut .hk-troca:hover { color: var(--hk-rosa); }
+#horkut .hk-troca {
+  position: relative;
+  color: inherit;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline dashed;
+  text-underline-offset: 3px;
+}
+#horkut .hk-troca [aria-hidden] { display: inline-block; margin-left: 5px; }
+#horkut .hk-vira { display: inline-block; }
+#horkut .hk-botao {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid #8eaad8;
+  border-radius: 5px;
+  background: linear-gradient(#fff, #dce6f5);
+  color: var(--hk-azul);
+  font-size: 12px;
+  font-weight: 700;
+}
+#horkut .hk-botao:hover { border-color: var(--hk-rosa); }
+#horkut .hk-vai { border-color: #2f5fb3; background: #2f5fb3; color: #fff; }
+#horkut .hk-botao[aria-pressed="true"] { border-color: var(--hk-rosa); background: var(--hk-rosa); color: #fff; }
+#horkut .hk-estrela { display: inline-block; color: var(--hk-rosa); }
+#horkut .hk-botao .hk-estrela { color: inherit; }
+
+/* Início. */
+#horkut .hk-oi { color: var(--hk-azul); font-size: 20px; line-height: 1.2; }
+#horkut .hk-oi + p { margin-top: 4px; }
+#horkut .hk-sorte { margin-top: 4px; color: var(--hk-rosa); }
+#horkut .hk-grade { display: grid; grid-template-columns: repeat(4, minmax(0, 84px)); gap: 10px; }
+#horkut .hk-amigo {
+  display: grid;
+  gap: 4px;
+  color: var(--hk-link);
+  font-size: 12px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+#horkut .hk-amigo:hover { color: var(--hk-rosa); }
+#horkut :is(.hk-amigo, .hk-meu, .hk-fila):hover .hk-av { border-color: var(--hk-rosa); }
+
+/* Perfis: as linhas zebradas de sempre. */
+#horkut .hk-campos { display: grid; gap: 2px; padding: 8px; }
+#horkut .hk-miolo .hk-campos { padding: 0; }
+#horkut .hk-campos div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 10px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: var(--hk-faixa2);
+}
+#horkut .hk-campos div:nth-child(odd) { background: var(--hk-faixa); }
+#horkut .hk-campos dt { color: var(--hk-fraco); font-size: 12px; text-align: right; }
+#horkut .hk-ficha { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+#horkut .hk-ficha h2 { color: var(--hk-azul); font-size: 18px; line-height: 1.2; }
+#horkut .hk-quando { color: var(--hk-fraco); font-size: 12px; }
+#horkut .hk-sou { margin-block: 10px; }
+#horkut .hk-campos + p { margin-top: 8px; }
+
+/* Listas de amigos e recados. */
+#horkut .hk-lista > li + li { border-top: 1px solid var(--hk-faixa); }
+#horkut .hk-fila {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  padding: 8px 12px;
+  text-align: left;
+}
+#horkut .hk-fila:focus-visible { outline-offset: -2px; }
+#horkut .hk-fila b { display: block; color: var(--hk-link); }
+#horkut .hk-fila:hover b { color: var(--hk-rosa); }
+#horkut .hk-fila small { display: block; color: var(--hk-fraco); font-size: 12px; }
+#horkut .hk-recado { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 10px; padding: 10px 12px; }
+#horkut .hk-recado .hk-av { align-self: start; }
+#horkut .hk-recado .hk-link { font-weight: 700; }
+#horkut .hk-recado [data-responder] { margin-top: 6px; font-size: 12px; font-weight: 400; }
+#horkut .hk-meus { display: grid; gap: 4px; margin-top: 6px; }
+#horkut .hk-meus:empty { display: none; }
+#horkut .hk-meus li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 8px;
+  border-left: 2px solid var(--hk-cab);
+  background: var(--hk-faixa2);
+  overflow-wrap: anywhere;
+}
+#horkut .hk-meus .hk-link { flex: none; font-size: 12px; font-weight: 400; }
+#horkut .hk-form { display: flex; gap: 6px; margin-top: 8px; }
+#horkut .hk-meus:empty + .hk-form { margin-top: 0; }
+#horkut .hk-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--hk-borda);
+  border-radius: 5px;
+  background: #fff;
+  font-size: 13px;
+}
+#horkut .hk-form input::placeholder { color: var(--hk-fraco); opacity: 1; }
+
+@media (pointer: coarse) {
+  #horkut .hk-form input { min-height: 40px; font-size: 16px; }
+  #horkut .hk-botao { min-height: 40px; }
+}
+/* Celular deitado: a tela ocupa a altura toda. */
+@media (max-height: 480px) {
+  #horkut { width: min(720px, 100vw - 24px); height: calc(100dvh - 12px); }
+  #horkut .hk-corpo { grid-template-columns: 104px minmax(0, 1fr); gap: 8px; padding: 8px; }
+  #horkut .hk-vista { gap: 8px; }
+}
+/* Celular em pé: uma coluna, eu viro uma faixa. */
+@media (max-width: 600px) {
+  #horkut { height: min(540px, 100dvh - 24px); }
+  #horkut .hk-topo { gap: 8px; padding: 0 8px; }
+  #horkut .hk-logo { font-size: 20px; }
+  #horkut .hk-aba { padding: 0 7px; }
+  #horkut .hk-corpo { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
+  #horkut .hk-eu { display: flex; align-items: center; gap: 8px; padding: 6px 8px; text-align: left; }
+  #horkut .hk-meu { display: flex; align-items: center; gap: 8px; width: auto; }
+  #horkut .hk-meu .hk-av { width: 34px; }
+  #horkut .hk-campos div { grid-template-columns: 84px minmax(0, 1fr); }
+  #horkut .hk-ficha { grid-template-columns: 52px minmax(0, 1fr) auto; gap: 10px; }
+}
+@media (max-width: 360px) {
+  #horkut .hk-logo { font-size: 18px; }
+  #horkut .hk-topo { gap: 5px; }
+  #horkut .hk-aba { padding: 0 5px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #horkut[open] { animation: hk-abre .28s cubic-bezier(.2, .9, .3, 1.12) backwards; }
+  #horkut[open]::backdrop { animation: hk-fundo .28s ease-out backwards; }
+  #horkut.hk-fechando { animation: hk-fecha .16s ease-in forwards; }
+  #horkut.hk-fechando::backdrop { animation: hk-some .16s ease-in forwards; }
+  #horkut .hk-vista > * { animation: hk-entra .18s ease-out backwards; }
+  #horkut .hk-vista > :nth-child(2) { animation-delay: .05s; }
+  #horkut .hk-vira { animation: hk-vira .2s ease-out; }
+  #horkut .hk-chegou { animation: hk-chega .6s ease-out; }
+  #horkut .hk-novo { animation: hk-pulso .45s .4s 2 ease-out; }
+  #horkut .hk-pop .hk-estrela { animation: hk-pulso .3s ease-out; }
+  #horkut .hk-av { transition: transform .15s ease-out, border-color .15s; }
+  #horkut :is(.hk-amigo, .hk-meu):hover .hk-av { transform: translateY(-2px); }
+  #horkut :is(.hk-aba, .hk-botao) { transition: background-color .15s, border-color .15s, color .15s; }
+  @keyframes hk-abre { from { transform: scale(.35); opacity: 0; } }
+  @keyframes hk-fecha { to { transform: scale(.35); opacity: 0; } }
+  @keyframes hk-fundo { from { opacity: 0; } }
+  @keyframes hk-some { to { opacity: 0; } }
+  @keyframes hk-entra { from { transform: translateY(6px); opacity: 0; } }
+  @keyframes hk-vira { from { transform: translateY(-.5em); opacity: 0; } }
+  @keyframes hk-chega { from { transform: translateX(-8px); background: #fff6c4; opacity: 0; } 30% { transform: none; background: #fff6c4; opacity: 1; } }
+  @keyframes hk-pulso { 40% { transform: scale(1.45); } }
+}

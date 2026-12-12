@@ -6,11 +6,20 @@
   <meta name="theme-color" content="#0c0c19">
   <title>HORNEY — O quarto de ANTI-RASO</title>
   <meta name="description" content="Um quarto em Joinville, quatro lembranças e as quatro músicas de ANTI-RASO, EP da HORNEY.">
-  <link rel="icon" href="../assets/eye.png">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="../assets/olho.js"></script>
-  <script defer src="../assets/versos.js"></script>
-  <script defer src="script.js"></script>
+  <link rel="canonical" href="https://horney.band/">
+  <link rel="icon" href="/redesign/assets/eye.png">
+  <link rel="stylesheet" href="/redesign/36-quarto/style.css?v=mar">
+  <link rel="stylesheet" href="/redesign/36-quarto/aventura.css?v=equilibrio">
+  <link rel="stylesheet" href="/redesign/36-quarto/horkut.css">
+  <link rel="stylesheet" href="/redesign/36-quarto/sacada.css?v=poster">
+  <link rel="stylesheet" href="/redesign/36-quarto/canto.css">
+  <script defer src="/redesign/assets/olho.js"></script>
+  <script defer src="/redesign/assets/versos.js"></script>
+  <script defer src="/redesign/36-quarto/script.js?v=inicio"></script>
+  <script defer src="/redesign/36-quarto/aventura.js?v=inicio"></script>
+  <script defer src="/redesign/36-quarto/horkut.js?v=inicio"></script>
+  <script defer src="/redesign/36-quarto/sacada.js?v=inicio"></script>
+  <script defer src="/redesign/36-quarto/canto.js?v=inicio"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -18,9 +27,16 @@
     <symbol id="brilho" viewBox="0 0 40 40"><path d="M20 1 24 15 38 20 24 24 20 39 16 24 2 20 16 15Z" fill="currentColor"/></symbol>
     <symbol id="seta" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3H17V16" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="link" viewBox="0 0 24 24"><path d="M10 14 14 10M9 9 13 5A4.3 4.3 0 0 1 19 11L15 15M15 15 11 19A4.3 4.3 0 0 1 5 13L9 9" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+    <symbol id="ir" viewBox="0 0 12 20"><path d="M2 2 10 10 2 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></symbol>
+    <symbol id="celular" viewBox="0 0 16 16"><rect x="4.5" y="1.5" width="7" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
   </svg>
+  <dialog class="girar" aria-labelledby="orientacao">
+    <svg aria-hidden="true"><use href="#celular"/></svg>
+    <h2 id="orientacao">Vire o celular</h2>
+    <p>O quarto da HORNEY abre na horizontal.</p>
+  </dialog>
   <main>
-    <section class="room" id="inicio" aria-labelledby="titulo">
+    <section class="room" id="inicio" data-scene="quarto" aria-labelledby="titulo">
       <h1 class="sr" id="titulo">HORNEY — O quarto de ANTI-RASO</h1>
       <header>
         <a href="#inicio" class="home" aria-label="HORNEY, início"><horney-olho aria-hidden="true"></horney-olho><span>HORNEY</span></a>
@@ -33,37 +49,74 @@
       </header>
       <div class="stage">
         <picture>
-          <source media="(max-aspect-ratio: 6/5)" srcset="quarto-m.webp">
-          <img class="art" alt="Quarto de fã ao entardecer. Um pôster da HORNEY sobre a escrivaninha, guitarra na janela e luzinhas acesas." src="quarto.webp" fetchpriority="high" width="1200" height="640">
+          <source media="(max-aspect-ratio: 157/100)" srcset="/redesign/36-quarto/quarto-m.webp?v=mar" width="960" height="740">
+          <img class="art" alt="Quarto de fã no 22º andar, ao entardecer. Entre as fotos da banda, um pôster da HORNEY mostra uma porta no meio do mar. Na escrivaninha, notebook aberto, luminária, fone, TV e caderno. À esquerda, a porta de vidro da sacada. À direita, uma guitarra no pedestal." src="/redesign/36-quarto/quarto.webp?v=mar" fetchpriority="high" width="1200" height="640">
+        </picture>
+        <picture>
+          <source media="(max-aspect-ratio: 157/100)" srcset="/redesign/36-quarto/luz-m.webp?v=mar">
+          <img class="azul" src="/redesign/36-quarto/luz.webp?v=mar" alt="" fetchpriority="low">
         </picture>
         <div class="changes" aria-hidden="true"></div>
-        <div role="group" aria-label="Objetos do quarto" aria-describedby="instrucao">
+        <div class="atmosfera" aria-hidden="true">
+          <svg class="vapor" viewBox="0 0 44 72" fill="none" stroke="currentColor" stroke-linecap="round">
+            <path d="M16 70C32 48 0 47 16 28S24 12 20 4"/>
+            <path d="M26 70C10 53 39 44 28 31S21 16 33 2"/>
+          </svg>
+          <span class="poeira"></span><span class="poeira"></span>
+          <span class="abajur"></span><span class="tubo"></span>
+        </div>
+        <div role="group" aria-label="Objetos do quarto">
+          <button class="porta" type="button" aria-label="Porta da sacada">
+            <svg class="cadeado" viewBox="0 0 10 12" shape-rendering="crispEdges" aria-hidden="true"><path class="arco" d="M2 6V3H3V2H7V3H8V6H7V3H3V6Z"/><path d="M1 6H9V12H1Z"/><path class="furo" d="M4 8H6V10H4Z"/></svg>
+          </button>
+          <button class="guitarra" type="button" aria-label="Guitarra"></button>
           <button class="object tv" type="button" data-oraculo-input="tv" aria-haspopup="dialog">
             <span class="spark"><svg aria-hidden="true"><use href="#brilho"/></svg><span>Trocar de canal</span></span>
           </button>
+          <button class="notebook" type="button" aria-label="Notebook" aria-haspopup="dialog"></button>
+          <button class="olho-poster" type="button" aria-label="Pedir um conselho ao Olho"><horney-olho aria-hidden="true"></horney-olho></button>
+          <button class="retrato ensaio" type="button" aria-label="Ampliar foto do ensaio na sacada" aria-haspopup="dialog"></button>
+          <button class="retrato palco" type="button" aria-label="Ampliar foto do palco" aria-haspopup="dialog"></button>
+          <button class="retrato turma" type="button" aria-label="Ampliar adesivo da banda" aria-haspopup="dialog"></button>
+          <button class="fita" type="button" aria-label="Fita do madrugadão" aria-pressed="false"></button>
           <button class="object caderno" type="button" data-oraculo-input="caderno" aria-haspopup="dialog">
             <span class="spark"><svg aria-hidden="true"><use href="#brilho"/></svg><span>Virar a página</span></span>
           </button>
-          <button class="object luz" type="button" data-oraculo-input="luz" aria-haspopup="dialog">
-            <span class="spark"><svg aria-hidden="true"><use href="#brilho"/></svg><span>Puxar a cordinha</span></span>
+          <button class="luz" type="button" aria-label="Luz azul da luminária" aria-pressed="false"></button>
+          <button class="object poster" type="button" data-oraculo-input="poster" aria-haspopup="dialog">
+            <span class="spark"><svg aria-hidden="true"><use href="#brilho"/></svg><span>Abrir a porta no mar</span></span>
           </button>
           <button class="object foto" type="button" data-oraculo-input="foto" aria-haspopup="dialog">
             <span class="spark"><svg aria-hidden="true"><use href="#brilho"/></svg><span>Virar a foto</span></span>
           </button>
+          <button class="fone" type="button" aria-label="Fone de ouvido"></button>
+          <button class="chave" type="button" aria-label="Chave" hidden></button>
         </div>
       </div>
       <div class="prompt">
-        <p id="instrucao">Toque nos brilhos pra descobrir as músicas.</p>
+        <p id="conclusao" hidden>Achou as quatro</p>
         <span class="progress" aria-live="polite">0 de 4</span>
       </div>
-      <dialog aria-labelledby="achado" aria-describedby="lembranca" data-oraculo-result>
+      <button class="pro-canto" type="button" aria-label="Ir pro canto do quarto"><svg aria-hidden="true"><use href="#ir"/></svg></button>
+      <div class="bolso" role="group" aria-label="Bolso"></div>
+      <p class="aviso" role="status"></p>
+      <dialog class="album" aria-label="Fotos e lembranças de shows">
+        <button type="button" class="fechar" aria-label="Guardar foto" autofocus>×</button>
+        <img alt="">
+        <div>
+          <button type="button" class="anterior" aria-label="Foto anterior">←</button>
+          <span aria-live="polite"></span>
+          <button type="button" class="proxima" aria-label="Próxima foto">→</button>
+        </div>
+      </dialog>
+      <dialog class="papel" aria-labelledby="achado" aria-describedby="lembranca" data-oraculo-result>
         <div class="scrap">
           <div class="paper-head">
             <h2 id="achado"></h2>
             <button class="back" type="button" data-oraculo-reset autofocus aria-label="Voltar ao quarto">Voltar <span aria-hidden="true">×</span></button>
           </div>
           <p id="lembranca"></p>
-          <blockquote><q></q> <cite>— HORNEY</cite></blockquote>
+          <blockquote><q></q></blockquote>
           <div class="actions">
             <a id="musica" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#play"/></svg><span></span></a>
             <button id="copiar" type="button"><svg aria-hidden="true"><use href="#link"/></svg><span>Copiar link</span></button>
@@ -74,9 +127,12 @@
           <span class="sr" role="status"></span>
         </div>
       </dialog>
+      <div id="sacada" hidden></div>
+      <div id="canto" hidden></div>
+      <dialog id="horkut" aria-label="horkut"></dialog>
     </section>
     <section class="record wrap" id="ep" aria-labelledby="album">
-      <div class="cover"><img src="../assets/cover-anti-raso.jpg" alt="Capa de ANTI-RASO: uma porta no meio do mar sob um céu de raios." width="640" height="640" loading="lazy"></div>
+      <div class="cover"><img src="/redesign/assets/cover-anti-raso.jpg" alt="Capa de ANTI-RASO: uma porta no meio do mar sob um céu de raios." width="640" height="640" loading="lazy"></div>
       <div>
         <p class="kicker">EP <b>/</b> <time datetime="2026-07-30">30.07.2026</time></p>
         <h2 id="album">ANTI-RASO</h2>
@@ -92,13 +148,13 @@
     <section id="banda" aria-labelledby="grupo">
       <div class="wrap band">
         <div>
-          <p class="kicker">Joinville <b>/</b> SC</p>
+          <p class="kicker">Joinville <b>→</b> São Paulo</p>
           <h2 id="grupo">HORNEY</h2>
-          <p>Duda Maiolini e Rafa Bello assinam as composições da HORNEY, quarteto de rock alternativo de Joinville, Santa Catarina.</p>
-          <p>O primeiro EP, <i lang="en">Four Rooms for Four Fools</i>, saiu em 2022. Em <i>ANTI-RASO</i>, de 2026, Dani Buarque divide o microfone com Duda em “Quebra-Cabeça”.</p>
+          <p>Duda Maiolini e Rafa Bello assinam as composições da HORNEY, quarteto de rock alternativo que nasceu em Joinville em 2018 e se mudou pra São Paulo em 2025.</p>
+          <p>Depois de <i lang="en">Knees</i> e <i lang="en">Four Rooms for Four Fools</i>, veio <i>ANTI-RASO</i>, em 2026. Nele, Dani Buarque divide o microfone com Duda em “Quebra-Cabeça”.</p>
         </div>
         <figure>
-          <img src="../assets/live-crowd.jpg" width="1366" height="768" alt="Duda no palco, de frente para o público da HORNEY." loading="lazy">
+          <img src="/redesign/assets/live-crowd.jpg" width="1366" height="768" alt="Duda no palco, de frente para o público da HORNEY." loading="lazy">
           <figcaption>“Ser anti-raso é ser profundo ao ponto de não ser tão fácil de controlar” <cite>Duda Maiolini, voz e letras</cite></figcaption>
         </figure>
       </div>
@@ -106,8 +162,8 @@
     <section class="wrap" id="videos" aria-labelledby="clipes">
       <h2 class="kicker" id="clipes">Vídeos <b>/</b> YouTube</h2>
       <div class="videos">
-        <a href="https://www.youtube.com/watch?v=9uP1P11at9M"><img width="1280" height="720" loading="lazy" src="../assets/yt-fools-game.jpg" alt=""><span><strong lang="en">Fool’s Game</strong> Clipe oficial</span><svg aria-hidden="true"><use href="#seta"/></svg></a>
-        <a href="https://www.youtube.com/watch?v=V9Rpgtc2vTs"><img width="1280" height="720" loading="lazy" src="../assets/yt-live.jpg" alt=""><span><strong>HORNEY ao vivo</strong> <time datetime="PT38S">0:38</time></span><svg aria-hidden="true"><use href="#seta"/></svg></a>
+        <a href="https://www.youtube.com/watch?v=9uP1P11at9M"><img width="1280" height="720" loading="lazy" src="/redesign/assets/yt-fools-game.jpg" alt=""><span><strong lang="en">Fool’s Game</strong> Clipe oficial</span><svg aria-hidden="true"><use href="#seta"/></svg></a>
+        <a href="https://www.youtube.com/watch?v=V9Rpgtc2vTs"><img width="1280" height="720" loading="lazy" src="/redesign/assets/yt-live.jpg" alt=""><span><strong>HORNEY ao vivo</strong> <time datetime="PT38S">0:38</time></span><svg aria-hidden="true"><use href="#seta"/></svg></a>
       </div>
     </section>
   </main>
