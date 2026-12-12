@@ -22,7 +22,7 @@
 
   const things = {
     chave: {
-      name: 'Chave de latão',
+      name: 'Chave',
       hint: 'Chave selecionada. Clique na porta da sacada.',
       target: '.porta',
       art: pixels('13 5', '<path fill="#e8b04a" d="M1 0h3v1H1zM0 1h2v1H0zM3 1h2v1H3zM0 2h1v1H0zM4 2h9v1H4zM0 3h2v1H0zM3 3h2v1H3zM1 4h3v1H1zM10 3h1v2h-1zM12 3h1v1h-1z"/><path fill="#fff3b0" d="M1 0h2v1H1zM0 1h1v1H0zM6 2h3v1H6z"/><path fill="#a8742c" d="M3 3h2v1H3zM2 4h2v1H2zM10 4h1v1h-1z"/>'),
@@ -279,7 +279,7 @@
     keyFound = true;
     key.hidden = false;
     ting();
-    say('Uma chave de latão.');
+    say('Você encontrou uma chave debaixo do fone');
   });
 
   key.addEventListener('click', () => {

@@ -7,15 +7,15 @@
   <title>HORNEY — O quarto de ANTI-RASO</title>
   <meta name="description" content="Um quarto em Joinville, quatro lembranças e as quatro músicas de ANTI-RASO, EP da HORNEY.">
   <link rel="icon" href="../assets/eye.png">
-  <link rel="stylesheet" href="style.css?v=equilibrio">
+  <link rel="stylesheet" href="style.css?v=contador">
   <link rel="stylesheet" href="aventura.css?v=equilibrio">
   <link rel="stylesheet" href="horkut.css">
   <link rel="stylesheet" href="sacada.css?v=equilibrio">
   <link rel="stylesheet" href="canto.css">
   <script defer src="../assets/olho.js"></script>
   <script defer src="../assets/versos.js"></script>
-  <script defer src="script.js?v=equilibrio"></script>
-  <script defer src="aventura.js?v=equilibrio"></script>
+  <script defer src="script.js?v=contador"></script>
+  <script defer src="aventura.js?v=chave"></script>
   <script defer src="horkut.js"></script>
   <script defer src="sacada.js?v=equilibrio"></script>
   <script defer src="canto.js?v=bolso"></script>
@@ -60,7 +60,7 @@
           <span class="poeira"></span><span class="poeira"></span>
           <span class="abajur"></span><span class="tubo"></span>
         </div>
-        <div role="group" aria-label="Objetos do quarto" aria-describedby="instrucao">
+        <div role="group" aria-label="Objetos do quarto">
           <button class="porta" type="button" aria-label="Porta da sacada">
             <svg class="cadeado" viewBox="0 0 10 12" shape-rendering="crispEdges" aria-hidden="true"><path class="arco" d="M2 6V3H3V2H7V3H8V6H7V3H3V6Z"/><path d="M1 6H9V12H1Z"/><path class="furo" d="M4 8H6V10H4Z"/></svg>
           </button>
@@ -90,7 +90,7 @@
         </div>
       </div>
       <div class="prompt">
-        <p id="instrucao">Toque nos brilhos</p>
+        <p id="conclusao" hidden>Achou as quatro</p>
         <span class="progress" aria-live="polite">0 de 4</span>
       </div>
       <button class="pro-canto" type="button" aria-label="Ir pro canto do quarto"><svg aria-hidden="true"><use href="#ir"/></svg></button>

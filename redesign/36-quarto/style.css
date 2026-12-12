@@ -272,7 +272,7 @@ header .listen { margin-left: auto; }
   text-transform: uppercase;
 }
 .progress { white-space: nowrap; color: var(--hot); }
-.progress::before { content: '/'; margin-right: .9em; color: #ae8186; }
+#conclusao::after { content: '/'; margin-left: .9em; color: #ae8186; }
 
 .pro-canto {
   position: absolute;

@@ -63,7 +63,7 @@
         });
       };
     }
-    patch.src = `${key}${tall.matches ? '-m' : ''}.webp?v=equilibrio`;
+    patch.src = `${key}${tall.matches ? '-m' : ''}.webp?v=contador`;
     changes.replaceChildren(patch);
   }
 
@@ -83,9 +83,7 @@
     found.add(key);
     button.classList.add('found');
     room.querySelector('.progress').textContent = `${found.size} de ${objects.length}`;
-    if (found.size === objects.length) {
-      room.querySelector('#instrucao').textContent = 'Achou as quatro';
-    }
+    room.querySelector('#conclusao').hidden = found.size !== objects.length;
     dialog.dataset.object = key;
     dialog.querySelector('h2').textContent = memory.title;
     dialog.querySelector('#lembranca').textContent = memory.note;
