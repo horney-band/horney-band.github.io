@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0e0f">
+  <title>HORNEY — Ilha de corte · ANTI-RASO</title>
+  <meta name="description" content="Ouça ANTI-RASO e dirija sua própria montagem com fotos dos shows da HORNEY, banda de rock alternativo de Joinville, SC.">
+  <link rel="icon" href="../assets/eye.png">
+  <link rel="stylesheet" href="style.css">
+  <noscript><style>.desk { display: none; }</style></noscript>
+  <script src="../assets/olho.js" defer></script>
+  <script src="../assets/versos.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" class="icons" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 3 21 12 5 21Z"/></symbol>
+    <symbol id="spotify" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15"/><path d="M7 11q10-3.1 19 1.6M8.5 16q9-2.5 16 1.5M10 20.8q7-2 13 1.1" stroke="var(--key)" stroke-width="2.3" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="restart" viewBox="0 0 24 24"><path d="M4 4v7h7M4 11a8 8 0 1 1 1 6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  </svg>
+  <main>
+    <section class="ilha" id="inicio" aria-label="Ilha de corte da HORNEY">
+      <div class="stage">
+        <div class="photos">
+          <img src="voz.webp" fetchpriority="high" alt="A vocalista da HORNEY canta com os olhos fechados, rente ao microfone.">
+          <img src="guitarra.webp" alt="O guitarrista se inclina sobre a guitarra sob uma luz vermelha." hidden>
+          <img src="galera.webp" alt="Fãs com as mãos para o alto, de frente para o palco." hidden>
+          <img src="palco.webp" alt="Do fundo do palco, Duda de microfone em punho diante da multidão." hidden>
+        </div>
+        <header>
+          <div class="ident"><horney-olho aria-hidden="true"></horney-olho> <span>Ilha de corte</span></div>
+          <nav aria-label="Na página">
+            <a href="#musica">Música</a><a href="#videos">Vídeos</a><a href="#banda">Banda</a>
+          </nav>
+        </header>
+        <div class="finder">
+          <div class="title">
+            <h1><img src="marca.webp" alt="HORNEY"></h1>
+            <div data-oraculo-result hidden>
+              <p class="final-cut"></p>
+              <q></q>
+              <p class="credit">HORNEY <span>/</span> <a id="song"><strong></strong> <svg aria-hidden="true"><use href="#arrow"/></svg></a></p>
+            </div>
+            <a class="listen" href="https://open.spotify.com/album/7EM81z5ydGQq04ZbkIE5aS" aria-label="Ouvir ANTI-RASO no Spotify">
+              <svg aria-hidden="true"><use href="#spotify"/></svg>Ouvir ANTI-RASO<svg aria-hidden="true"><use href="#arrow"/></svg>
+            </a>
+          </div>
+          <div class="osd" aria-hidden="true"><span class="tally">CAM 01</span><span id="angle">Voz</span><span class="cross"></span><span id="clock">00:00:00</span></div>
+        </div>
+      </div>
+      <div class="desk">
+        <div class="panel">
+          <div class="guide">
+            <div id="compose">
+              <h2>Dirija o show</h2>
+              <p id="how">Toque nas fotos <span class="keys">ou use as teclas 1 a 4</span> para montar sua sequência. No quarto corte, o Olho revela um verso.</p>
+              <div class="progress">
+                <ol aria-label="Seus quatro cortes"><li>–</li><li>–</li><li>–</li><li>–</li></ol>
+                <button id="undo" disabled><svg aria-hidden="true"><use href="#restart"/></svg>Desfazer</button>
+              </div>
+            </div>
+            <div id="review" hidden>
+              <h2>Sua montagem</h2>
+              <p id="review-help">Veja os 6 segundos ou escolha uma cena.</p>
+              <div class="transport">
+                <button id="replay"><svg aria-hidden="true"><use href="#play"/></svg><span>Rever</span></button>
+                <button id="share">Copiar link</button>
+                <button data-oraculo-reset><svg aria-hidden="true"><use href="#restart"/></svg>Refazer</button>
+              </div>
+              <label id="manual" hidden>Selecione e copie o link:<input readonly type="text"></label>
+            </div>
+            <p class="sr" role="status" aria-atomic="true"></p>
+          </div>
+          <div class="bank" role="group" aria-label="Escolher foto" aria-describedby="how">
+            <button data-oraculo-input aria-keyshortcuts="1" aria-pressed="true"><span class="monitor"><img src="voz-visor.webp" alt=""></span><span class="cap"><kbd>1</kbd><span>Voz</span></span></button>
+            <button data-oraculo-input aria-keyshortcuts="2" aria-pressed="false"><span class="monitor"><img src="guitarra-visor.webp" alt=""></span><span class="cap"><kbd>2</kbd><span>Guitarra</span></span></button>
+            <button data-oraculo-input aria-keyshortcuts="3" aria-pressed="false"><span class="monitor"><img src="galera-visor.webp" alt=""></span><span class="cap"><kbd>3</kbd><span>Galera</span></span></button>
+            <button data-oraculo-input aria-keyshortcuts="4" aria-pressed="false"><span class="monitor"><img src="palco-visor.webp" alt=""></span><span class="cap"><kbd>4</kbd><span>Palco</span></span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="archive">
+      <section id="musica" aria-labelledby="ep">
+        <img class="cover" src="../assets/cover-anti-raso.jpg" width="640" height="640" loading="lazy" alt="Uma porta aberta sobre o mar sob um céu cortado por raios.">
+        <div class="tracks">
+          <p class="label">EP <span>/</span> <time datetime="2026-07-30">30.07.2026</time></p>
+          <h2 id="ep">ANTI-RASO</h2>
+          <ol>
+            <li><a href="https://open.spotify.com/track/7KteAUfbNB4CtxnbMudBad"><span>OFF!</span><time datetime="PT3M19S">3:19</time><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+            <li><a href="https://open.spotify.com/track/3SYpLwh1ChHyNEOn5TNOWy"><span>QUEBRA-CABEÇA <small>com Dani Buarque</small></span><time datetime="PT4M20S">4:20</time><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+            <li><a href="https://open.spotify.com/track/0aJtgSakI5r87CfAqNdDXP"><span>MERGULHAR</span><time datetime="PT3M45S">3:45</time><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+            <li><a href="https://open.spotify.com/track/2p5r9m60eSDxMGey8GRubR"><span>ROMÂNTICA</span><time datetime="PT2M28S">2:28</time><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+          </ol>
+          <a class="listen" href="https://open.spotify.com/album/7EM81z5ydGQq04ZbkIE5aS"><svg aria-hidden="true"><use href="#spotify"/></svg>Ouvir o EP no Spotify<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </section>
+      <section id="videos" aria-labelledby="videos-title">
+        <h2 id="videos-title" class="label">Vídeos <span>/</span> YouTube</h2>
+        <a href="https://www.youtube.com/watch?v=9uP1P11at9M"><img src="../assets/yt-fools-game.jpg" alt="" loading="lazy" width="1280" height="720"><svg aria-hidden="true"><use href="#play"/></svg><span lang="en">Fool’s Game</span><small>Clipe oficial</small></a>
+        <a href="https://www.youtube.com/watch?v=V9Rpgtc2vTs"><img src="../assets/yt-live.jpg" alt="" loading="lazy" width="1280" height="720"><svg aria-hidden="true"><use href="#play"/></svg>HORNEY ao vivo<time datetime="PT38S">0:38</time></a>
+      </section>
+      <section id="banda" aria-labelledby="band-title">
+        <h2 class="label" id="band-title">A banda <span>/</span> Joinville, SC</h2>
+        <blockquote>“Ser anti-raso é ser profundo ao ponto de não ser tão fácil de controlar”<cite>Duda Maiolini, voz e letras</cite></blockquote>
+        <div>
+          <p>A HORNEY é uma banda de rock alternativo de Joinville, em Santa Catarina. Duda Maiolini e Rafa Bello assinam as composições do quarteto.</p>
+          <p>O primeiro EP, <i lang="en">Four Rooms for Four Fools</i>, saiu em 2022. Em <i>ANTI-RASO</i>, de 2026, Dani Buarque divide o microfone com Duda em “Quebra-Cabeça”.</p>
+        </div>
+      </section>
+      <footer>
+        <a href="#inicio">HORNEY ↑</a>
+        <nav aria-label="Redes da HORNEY">
+          <a href="https://www.instagram.com/horney.band/">Instagram</a>
+          <a href="https://www.tiktok.com/@horney.band">TikTok</a>
+          <a href="https://www.youtube.com/@bandaHorney">YouTube</a>
+          <a href="https://open.spotify.com/artist/5zJVmieIGGEeOKbIrXmhZi">Spotify</a>
+        </nav>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

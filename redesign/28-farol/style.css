@@ -24,8 +24,8 @@ h2, h3, blockquote { font: 400 clamp(2.75rem, 5.3vw, 5.25rem)/1.02 var(--serif);
 .hero {
   --beacon-x: 76.8;
   --beacon-y: 25.6;
-  --width: 10;
-  --sea: 50%;
+  --width: 11.5;
+  --sea: 48%;
   --lift: 0;
   --found-y: 56;
   position: relative;
@@ -33,7 +33,7 @@ h2, h3, blockquote { font: 400 clamp(2.75rem, 5.3vw, 5.25rem)/1.02 var(--serif);
   overflow: hidden;
   height: 100vh;
   height: 100svh;
-  min-height: 560px;
+  min-height: 36rem;
   background: var(--deep);
 }
 .painting, .painting img, .light, .oracle, .water, .hero::after, .painting::before {
@@ -55,31 +55,41 @@ h2, h3, blockquote { font: 400 clamp(2.75rem, 5.3vw, 5.25rem)/1.02 var(--serif);
   transform: translate(-50%, -50%);
 }
 .light { mix-blend-mode: screen }
-#beam:not([transform]) { visibility: hidden }
-horney-olho {
-  --tinta: #061d22;
-  --luz: #fff7cd;
-  display: block;
+#beam:not([transform]), #pool:not([transform]) { visibility: hidden }
+#beam, #pool { transition: transform .14s ease-out }
+.lantern {
   position: absolute;
   z-index: 2;
   left: calc(var(--beacon-x) * 1%);
   top: calc(var(--beacon-y) * 1%);
-  width: clamp(154px, 19svh, 18vw);
-  aspect-ratio: 458 / 418;
+  width: clamp(132px, 19svh, 18vw);
   transform: translate(-50%, -50%);
-  filter: drop-shadow(0 0 7px #ffe29f9c);
+}
+.lantern::before, .lantern::after {
+  content: '';
+  position: absolute;
+  inset: -16% -10%;
+  border-radius: 50%;
+  border: 1px solid #fff9bd70;
+  box-shadow: 0 0 17px #ffb43c30, inset 0 0 17px #fff7c941;
+}
+.lantern::after { inset: -25% -18%; opacity: .44 }
+horney-olho {
+  --tinta: #061d22;
+  --luz: #fff7cd;
+  filter: drop-shadow(0 0 8px #fff4ac);
 }
 .hero::after {
   content: '';
   z-index: -1;
-  background: linear-gradient(#03161e33, transparent 15%, transparent 55%, #0419212b 70%, #041921ea 94%, var(--deep));
+  background: linear-gradient(#03161e33, transparent 15%, transparent 55%, #04192117 70%, #041921bb 84%, var(--deep));
 }
 header, footer, nav { display: flex; align-items: center }
 header, footer { justify-content: space-between; padding: 0 5.75% }
 header { position: relative; padding-top: clamp(12px, 3.1svh, 36px); font-weight: 500; font-size: .95rem }
 nav { gap: clamp(20px, 2.7vw, 48px) }
 nav a { display: inline-flex; min-height: 44px; align-items: center; justify-content: center }
-nav a:hover, .tracks a:hover, .videos a:hover, [data-oraculo-reset]:hover { color: var(--gold) }
+nav a:hover, .tracks a:hover, .videos a:hover, .actions button:hover { color: var(--gold) }
 .networks { gap: .35rem }
 .networks a { width: 44px }
 .networks svg { width: 22px; height: 22px }
@@ -94,7 +104,7 @@ nav a:hover, .tracks a:hover, .videos a:hover, [data-oraculo-reset]:hover { colo
   gap: clamp(20px, 3.4svh, 42px);
 }
 h1 { width: 100% }
-.listen, .text-link, [data-oraculo-reset] { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 44px }
+.listen, .text-link, .actions button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 44px }
 .listen {
   padding: 0 1.6em;
   height: clamp(48px, 6.2svh, 60px);
@@ -114,53 +124,88 @@ h1 { width: 100% }
   content: '';
   position: absolute;
   inset: var(--sea) 0 17%;
+  cursor: crosshair;
 }
-.water::before, [data-oraculo-input] { pointer-events: auto; touch-action: pan-y pinch-zoom }
+.water { touch-action: pan-y pinch-zoom }
+.water::before, [data-oraculo-input] { pointer-events: auto }
 [data-oraculo-input] {
   --lit: 0;
+  --memory: 0;
+  --reveal: max(var(--lit), var(--memory));
   position: absolute;
   left: calc(var(--x) * 1%);
   top: calc(var(--y) * 1%);
   transform: translate(-50%, -50%);
-  width: clamp(78px, min(10.5vw, 15svh), 168px);
-  aspect-ratio: 1.23;
+  width: clamp(86px, min(12vw, 17svh), 196px);
+  aspect-ratio: 1.28;
   border-radius: 50%;
   display: grid;
   grid-template: 100% / 100%;
   place-items: center;
-  color: #fff6be;
-  background: radial-gradient(ellipse 48% 25% at center, #fff4a25c, transparent);
+  color: #fff9ce;
+  background: radial-gradient(ellipse 48% 28% at 50% 57%, #fff4a25c, transparent);
+  -webkit-tap-highlight-color: transparent;
 }
-[data-oraculo-input]:nth-child(1) { --x: 11; --y: 67 }
-[data-oraculo-input]:nth-child(2) { --x: 27; --y: 73 }
-[data-oraculo-input]:nth-child(3) { --x: 43; --y: 65 }
-[data-oraculo-input]:nth-child(4) { --x: 59; --y: 72 }
+[data-oraculo-input="telefone"] { --x: 11; --y: 65; --object: url('sinais.svg#telefone') }
+[data-oraculo-input="chave"] { --x: 27; --y: 72; --object: url('sinais.svg#chave') }
+[data-oraculo-input="barco"] { --x: 43; --y: 64; --object: url('sinais.svg#barco') }
+[data-oraculo-input="garrafa"] { --x: 59; --y: 71.5; --object: url('sinais.svg#garrafa') }
+[data-oraculo-input].known { --memory: .64 }
+[data-oraculo-input]:is(.selected, :focus-visible) { --memory: 1 }
 [data-oraculo-input] > * { grid-area: 1/1; pointer-events: none }
 [data-oraculo-input]::before, [data-oraculo-input]::after {
   content: '';
   position: absolute;
-  top: calc(58% + 24% * var(--lit));
-  width: calc(44% + 49% * var(--lit));
-  height: 10%;
+  pointer-events: none;
+  transition: opacity .18s, transform .24s ease-out;
+}
+[data-oraculo-input]::before {
+  top: 58%;
+  width: 47%;
+  height: 11%;
   border: solid var(--gold);
   border-width: 1px 0;
   border-radius: 50%;
   box-shadow: 0 0 8px #fad3834d, inset 0 0 7px #ffe4984a;
-  opacity: .88;
+  opacity: calc(1 - var(--reveal));
 }
-[data-oraculo-input]::after { transform: scale(.69, .52); border-color: #fff4c0 }
-[data-oraculo-input] img {
-  opacity: var(--lit);
-  transform: translateY(calc(18% - 18% * var(--lit))) scale(calc(.54 + .46 * var(--lit)));
-  filter: drop-shadow(0 2px 2px #071b20) drop-shadow(0 0 13px #ffdf8482);
+[data-oraculo-input]::after {
+  width: 135%;
+  aspect-ratio: 256 / 96;
+  top: 47%;
+  background: url('espuma.svg') center / contain no-repeat;
+  opacity: var(--reveal);
+  transform: scale(calc(.45 + .55 * var(--reveal)));
+}
+.relic, .relic::after { background: var(--object) center / contain no-repeat }
+.relic {
+  position: relative;
+  width: 96%;
+  aspect-ratio: 144 / 104;
+  opacity: var(--reveal);
+  transform: translateY(calc(32% - 39% * var(--reveal))) scale(calc(.3 + .7 * var(--reveal)));
+  transition: opacity .16s ease-out, transform .28s cubic-bezier(.17,.74,.23,1.19);
+  filter: drop-shadow(0 3px 2px #04171c) drop-shadow(0 0 10px #ffdd8199);
+}
+.relic::after {
+  content: '';
+  position: absolute;
+  inset: 86% 0 -86%;
+  transform-origin: top;
+  transform: scaleY(-.42) translateY(-100%);
+  opacity: .5;
+  mask-image: linear-gradient(transparent 6%, #000), repeating-linear-gradient(174deg, #000 0 5px, transparent 6px 10px);
+  mask-composite: intersect;
 }
 [data-oraculo-input] svg {
-  width: 28%;
-  height: 36%;
-  opacity: calc(1 - var(--lit));
-  filter: drop-shadow(0 0 4px #ffc443) drop-shadow(0 0 17px #ffe178);
+  width: 30%;
+  height: 39%;
+  opacity: calc(1 - var(--reveal));
+  filter: drop-shadow(0 0 5px #ffc443) drop-shadow(0 0 15px #ffe178);
+  transition: opacity .16s;
   animation: glimmer 2.6s ease-in-out 3;
 }
+[data-oraculo-input].known svg { visibility: hidden }
 [data-oraculo-input]:nth-child(even) svg { animation-delay: -.93s }
 @keyframes glimmer { 50% { transform: scale(.72) } }
 .invitation, .reading {
@@ -171,18 +216,24 @@ h1 { width: 100% }
   padding: 0 16px;
   text-shadow: 0 2px 8px #00161d;
 }
-.invitation { top: 89%; transform: translateY(-50%) }
-.invitation h2, .reading h3 { font-size: clamp(2.05rem, 4.6svh, 3.5rem); letter-spacing: -.035em }
-.invitation h2 { display: flex; align-items: center; justify-content: center; gap: .5em }
+.invitation {
+  top: 90%;
+  transform: translateY(-50%);
+  display: grid;
+  justify-items: center;
+  gap: clamp(5px, 1svh, 12px);
+}
+#preview, .reading h3 { font: 400 clamp(1.75rem, 4.4svh, 3.5rem)/1.05 var(--serif); letter-spacing: -.035em }
+.invitation h2 { display: flex; align-items: center; justify-content: center; gap: 1em }
 .invitation h2::before, .invitation h2::after {
   content: '';
-  width: 1.4em;
-  height: .22em;
+  width: 3.4em;
+  height: .52em;
   background: var(--gold);
   clip-path: polygon(0 48%, 83% 42%, 92% 0, 100% 50%, 92% 100%, 83% 58%, 0 52%);
 }
 .invitation h2::after { transform: scaleX(-1) }
-.invitation p { margin-top: .6em; font-size: clamp(.9375rem, 1.18vw, 1.15rem); line-height: 1.4 }
+#guidance { font-size: clamp(.9375rem, 1.14vw, 1.1rem); line-height: 1.4; color: #cee1d9 }
 .keys, .touch { display: none }
 @media (hover: none) {
   .mouse { display: none }
@@ -217,13 +268,14 @@ h1 { width: 100% }
   font-size: clamp(.95rem, 1.2vw, 1.17rem);
   line-height: 1.35;
 }
-.reading p { max-width: 44em }
+.reading p { max-width: 37em }
 #story { color: var(--mist) }
 #prophecy { font: italic 1.33em/1.16 var(--serif); max-width: 30em; color: var(--gold) }
 #prophecy q { color: var(--paper) }
 .actions { display: flex; align-items: center; justify-content: center; gap: 26px; margin-top: 10px; font-size: .94rem }
 .actions .listen { font-size: inherit; height: 46px; text-shadow: none }
-[data-oraculo-reset] { gap: 7px }
+.actions button { gap: 6px }
+[data-oraculo-reset] { text-decoration: underline; text-underline-offset: .3em; text-decoration-color: #ffda8670 }
 
 /* Music, band and films */
 .section { width: min(86%, 1110px); margin-inline: auto; padding-block: clamp(64px, 9vw, 144px) }
@@ -263,32 +315,34 @@ footer img { width: 120px }
   .found::after { background: linear-gradient(transparent 39%, #041921ee 61%, var(--deep)) }
 }
 @media (max-aspect-ratio: 1/1), (max-width: 680px) {
-  .hero { --beacon-y: 41.5; --width: 19; --sea: 57%; --found-y: 44 }
+  .hero { --beacon-y: 41.5; --width: 23; --sea: 56%; --found-y: 44 }
   .painting::before { width: 72%; height: 38% }
-  horney-olho { width: clamp(94px, 13svh, 33vw) }
+  .lantern { width: clamp(90px, 13svh, 31vw) }
   header { font-size: .84rem; padding: 1.35svh 5% 0 }
   header nav { gap: clamp(13px, 4vw, 24px) }
   .networks { gap: .38rem }
-  .networks a { width: clamp(28px, 8.6vw, 42px) }
+  .networks a { width: clamp(36px, 10.5vw, 44px) }
   .networks svg { width: 18px; height: 18px }
   .bandmark { width: min(73vw, 35svh); left: 50%; top: 20.8%; gap: clamp(13px, 2.25svh, 26px) }
   .bandmark .listen { font-size: .91rem; height: clamp(44px, 5.7svh, 54px); padding-inline: 1.33em; gap: 9px }
-  [data-oraculo-input] { width: min(23vw, 13svh) }
-  [data-oraculo-input]:nth-child(1) { --x: 12; --y: 71 }
-  [data-oraculo-input]:nth-child(2) { --x: 37; --y: 77 }
-  [data-oraculo-input]:nth-child(3) { --x: 61; --y: 71.5 }
-  [data-oraculo-input]:nth-child(4) { --x: 86; --y: 78.5 }
-  .invitation { top: 91% }
-  .invitation h2, .reading h3 { font-size: clamp(1.8rem, 3.85svh, 2.7rem) }
-  .invitation p { font-size: clamp(.86rem, 3.75vw, 1.04rem) }
+  [data-oraculo-input] { width: clamp(60px, 14svh, 23.5vw); outline-offset: -1px }
+  [data-oraculo-input]:nth-child(1) { --x: 12.5; --y: 68.5 }
+  [data-oraculo-input]:nth-child(2) { --x: 37.5; --y: 75 }
+  [data-oraculo-input]:nth-child(3) { --x: 62.5; --y: 69.5 }
+  [data-oraculo-input]:nth-child(4) { --x: 87.5; --y: 75.5 }
+  [data-oraculo-input]::after { width: 110%; top: 54% }
+  #preview, .reading h3 { font-size: clamp(1.4rem, min(7vw, 3.85svh), 2.7rem) }
+  .invitation { padding-inline: 10px }
+  .invitation .eyebrow { font-size: .69rem }
+  #guidance { font-size: clamp(.84rem, 3.7vw, 1.04rem); text-wrap: balance }
   .found { --lift: 21 }
   .found::after { background: linear-gradient(transparent 31%, #04192140 42%, #041921ee 56%, var(--deep) 86%) }
   .found .selected { width: min(39vw, 19svh) }
   .found .bandmark { top: 21%; left: 27%; width: min(40vw, 23svh) }
   .found .bandmark a { display: none }
   .reading { top: 54%; bottom: 2%; padding-inline: 5%; gap: 1.2svh; font-size: clamp(.93rem, 2svh, 1.08rem) }
-  .actions { flex-direction: column; gap: 3px; margin-top: 1.2svh; font-size: .9rem }
-  .actions .listen { height: 44px }
+  .actions { display: grid; grid-template-columns: auto auto; gap: 3px 24px; margin-top: 1.2svh; font-size: .9rem }
+  .actions .listen { grid-column: 1/-1; justify-self: center; height: 44px }
 }
 @media (max-width: 840px) {
   .release { grid-template-columns: 1fr; gap: 32px }
@@ -309,12 +363,11 @@ footer img { width: 120px }
   .reading { top: 50%; bottom: 0; gap: 5px; font-size: .87rem; line-height: 1.22 }
   .found { --found-y: 41 }
   #prophecy { font-size: 1.24em }
-  .actions { margin-top: 4px; gap: 0; font-size: .84rem }
+  .actions { margin-top: 4px; row-gap: 0; font-size: .84rem }
 }
 @media (max-width: 360px) {
-  .invitation p { font-size: .8rem }
   .networks { gap: 2px }
-  .invitation h2::before, .invitation h2::after { width: 1em }
+  .actions { column-gap: 18px }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important }

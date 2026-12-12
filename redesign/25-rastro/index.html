@@ -7,10 +7,10 @@
   <meta name="description" content="HORNEY, rock alternativo de Joinville. Ouça ANTI-RASO, conheça a banda e desenhe para o Olho.">
   <title>HORNEY — ANTI-RASO</title>
   <link rel="icon" href="../assets/eye-tight.png">
-  <link rel="stylesheet" href="style.css?v=a409fe8">
+  <link rel="stylesheet" href="style.css?v=5">
   <script defer src="../assets/olho.js"></script>
   <script defer src="../assets/versos.js"></script>
-  <script defer src="script.js?v=a409fe8"></script>
+  <script defer src="script.js?v=5"></script>
 </head>
 <body id="inicio">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -31,6 +31,9 @@
     </symbol>
     <symbol id="arrow" viewBox="0 0 24 24">
       <path d="M5 19 19 5M5.5 5H19v13.5" stroke="currentColor" stroke-width="1.65" fill="none"/>
+    </symbol>
+    <symbol id="download" viewBox="0 0 24 24">
+      <path d="M12 2v14m-6-6 6 6 6-6M3 15v6h18v-6" fill="none" stroke="currentColor" stroke-width="1.8"/>
     </symbol>
     <symbol id="again" viewBox="0 0 24 24">
       <path d="M4 11a8 8 0 1 1 2.6 7M4 4v7h7" stroke="currentColor" stroke-width="1.7" fill="none"/>
@@ -58,12 +61,18 @@
           <a class="text-link" href="#musica">Ver faixas <svg class="down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19M4 13l8 8 8-8" fill="none" stroke="currentColor" stroke-width="1.75"/></svg></a>
         </div>
       </div>
-      <button type="button" class="pond" data-oraculo-open aria-haspopup="dialog" aria-label="Desenhe para o Olho">
-        <span class="carps"><img src="correnteza.webp" alt="" width="1800" height="1640" fetchpriority="high"><horney-olho aria-hidden="true"></horney-olho></span>
+      <div class="study" aria-hidden="true"></div>
+      <button type="button" class="pond" data-oraculo-open aria-haspopup="dialog" aria-label="Desenhe para o Olho" aria-describedby="invitation">
+        <span class="carps">
+          <img class="plate" src="prancha.svg" alt="" width="1000" height="1000">
+          <img class="koi" src="correnteza.webp" alt="" width="1800" height="1640" fetchpriority="high">
+          <horney-olho aria-hidden="true"></horney-olho>
+        </span>
         <span class="caption">
           <img src="convite.webp" alt="Desenhe para o Olho" width="950" height="210">
           <svg viewBox="0 0 96 85" aria-hidden="true"><path d="M4 75Q73 91 80 10M62 26Q75 17 81 5L89 32M81 5Q75 21 69 30" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
         </span>
+        <span id="invitation">Seu traço vira um pôster de ANTI-RASO.</span>
       </button>
     </section>
     <section id="musica" class="spread" aria-labelledby="release-title">
@@ -108,6 +117,8 @@
     </nav>
   </footer>
   <dialog aria-label="Desenhe para o Olho">
+    <img id="paper" src="fibra.webp" alt="" hidden>
+    <img id="stamp" src="../assets/eye-tight.png" alt="" hidden>
     <button class="close" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M3 21 21 3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
     <div class="studio">
       <div class="pad">
@@ -116,10 +127,12 @@
         <span class="nib" aria-hidden="true"></span>
         <span class="sr" role="status" id="position"></span>
       </div>
+      <img class="proof" hidden alt="">
       <div class="prompt">
         <h2>O Olho lê <em>seu traço.</em></h2>
-        <p id="instructions">Desenhe ao redor do Olho e solte para ler. Se preferir, toque em vários pontos e escolha “Ler meu traço”.</p>
-        <p id="keys">Use as setas para mover o pincel, espaço para marcar pontos e Enter para ler.</p>
+        <p id="instructions">Risque o papel e solte. O Olho escolhe uma faixa e faz um pôster com o seu desenho.</p>
+        <p>Prefere ligar os pontos? Toque em dois ou mais lugares e escolha “Ler meu traço”.</p>
+        <p id="keys">Setas movem o pincel. Espaço marca um ponto. Enter revela o pôster.</p>
       </div>
       <div class="tools actions">
         <button class="brush" type="button" data-oraculo-read disabled>Ler meu traço</button>
@@ -129,7 +142,8 @@
         <h2 tabindex="-1"></h2>
         <p></p>
         <p class="trecho"><q></q> — HORNEY</p>
-        <a class="brush"><svg aria-hidden="true"><use href="#spotify"/></svg><span></span></a>
+        <a class="brush" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#spotify"/></svg><span></span></a>
+        <a class="text-link download" download><svg aria-hidden="true"><use href="#download"/></svg><span>Baixar pôster (PNG)</span></a>
         <button type="button" class="text-link" data-oraculo-reset><svg aria-hidden="true"><use href="#again"/></svg>Desenhar de novo</button>
       </section>
       <span class="sr" role="status" id="reading" aria-atomic="true"></span>

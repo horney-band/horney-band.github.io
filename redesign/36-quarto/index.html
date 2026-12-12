@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0c19">
+  <title>HORNEY — O quarto de ANTI-RASO</title>
+  <meta name="description" content="Um quarto em Joinville, quatro lembranças e as quatro músicas de ANTI-RASO, EP da HORNEY.">
+  <link rel="icon" href="../assets/eye.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../assets/olho.js"></script>
+  <script defer src="../assets/versos.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="play" viewBox="0 0 18 18"><path d="M3 1 17 9 3 17Z" fill="currentColor"/></symbol>
+    <symbol id="brilho" viewBox="0 0 40 40"><path d="M20 1 24 15 38 20 24 24 20 39 16 24 2 20 16 15Z" fill="currentColor"/></symbol>
+    <symbol id="seta" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3H17V16" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M10 14 14 10M9 9 13 5A4.3 4.3 0 0 1 19 11L15 15M15 15 11 19A4.3 4.3 0 0 1 5 13L9 9" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+  </svg>
+  <main>
+    <section class="room" id="inicio" aria-labelledby="titulo">
+      <h1 class="sr" id="titulo">HORNEY — O quarto de ANTI-RASO</h1>
+      <header>
+        <a href="#inicio" class="home" aria-label="HORNEY, início"><horney-olho aria-hidden="true"></horney-olho><span>HORNEY</span></a>
+        <nav aria-label="Principal">
+          <a href="#ep">EP</a>
+          <a href="#banda">Banda</a>
+          <a href="#videos">Vídeos</a>
+        </nav>
+        <a class="listen" href="https://open.spotify.com/album/7EM81z5ydGQq04ZbkIE5aS" aria-label="Ouvir ANTI-RASO no Spotify"><svg aria-hidden="true"><use href="#play"/></svg>Ouvir ANTI-RASO</a>
+      </header>
+      <div class="stage">
+        <picture>
+          <source media="(max-aspect-ratio: 6/5)" srcset="quarto-m.webp">
+          <img class="art" alt="Quarto de fã ao entardecer. Um pôster da HORNEY sobre a escrivaninha, guitarra na janela e luzinhas acesas." src="quarto.webp" fetchpriority="high" width="1200" height="640">
+        </picture>
+        <div class="changes" aria-hidden="true"></div>
+        <div role="group" aria-label="Objetos do quarto" aria-describedby="instrucao">
+          <button class="object tv" type="button" data-oraculo-input="tv" aria-haspopup="dialog">
+            <span class="spark"><svg aria-hidden="true"><use href="#brilho"/></svg><span>Trocar de canal</span></span>
+          </button>
+          <button class="object caderno" type="button" data-oraculo-input="caderno" aria-haspopup="dialog">
+            <span class="spark"><svg aria-hidden="true"><use href="#brilho"/></svg><span>Virar a página</span></span>
+          </button>
+          <button class="object luz" type="button" data-oraculo-input="luz" aria-haspopup="dialog">
+            <span class="spark"><svg aria-hidden="true"><use href="#brilho"/></svg><span>Puxar a cordinha</span></span>
+          </button>
+          <button class="object foto" type="button" data-oraculo-input="foto" aria-haspopup="dialog">
+            <span class="spark"><svg aria-hidden="true"><use href="#brilho"/></svg><span>Virar a foto</span></span>
+          </button>
+        </div>
+      </div>
+      <div class="prompt">
+        <p id="instrucao">Toque nos brilhos pra descobrir as músicas.</p>
+        <span class="progress" aria-live="polite">0 de 4</span>
+      </div>
+      <dialog aria-labelledby="achado" aria-describedby="lembranca" data-oraculo-result>
+        <div class="scrap">
+          <div class="paper-head">
+            <h2 id="achado"></h2>
+            <button class="back" type="button" data-oraculo-reset autofocus aria-label="Voltar ao quarto">Voltar <span aria-hidden="true">×</span></button>
+          </div>
+          <p id="lembranca"></p>
+          <blockquote><q></q> <cite>— HORNEY</cite></blockquote>
+          <div class="actions">
+            <a id="musica" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#play"/></svg><span></span></a>
+            <button id="copiar" type="button"><svg aria-hidden="true"><use href="#link"/></svg><span>Copiar link</span></button>
+          </div>
+          <label class="manual" hidden>Selecione e copie o link deste objeto:
+            <input type="text" readonly>
+          </label>
+          <span class="sr" role="status"></span>
+        </div>
+      </dialog>
+    </section>
+    <section class="record wrap" id="ep" aria-labelledby="album">
+      <div class="cover"><img src="../assets/cover-anti-raso.jpg" alt="Capa de ANTI-RASO: uma porta no meio do mar sob um céu de raios." width="640" height="640" loading="lazy"></div>
+      <div>
+        <p class="kicker">EP <b>/</b> <time datetime="2026-07-30">30.07.2026</time></p>
+        <h2 id="album">ANTI-RASO</h2>
+        <ol aria-label="Faixas no Spotify">
+          <li><a href="https://open.spotify.com/track/7KteAUfbNB4CtxnbMudBad"><span>OFF!</span><time datetime="PT3M19S">3:19</time><svg aria-hidden="true"><use href="#seta"/></svg></a></li>
+          <li><a href="https://open.spotify.com/track/3SYpLwh1ChHyNEOn5TNOWy"><span>QUEBRA-CABEÇA <small>com Dani Buarque</small></span><time datetime="PT4M20S">4:20</time><svg aria-hidden="true"><use href="#seta"/></svg></a></li>
+          <li><a href="https://open.spotify.com/track/0aJtgSakI5r87CfAqNdDXP"><span>MERGULHAR</span><time datetime="PT3M45S">3:45</time><svg aria-hidden="true"><use href="#seta"/></svg></a></li>
+          <li><a href="https://open.spotify.com/track/2p5r9m60eSDxMGey8GRubR"><span>ROMÂNTICA</span><time datetime="PT2M28S">2:28</time><svg aria-hidden="true"><use href="#seta"/></svg></a></li>
+        </ol>
+        <a class="listen" href="https://open.spotify.com/album/7EM81z5ydGQq04ZbkIE5aS"><svg aria-hidden="true"><use href="#play"/></svg>Ouvir o EP no Spotify</a>
+      </div>
+    </section>
+    <section id="banda" aria-labelledby="grupo">
+      <div class="wrap band">
+        <div>
+          <p class="kicker">Joinville <b>/</b> SC</p>
+          <h2 id="grupo">HORNEY</h2>
+          <p>Duda Maiolini e Rafa Bello assinam as composições da HORNEY, quarteto de rock alternativo de Joinville, Santa Catarina.</p>
+          <p>O primeiro EP, <i lang="en">Four Rooms for Four Fools</i>, saiu em 2022. Em <i>ANTI-RASO</i>, de 2026, Dani Buarque divide o microfone com Duda em “Quebra-Cabeça”.</p>
+        </div>
+        <figure>
+          <img src="../assets/live-crowd.jpg" width="1366" height="768" alt="Duda no palco, de frente para o público da HORNEY." loading="lazy">
+          <figcaption>“Ser anti-raso é ser profundo ao ponto de não ser tão fácil de controlar” <cite>Duda Maiolini, voz e letras</cite></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="wrap" id="videos" aria-labelledby="clipes">
+      <h2 class="kicker" id="clipes">Vídeos <b>/</b> YouTube</h2>
+      <div class="videos">
+        <a href="https://www.youtube.com/watch?v=9uP1P11at9M"><img width="1280" height="720" loading="lazy" src="../assets/yt-fools-game.jpg" alt=""><span><strong lang="en">Fool’s Game</strong> Clipe oficial</span><svg aria-hidden="true"><use href="#seta"/></svg></a>
+        <a href="https://www.youtube.com/watch?v=V9Rpgtc2vTs"><img width="1280" height="720" loading="lazy" src="../assets/yt-live.jpg" alt=""><span><strong>HORNEY ao vivo</strong> <time datetime="PT38S">0:38</time></span><svg aria-hidden="true"><use href="#seta"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="home" href="#inicio" aria-label="HORNEY, voltar ao início"><horney-olho aria-hidden="true"></horney-olho>HORNEY</a>
+    <nav aria-label="Redes da HORNEY">
+      <a href="https://www.instagram.com/horney.band/">Instagram</a>
+      <a href="https://www.tiktok.com/@horney.band">TikTok</a>
+      <a href="https://www.youtube.com/@bandaHorney">YouTube</a>
+      <a href="https://open.spotify.com/artist/5zJVmieIGGEeOKbIrXmhZi">Spotify</a>
+    </nav>
+  </footer>
+</body>
+</html>
