@@ -5,48 +5,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>HORNEY — redesign</title>
 <link rel="icon" type="image/png" href="assets/eye.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <style>
-  :root { --y: #f2a900; --bg: #0b0b0b; --fg: #f3efe6; --muted: #aaa69d; --line: #32302d; }
+  :root { --y: #f2a900; --bg: #0b0b0b; --fg: #f3efe6; --muted: #bcb8ae; --line: #32302d; --display: Impact, "Arial Narrow", "Arial Black", system-ui, sans-serif; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--fg); font: 15px/1.5 "JetBrains Mono", ui-monospace, monospace; min-height: 100vh; }
+  body { background: var(--bg); color: var(--fg); font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace; min-height: 100vh; }
   body::after { content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .07;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-  header { padding: 20px clamp(16px, 4vw, 48px); display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+  header { padding: 14px clamp(16px, 4vw, 48px); display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
   header img { width: clamp(104px, 10vw, 144px); height: auto; }
-  nav { display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 13px; }
-  nav a { color: var(--fg); padding: 12px 0; text-underline-offset: 5px; }
+  nav { display: flex; align-items: center; gap: 18px; font-size: 13px; }
+  .nav-label { display: none; }
+  nav a { color: var(--muted); text-align: center; text-decoration: none; padding: 0 4px; line-height: 44px; }
   nav a[aria-current], nav a:hover, nav a:focus-visible { color: var(--y); }
-  nav a[aria-current] { text-decoration-thickness: 2px; }
-  @media (max-width: 560px) {
-    header { gap: 6px; }
-    nav { width: 100%; justify-content: space-between; gap: 4px; font-size: 12px; }
+  nav a[aria-current] { box-shadow: inset 0 -2px; font-weight: 700; }
+  a:focus-visible { outline: 3px solid var(--y); outline-offset: 2px; }
+  @media (max-width: 679px) {
+    header { gap: 6px; padding-bottom: 0; }
+    nav { width: 100%; gap: 0; font-size: 15px; }
+    .nav-label { display: block; color: var(--muted); font-size: 12px; padding-right: 12px; }
+    nav a { flex: 1; }
+    nav a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   }
   .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
   .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; background: currentColor; vertical-align: -1px; }
   .mild { color: #7fd1a8; } .bold { color: var(--y); } .wild { color: #ff4d6d; } .r2 { color: #ff2bd6; }
-  section > h1 { font: 400 clamp(28px, 4vw, 44px)/1 Anton, Impact, sans-serif; letter-spacing: .02em; text-transform: uppercase; padding: 28px clamp(16px, 4vw, 48px) 6px; scroll-margin-top: 10rem; }
-  section > p { color: var(--muted); padding: 0 clamp(16px, 4vw, 48px) 20px; max-width: 80ch; font-size: 13px; }
+  section > h1 { font: 900 clamp(19px, 4.8vw, 38px)/1.15 var(--display); letter-spacing: -.025em; text-transform: uppercase; padding: 20px clamp(16px, 4vw, 48px) 6px; scroll-margin-top: 10rem; }
+  section > p { color: var(--muted); padding: 0 clamp(16px, 4vw, 48px) 18px; max-width: 80ch; font-size: 14px; }
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border-block: 1px solid var(--line); }
   @media (max-width: 1023px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 659px) { .grid { grid-template-columns: 1fr; } }
   .r3 { color: #95d8ff; }
   .r4 { color: #b1dec2; }
+  .r5 { color: #e8cda3; }
   a.card { display: grid; grid-template-rows: auto 1fr; background: var(--bg); color: inherit; text-decoration: none; position: relative; overflow: hidden; }
   .thumb { aspect-ratio: 16 / 10; background: #151412 url("assets/eye.png") center / 30% no-repeat; overflow: hidden; }
   .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .35s ease-out; }
-  .meta { padding: 18px 20px 22px; display: grid; align-content: start; grid-template-columns: auto 1fr; gap: 6px 14px; }
-  .num { grid-row: span 2; font: 400 44px/1 Anton, Impact, sans-serif; color: var(--y); }
-  .meta p { grid-column: 1 / -1; margin-top: 4px; }
-  h2 { font: 400 26px/1.05 Anton, Impact, sans-serif; letter-spacing: .02em; text-transform: uppercase; }
+  .meta { padding: 16px clamp(16px, 1.6vw, 24px) 20px; display: grid; align-content: start; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; }
+  .num { grid-row: span 2; font: 900 42px/1 var(--display); letter-spacing: -.04em; color: var(--y); }
+  h2 { font: 900 clamp(21px, 2vw, 26px)/1.1 var(--display); letter-spacing: -.015em; text-transform: uppercase; overflow-wrap: anywhere; }
   .tag { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
-  .meta p { color: var(--muted); font-size: 13px; }
+  .meta p { grid-column: 1 / -1; margin-top: 4px; color: var(--muted); font: 15px/1.45 system-ui, sans-serif; }
   @media (prefers-reduced-motion: no-preference) {
     a.card:hover .thumb img, a.card:focus-visible .thumb img { transform: scale(1.025); }
   }
-  a.card:focus-visible { outline: 3px solid var(--y); outline-offset: -3px; }
+  a.card:focus-visible { outline-offset: -3px; }
   footer { padding: 32px clamp(16px, 4vw, 48px); color: var(--muted); font-size: 12px; }
   footer a { color: var(--y); }
 </style>
@@ -55,14 +57,21 @@
 <header>
   <img src="assets/logo-wordmark.png" alt="HORNEY" width="1200" height="519" />
   <nav aria-label="Rodadas de redesign">
-    <a href="#r4-title">Rodada 4</a>
-    <a href="#r3-title">Rodada 3</a>
-    <a href="#r2-title">Rodada 2</a>
-    <a href="#r1-title">Rodada 1</a>
+    <span class="nav-label" aria-hidden="true">Rodadas</span>
+    <a href="#r5-title"><span>Rodada </span>5</a>
+    <a href="#r4-title"><span>Rodada </span>4</a>
+    <a href="#r3-title"><span>Rodada </span>3</a>
+    <a href="#r2-title"><span>Rodada </span>2</a>
+    <a href="#r1-title"><span>Rodada </span>1</a>
   </nav>
 </header>
 <main>
-  <section aria-labelledby="r4-title">
+  <section aria-labelledby="r5-title">
+    <h1 id="r5-title">Rodada 5 — 6 propostas</h1>
+    <p>Pra quem você mandaria uma faixa de ANTI-RASO hoje?</p>
+    <div class="grid" id="grid-r5"></div>
+  </section>
+  <section aria-labelledby="r4-title" hidden>
     <h1 id="r4-title">Rodada 4 — 6 propostas</h1>
     <p>O Olho acompanha seus movimentos. O que ele vê no seu traço, no seu ritmo ou nas palavras que você escolhe?</p>
     <div class="grid" id="grid-r4"></div>
@@ -85,13 +94,21 @@
 </main>
 <footer>Conteúdo: ANTI-RASO (2026), OFF!, MERGULHAR, Four Rooms for Four Fools · <a href="https://www.instagram.com/horney.band/">@horney.band</a> · <a href="../">site atual</a></footer>
 <script>
+  const round5 = [
+    ["31-recados", "Recados", "Perfil da banda", "No perfil da HORNEY, escreva um scrap com música e mande o link pra alguém."],
+    ["32-ilha", "Ilha", "Montagem de fotos", "Escolha a ordem de quatro fotos do show e compartilhe o link da montagem de seis segundos."],
+    ["33-ausente", "Ausente", "Bate-papo", "Responda à pergunta do Olho. Ele transforma sua resposta num status pra você copiar."],
+    ["34-carbono", "Carbono", "Impressão", "Alinhe as chapas de cor e leve a gravura que você criou."],
+    ["35-ponto", "Ponto", "Dedicatória", "Escolha um ponto no retrato de Duda Maiolini e dedique uma faixa a alguém."],
+    ["36-quarto", "Quarto", "Objetos de fã", "Entre no quarto de um fã e descubra o que ele guarda por lá."],
+  ];
   const round4 = [
-    ["25-rastro", "Rastro", "Desenho", "Trace uma linha. O Olho lê as voltas do seu gesto e transforma a tinta em uma imagem."],
-    ["26-pulso", "Pulso", "Ritmo", "Bata um ritmo no Olho. Escute o que ele devolve no seu tempo."],
-    ["27-entrelinhas", "Entrelinhas", "Poesia", "Escolha palavras em um poema. O Olho risca o resto e escreve de volta."],
-    ["28-farol", "Farol", "Exploração", "Varra o mar com o facho do farol. Cada sinal na água guarda uma história."],
-    ["29-sintonia", "Sintonia", "Frequência", "Ajuste as ondas até encontrar uma mensagem no meio da interferência."],
-    ["30-jardim", "Rasgo", "Xerox", "Arranque a fita da foto. A direção do rasgo revela um verso de ANTI-RASO."],
+    ["25-rastro", "Rastro", "Desenho", "Desenhe com o Olho e salve a imagem que nasceu do seu traço."],
+    ["26-pulso", "Pulso", "Ritmo", "Veja o Olho reagir a cada batida e ouça um riff no seu ritmo."],
+    ["27-entrelinhas", "Entrelinhas", "Poesia", "Escolha entre novos poemas. Marque as palavras que vão virar um bilhete pra compartilhar."],
+    ["28-farol", "Farol", "Exploração", "Explore o mar com a luz do farol e descubra o que se esconde em cada sinal."],
+    ["29-sintonia", "Sintonia", "Frequência", "Ajuste as ondas pra encontrar a mensagem. Se quiser, ligue o som pra ouvir o sinal."],
+    ["30-jardim", "Rasgo", "Xerox", "Puxe a fita da foto em uma de quatro direções. Cada rasgo revela um verso de ANTI-RASO."],
   ];
   const round3 = [
     ["19-palco", "Palco", "Ao vivo", "A vista do palco abre o site. O Olho lê sua carta sob os refletores."],
@@ -124,10 +141,10 @@
     ["12-burned-cd", "Burned CD-R / Winamp", "wild", "Desktop de 2003: CD gravado, player Winamp e janelas arrastáveis."],
   ];
   const render = (grid, concepts, tagClass) => {
+    const version = concepts === round5 || concepts === round4 ? "?v=5" : "";
     for (const [slug, name, tag, desc] of concepts) {
       const a = document.createElement("a");
       a.className = "card";
-      const version = concepts === round4 ? "?v=a409fe8" : "";
       a.href = `${slug}/index.html${version}`;
       a.innerHTML = `<div class="thumb"><img loading="lazy" src="${slug}/preview.jpg${version}" alt="" onerror="this.remove()"></div>
         <div class="meta"><span class="num">${slug.slice(0, 2)}</span><h2>${name}</h2>
@@ -136,6 +153,7 @@
     }
   };
   const rounds = {
+    "#r5-title": [round5, "r5"],
     "#r4-title": [round4, "r4"],
     "#r3-title": [round3, "r3"],
     "#r2-title": [round2, "r2"],
