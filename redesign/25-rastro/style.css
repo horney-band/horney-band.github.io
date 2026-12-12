@@ -209,6 +209,7 @@ canvas:focus-visible + .nib { display: block; }
 [data-oraculo-result] { grid-area: 1 / 2 / 3; }
 [data-oraculo-result] a { margin-block: 1.8rem .85rem; }
 [data-oraculo-result] h2 { outline: none; }
+[data-oraculo-result] .trecho { font: italic 1.12rem/1.25 Georgia, serif; color: #063e7b; margin-top: .75em; }
 .done .prompt, .done .tools, .done .pad::before { display: none; }
 .done horney-olho { z-index: 1; }
 .done canvas { pointer-events: none; cursor: auto; touch-action: auto; animation: appear .6s ease-out; }

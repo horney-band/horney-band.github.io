@@ -40,11 +40,13 @@ function reveal(pair) {
   song.href = link.href;
   song.querySelector('span').textContent = `Ouvir ${title}`;
   verse.replaceChildren(first, document.createElement('br'), last);
+  const trecho = versoHorney(link);
+  answer.querySelector('q').textContent = trecho;
   answer.hidden = false;
   oracle.classList.add('read');
   verse.focus({ preventScroll: true });
   poem.inert = true;
-  status.textContent = `O Olho escolheu ${title} pra acompanhar seu verso.`;
+  status.textContent = `HORNEY, ${title}: ${trecho}.`;
 }
 
 for (const word of words) {
