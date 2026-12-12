@@ -60,6 +60,10 @@
   const scene = layer(); // the corner before it reaches the stage
   const glow = [layer(), layer()]; // each lamp's light, in its colour of the moment
   const atlas = new Image();
+  const mushrooms = window.quarto.art('cogumelos');
+  const roll = window.quarto.art('baseado');
+  const music = new Audio();
+  music.loop = true;
 
   const lamps = [0, 1].map(colour => {
     const to = colours[colour];
@@ -67,7 +71,8 @@
   });
   let view, raf, last, audio, output, seen;
   let open = false, collected = false, travelling = false;
-  let recording, source, analyser, samples, patterns;
+  let pending, analyser, samples, patterns;
+  let played = false;
   let elapsed = 0, pulse = 0;
   let lit = false, high = 0, puff = 0, sunk = -1e4, tries = 0, thought = 0;
 
@@ -173,7 +178,6 @@
   }
 
   const tray = new Path2D('M3 3H31L36 20H-2Z');
-  const mushroom = new Path2D('M-7 0Q0 -13 7 0Q0 3 -7 0Z');
   function cabinet() {
     const [x, y] = view.drawer;
     scene.save();
@@ -186,23 +190,7 @@
       scene.fill(tray);
       scene.strokeStyle = '#ef9467';
       scene.stroke(tray);
-      if (!collected) {
-        for (const [mx, my, colour] of [[12, 11, '#ff5365'], [23, 14, '#41daca']]) {
-          scene.save();
-          scene.translate(mx, my);
-          scene.fillStyle = '#ffedbe';
-          scene.fillRect(-1.5, 0, 3, 8);
-          scene.fillStyle = colour;
-          scene.fill(mushroom);
-          scene.fillStyle = '#fff4c9';
-          for (const [dx, dy] of [[-3, -2], [0, -4], [3, -1]]) {
-            scene.beginPath();
-            scene.arc(dx, dy, 1, 0, 2 * Math.PI);
-            scene.fill();
-          }
-          scene.restore();
-        }
-      }
+      if (!collected) scene.drawImage(mushrooms, 5, -2, 24, 22);
     }
     scene.translate(17, open ? 18 : 2);
     const half = open ? 19 : 15;
@@ -282,27 +270,23 @@
       scene.fillRect(Math.round(n * .618 % 1 * view.w + 6 * Math.sin(time * .5 + n)), Math.round(view.h * (.74 - life * .68)), 1, 1);
     }
 
-    // Paper, shade and filter match the one that was in the pocket.
     scene.globalAlpha = 1;
-    for (let k = 0; k < 10; k++) {
-      const x = ax - 3 + k, y = ay - 4 + Math.round(k * .34);
-      scene.fillStyle = k > 7 ? '#c88a58' : '#fff1d0';
-      scene.fillRect(x, y, 1, 1);
-      scene.fillStyle = k > 7 ? '#9a6540' : '#d9c09a';
-      scene.fillRect(x, y + 1, 1, 1);
-    }
+    scene.save();
+    scene.translate(ax, ay - 3);
+    scene.rotate(.29);
+    scene.drawImage(roll, -10, -2.6, 20, 5.2);
+    scene.restore();
     const ember = .5 + .5 * Math.sin(time * 1.6) + puff;
-    scene.fillStyle = '#ff5a2a';
-    scene.fillRect(ax - 5, ay - 4, 2, 2);
-    if (ember > .6) {
-      scene.fillStyle = '#ffd27a';
-      scene.fillRect(ax - 5, ay - 4, 1, 1);
-    }
+    scene.fillStyle = '#ffb561';
+    scene.beginPath();
+    scene.arc(ax - 7, ay - 5, 1.1, 0, Math.PI * 2);
+    scene.fill();
     scene.globalCompositeOperation = 'lighter';
     scene.globalAlpha = Math.min(1, .16 + .2 * ember);
-    scene.fillStyle = '#ff7a3c';
-    scene.fillRect(ax - 7, ay - 5, 6, 4);
-    scene.fillRect(ax - 6, ay - 6, 4, 6);
+    scene.fillStyle = '#ff642c';
+    scene.beginPath();
+    scene.arc(ax - 7, ay - 5, 2.3, 0, Math.PI * 2);
+    scene.fill();
     scene.globalCompositeOperation = 'source-over';
 
     const rise = Math.round(view.h * .36);
@@ -314,7 +298,7 @@
         const alpha = Math.round((1 - k) ** 1.3 * (.62 - curl * .2 + puff * .3) * high * 6) / 6;
         if (!alpha) continue;
         scene.globalAlpha = Math.min(1, alpha);
-        scene.fillRect(Math.round(ax - 4 + sway + k * k * (curl ? -9 : 7)), ay - 6 - s, k > .45 ? 2 : 1, 1);
+        scene.fillRect(Math.round(ax - 7 + sway + k * k * (curl ? -9 : 7)), ay - 6 - s, k > .45 ? 2 : 1, 1);
       }
     }
     scene.globalAlpha = 1;
@@ -431,6 +415,18 @@
     scene.globalCompositeOperation = 'source-over';
   }
 
+  // The cutout after the tall view's light maps has 4 units of left padding
+  // and 3 above. Scale around the base so it stays planted on its shadow.
+  function paintBag(seconds) {
+    const [x, y, width, height] = view.bag;
+    const squash = seconds > 0 && seconds < 1 ? .11 * Math.exp(-6 * seconds) * Math.sin(16 * seconds) : 0;
+    const sx = width / 135 * (1 + squash * .45);
+    const sy = height / 88 * (1 - squash);
+    // Inset one drawing unit so interpolation never samples the adjacent light maps.
+    scene.drawImage(atlas, (3 * views.tall.w + 1) * scale, (views.tall.top + 1) * scale, 148 * scale, 102 * scale,
+      x + width / 2 - (135 / 2 + 3) * sx, y + height - (88 + 2) * sy, 148 * sx, 102 * sy);
+  }
+
   function draw(now = performance.now()) {
     if (!view || !atlas.naturalWidth) return;
     const { w, h } = view;
@@ -441,6 +437,7 @@
     scene.globalAlpha = 1;
     paintLayer(scene, 0);
     cabinet();
+    paintBag(moving ? (now - sunk) / 1000 : 0);
     const t = moving ? elapsed : 3;
     const strength = travelling ? Math.min(1, t / 1.25) : 0;
     const hues = lamps.map((lamp, i) => Math.round(lamp.hue + high * 38 * Math.sin(time * .33 + i * 2.4) + strength * (t * 44 + i * 80)));
@@ -477,21 +474,12 @@
     } else {
       stage.drawImage(scene.canvas, 0, 0, w, h);
     }
-
-    // The bag gives under the weight and springs back.
-    const since = (now - sunk) / 1000;
-    const give = 4 * Math.exp(-6 * since) * Math.cos(13 * since);
-    if (moving && since >= 0 && Math.abs(give) > .25) {
-      const [x, y, width, height] = view.bag;
-      stage.drawImage(scene.canvas, (x - 4) * scale, (y - 6) * scale, (width + 8) * scale, (height + 8) * scale,
-        x - 4 - give / 2, y - 6 + give, width + 8 + give, height + 8 - give);
-    }
   }
 
   function step(seconds) {
     if (travelling) {
       elapsed += seconds;
-      if (source) {
+      if (!music.paused && analyser) {
         analyser.getFloatTimeDomainData(samples);
         let energy = 0;
         for (const value of samples) energy += value * value;
@@ -555,8 +543,8 @@
     if (open && !collected) {
       collected = true;
       window.quarto.take('cogumelos', drawer);
-      window.quarto.say('Cogumelos mágicos no bolso. Senta no pufe.');
-      bag.setAttribute('aria-label', 'Sentar no pufe e comer os cogumelos');
+      window.quarto.say('Cogumelos no bolso. Selecione os cogumelos e clique no pufe.');
+      music.src = 'viagem.mp3';
       bag.classList.remove('visto');
       blip(480, 960, .22);
     } else {
@@ -569,51 +557,49 @@
     touched(drawer);
   });
 
-  async function instrumental() {
-    const response = await fetch('viagem.mp3');
-    if (!response.ok) throw new Error(`viagem.mp3: ${response.status}`);
-    return audio.decodeAudioData(await response.arrayBuffer());
-  }
-
   function journey(active) {
     travelling = active;
     elapsed = pulse = 0;
     canto.classList.toggle('viajando', active);
-    playback.hidden = false;
+    playback.hidden = !active && !played;
     playback.textContent = active ? 'Parar viagem' : 'Viajar de novo';
     if (calm.matches) still();
   }
 
   function stop() {
     if (!travelling) return;
-    source?.stop();
-    source?.disconnect();
-    source = null;
+    pending = null;
+    music.pause();
     journey(false);
   }
 
   async function play() {
-    sound();
-    journey(true);
-    // A second click or a scene change can come before the recording is ready.
-    const pending = recording ??= instrumental();
+    if (pending) return;
+    if (!travelling) journey(true);
+    if (music.error) music.load();
+    music.currentTime = 0;
+    // Start from the click itself. The visual effect doesn't depend on the network.
+    const attempt = pending = music.play();
     try {
-      const buffer = await pending;
-      if (!travelling || source) return;
-      analyser ??= audio.createAnalyser();
-      samples ??= new Float32Array(analyser.fftSize);
-      source = new AudioBufferSourceNode(audio, { buffer, loop: true });
-      source.connect(analyser);
-      source.connect(output);
-      source.start();
-    } catch (error) {
-      if (recording !== pending) return;
-      recording = null;
-      if (travelling) {
-        stop();
-        window.quarto.say('O som não entrou. Tenta viajar de novo.');
+      sound();
+      if (!analyser) {
+        analyser = audio.createAnalyser();
+        samples = new Float32Array(analyser.fftSize);
+        audio.createMediaElementSource(music).connect(analyser).connect(audio.destination);
       }
+      await attempt;
+      if (pending !== attempt) return;
+      if (!played && !window.quarto.use('cogumelos')) return stop();
+      played = true;
+      window.quarto.say('OFF! · HORNEY');
+    } catch (error) {
+      if (pending !== attempt) return;
+      music.pause();
+      window.quarto.say(played ? 'Sem som. Pare a viagem e tente de novo.' :
+        'A viagem continua sem som. Os cogumelos estão no bolso. Clique no pufe pra tentar de novo.');
       console.error(error);
+    } finally {
+      if (pending === attempt) pending = null;
     }
   }
 
@@ -622,15 +608,9 @@
   bag.addEventListener('click', () => {
     sunk = performance.now();
     blip(150, 55, .16, .08);
-    if (window.quarto.use('cogumelos')) {
-      bag.setAttribute('aria-label', lit ? 'Pufe, com o baseado aceso no cinzeiro' : 'Pufe');
-      window.quarto.say('O tapete tá tocando OFF! · HORNEY');
+    if (window.quarto.selected === 'cogumelos') {
       play();
-    } else if (travelling || lit) {
-      if (lit) puff = 1;
-      window.quarto.say(thoughts[thought++ % thoughts.length]);
-    } else if (window.quarto.has('baseado')) {
-      window.quarto.use('baseado');
+    } else if (window.quarto.use('baseado')) {
       lit = true;
       puff = 1;
       canto.classList.add('aceso');
@@ -639,6 +619,11 @@
       blip(2600, 1500, .03, .03, .22);
       blip(96, 62, .6, .04, .3);
       window.quarto.say('Aceso. O quarto respira mais devagar.');
+    } else if (window.quarto.has('baseado') || window.quarto.has('cogumelos')) {
+      window.quarto.say('Selecione um item no bolso e clique no pufe.');
+    } else if (travelling || lit) {
+      if (lit) puff = 1;
+      window.quarto.say(thoughts[thought++ % thoughts.length]);
     } else {
       window.quarto.say(empty[Math.min(tries++, empty.length - 1)]);
     }
@@ -672,6 +657,6 @@
     wake();
   });
   // The drawing waits for the room's own painting to arrive.
-  addEventListener('load', () => atlas.src = 'canto.webp?v=porta');
+  addEventListener('load', () => atlas.src = 'canto.webp?v=pufe');
   fit();
 })();

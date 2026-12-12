@@ -77,8 +77,7 @@
   box-shadow: 0 0 calc(3 * var(--u)) #ffb668;
 }
 #sacada .sacada-vizinho[aria-pressed="false"] { background: #2a2147; box-shadow: none; }
-#sacada .sacada-cinzeiro { --x: 957; --y: 425; --w: 54; --h: 47; }
-#sacada .sacada-fumaca { opacity: .3; }
+#sacada .sacada-cinzeiro { --x: 940; --y: 407; --w: 80; --h: 70; }
 #sacada [data-vazio] :is(.sacada-baseado, .sacada-brilho) { display: none; }
 /* Mesmo lampejo dos objetos do quarto. */
 #sacada .sacada-brilho {
@@ -189,7 +188,7 @@
 
 @media (max-aspect-ratio: 7/5) {
   #sacada .sacada-jornal { --x: 661; --y: 433; --w: 62; --h: 42; }
-  #sacada .sacada-cinzeiro { --x: 818; }
+  #sacada .sacada-cinzeiro { --x: 794; }
   #sacada .sacada-gato { --x: 876; --y: 386; --w: 84; --h: 85; }
   #sacada .sacada-vizinho { --x: 931; --y: 278; }
 }
@@ -211,7 +210,6 @@
 @media (prefers-reduced-motion: no-preference) {
   #sacada .sacada-luzes i { animation: sacada-acender 5s ease-in-out infinite; }
   #sacada .sacada-vizinho[aria-pressed="true"] { animation: sacada-tremer 7s steps(1) infinite; }
-  #sacada .sacada-fumaca { stroke-dasharray: 14 32; animation: sacada-fumaca 3.6s linear infinite; }
   #sacada:not([hidden]) .sacada-cena { animation: aproximar .65s cubic-bezier(.21,.75,.26,1); }
   @keyframes aproximar { from { transform: translate(-48%, -49%) scale(1.09); } }
   #sacada .sacada-brilho { opacity: 0; animation: sacada-lampejo 5s 1.2s infinite; }
@@ -220,11 +218,6 @@
   #sacada .sacada-voltar, #sacada .sacada-barra button { transition: background-color .15s, color .15s, border-color .15s; }
   @keyframes sacada-acender { 0%, 55%, 100% { opacity: 0; } 78% { opacity: .9; } }
   @keyframes sacada-tremer { 91% { opacity: .55; } 93% { opacity: 1; } }
-  @keyframes sacada-fumaca {
-    from { opacity: 0; stroke-dashoffset: 14; }
-    35%, 58% { opacity: .5; }
-    to { opacity: 0; stroke-dashoffset: -32; }
-  }
   @keyframes sacada-lampejo { 0%, 14%, 100% { opacity: 0; scale: .3; } 7% { opacity: 1; scale: 1; } }
   @keyframes sacada-piscar { 0%, 94% { background: #0000; } 95%, 100% { background: #130f22; } }
 }

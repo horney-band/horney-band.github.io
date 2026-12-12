@@ -19,6 +19,15 @@
 .bolso button:hover, .bolso button:focus-visible { border-color: var(--hot); background: #2c1a36; }
 .bolso svg, .chave svg, .nota { height: auto; }
 .bolso svg { width: 26px; rotate: -24deg; }
+.bolso img { width: 37px; pointer-events: none; }
+.bolso [data-item="baseado"] img { width: 41px; rotate: -32deg; }
+.bolso button[aria-pressed="true"] {
+  border-color: #fff1b6;
+  background: #733e37;
+  box-shadow: 0 0 0 3px var(--hot), 0 0 18px #ff955998;
+  translate: 0 -5px;
+}
+.room[data-usando] :is(.stage, #canto .palco, .sacada-cena) button { cursor: crosshair; }
 .aviso {
   inset-inline: 0;
   bottom: calc(var(--chao) + 54px);

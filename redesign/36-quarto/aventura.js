@@ -13,21 +13,31 @@
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const pixels = (box, shapes) => `<svg viewBox="0 0 ${box}" shape-rendering="crispEdges" aria-hidden="true">${shapes}</svg>`;
 
+  function illustration(name) {
+    const image = new Image();
+    image.alt = '';
+    image.src = `${name}.webp`;
+    return image;
+  }
+
   const things = {
     chave: {
       name: 'Chave de latão',
-      hint: 'Abre a porta da sacada.',
+      hint: 'Chave selecionada. Clique na porta da sacada.',
+      target: '.porta',
       art: pixels('13 5', '<path fill="#e8b04a" d="M1 0h3v1H1zM0 1h2v1H0zM3 1h2v1H3zM0 2h1v1H0zM4 2h9v1H4zM0 3h2v1H0zM3 3h2v1H3zM1 4h3v1H1zM10 3h1v2h-1zM12 3h1v1h-1z"/><path fill="#fff3b0" d="M1 0h2v1H1zM0 1h1v1H0zM6 2h3v1H6z"/><path fill="#a8742c" d="M3 3h2v1H3zM2 4h2v1H2zM10 4h1v1h-1z"/>'),
     },
     cogumelos: {
       name: 'Cogumelos mágicos',
-      hint: 'Senta no pufe pra comer os cogumelos.',
-      art: pixels('15 11', '<path fill="#fff1bd" d="M4 5h2v3h1v3H3V8h1zM11 7h2v4h-3V9h1z"/><path fill="#aa498e" d="M0 4h10v2H0zM9 7h6v1H9z"/><path fill="#ff596e" d="M0 4h1V2h2V1h1V0h2v1h1v1h2v2h1v1H0z"/><path fill="#50ead7" d="M9 7V6h1V5h1V4h2v1h1v1h1v1z"/><path fill="#fffbd3" d="M4 1h2v1H4zM2 3h1v1H2zM7 3h1v1H7zM11 5h1v1h-1z"/>'),
+      hint: 'Cogumelos selecionados. Clique no pufe.',
+      target: '.pufe',
+      art: illustration('cogumelos'),
     },
     baseado: {
       name: 'Baseado',
-      hint: 'Pra fumar no pufe, lá no canto.',
-      art: pixels('12 4', '<path fill="#fff1d0" d="M2 1h8v1H2z"/><path fill="#d9c09a" d="M0 1h2v1H0zM1 2h9v1H1z"/><path fill="#c88a58" d="M10 1h2v2h-2z"/>'),
+      hint: 'Baseado selecionado. Clique no pufe.',
+      target: '.pufe',
+      art: illustration('baseado'),
     },
   };
   const note = pixels('7 8', '<path fill="currentColor" d="M3 0h3v1h1v2H6V1H4v6H3zM1 5h2v3H1V7H0V6h1z"/>');
@@ -47,6 +57,7 @@
   const chords = ['022000', 'x32010', '320003', 'xx0232'];
 
   const items = new Map();
+  let selected;
   let quiet, audio, oracle = 0, strums = 0, keyFound = false;
 
   function hush() {
@@ -63,15 +74,40 @@
     quiet = setTimeout(hush, 2400 + text.length * 50);
   }
 
+  function select(item) {
+    items.get(selected)?.setAttribute('aria-pressed', 'false');
+    selected = item;
+    room.toggleAttribute('data-usando', !!item);
+    if (item) {
+      items.get(item).setAttribute('aria-pressed', 'true');
+      say(things[item].hint);
+    } else {
+      hush();
+    }
+  }
+
+  room.addEventListener('click', event => {
+    if (!selected) return;
+    if (!event.target.closest('.stage, #canto .palco, .sacada-cena')) return;
+    const target = event.target.closest('button, a, video');
+    if (!target) return select();
+    if (target.matches(things[selected].target) || target === door) return;
+    event.stopPropagation();
+    say('Não dá pra usar aqui. ' + things[selected].hint);
+  }, true);
+
   // `from` is optional: the thing flies from that element into the pocket.
   function take(item, from) {
     if (items.has(item)) return;
-    const { name, hint, art } = things[item];
+    const { name, art } = things[item];
     const button = document.createElement('button');
     button.type = 'button';
     button.setAttribute('aria-label', name);
-    button.innerHTML = art;
-    button.addEventListener('click', () => say(hint));
+    button.dataset.item = item;
+    button.setAttribute('aria-pressed', 'false');
+    if (typeof art === 'string') button.innerHTML = art;
+    else button.append(art);
+    button.addEventListener('click', () => select(selected === item ? undefined : item));
     pocket.append(button);
     items.set(item, button);
     if (!motion.matches) return;
@@ -88,7 +124,9 @@
   }
 
   function use(item) {
-    items.get(item)?.remove();
+    if (selected !== item) return false;
+    select();
+    items.get(item).remove();
     return items.delete(item);
   }
 
@@ -249,8 +287,7 @@
     key.hidden = true;
     headphones.focus({ preventScroll: true });
     ting();
-    hush();
-    status.textContent = 'Chave no bolso.';
+    say('Chave no bolso. Selecione a chave e clique na porta.');
   });
 
   door.addEventListener('click', () => {
@@ -274,8 +311,14 @@
   });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || event.defaultPrevented || event.target.closest('dialog')) return;
-    go('quarto');
+    if (selected) select();
+    else go('quarto');
   });
 
-  window.quarto = { say, has: item => items.has(item), take, use, go };
+  window.quarto = {
+    say, take, use, go,
+    has: item => items.has(item),
+    art: item => things[item].art,
+    get selected() { return selected; },
+  };
 })();

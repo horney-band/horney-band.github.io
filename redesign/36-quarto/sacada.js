@@ -38,11 +38,7 @@
     <ellipse cx="30" cy="34" rx="20" ry="4.5" fill="#231930"/>
     <path stroke="#ae8790" stroke-width="2" d="M21 35H26M16 33H19M32 36H37"/>
     <g class="sacada-baseado">
-      <path class="sacada-fumaca" d="M14 29C2 19 24 16 12 3" fill="none" stroke="#ffebc6" stroke-width="1.3"/>
-      <path fill="#ffe3aa" stroke="#9f6251" d="M12 29 47 23 48 28 12 33Z"/>
-      <path stroke="#fff5d0" d="M16 29 47 23"/>
-      <path stroke="#ff714b" stroke-width="3" d="M12 29 13 33"/>
-      <path stroke="#c98c62" stroke-width="4" d="M46 23 47 28"/>
+      <image href="baseado.webp" x="1" y="21" width="57" height="15" transform="rotate(-16 30 28)"/>
     </g>
   </svg>`;
   // Lâmpadas do varal que cintilam, em pixels da arte.
@@ -62,7 +58,7 @@
     <div class="sacada-cena">
       <img class="sacada-arte" src="sacada.webp" width="1600" height="540" loading="lazy" alt="Vista do 22º andar ao entardecer: prédios acesos, varal de luzinhas, vasos de planta e uma gata preta no parapeito.">
       <video playsinline aria-label="A HORNEY toca um verso de OFF! na sacada."></video>
-      <img class="sacada-varal" src="varal.webp" width="1600" height="448" loading="lazy" alt="">
+      <img class="sacada-varal" src="varal.webp?v=luzes" width="1600" height="250" loading="lazy" alt="">
       <div class="sacada-luzes" aria-hidden="true">${luzes.map(([x, y], i) => `<i style="--x:${x};--y:${y};animation-delay:${i * -.7}s"></i>`).join('')}</div>
       <button class="sacada-jornal" type="button" aria-label="Jornal A Verdade">${jornal}</button>
       <button class="sacada-vizinho" type="button" aria-label="Luz do vizinho" aria-pressed="true"></button>
@@ -163,7 +159,7 @@
     }
     quarto.take('baseado', cinza);
     esvaziar();
-    quarto.say('Baseado no bolso. Agora, de volta ao pufe.');
+    quarto.say('Baseado no bolso. Selecione o baseado e clique no pufe.');
   });
 
   room.addEventListener('troca', event => event.detail === 'sacada' ? entrar() : video.pause());
