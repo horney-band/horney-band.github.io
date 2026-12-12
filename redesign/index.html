@@ -127,8 +127,9 @@
     for (const [slug, name, tag, desc] of concepts) {
       const a = document.createElement("a");
       a.className = "card";
-      a.href = `${slug}/index.html`;
-      a.innerHTML = `<div class="thumb"><img loading="lazy" src="${slug}/preview.jpg" alt="" onerror="this.remove()"></div>
+      const version = concepts === round4 ? "?v=a409fe8" : "";
+      a.href = `${slug}/index.html${version}`;
+      a.innerHTML = `<div class="thumb"><img loading="lazy" src="${slug}/preview.jpg${version}" alt="" onerror="this.remove()"></div>
         <div class="meta"><span class="num">${slug.slice(0, 2)}</span><h2>${name}</h2>
         <span class="tag ${tagClass || tag}">${tag}</span><p>${desc}</p></div>`;
       grid.append(a);
