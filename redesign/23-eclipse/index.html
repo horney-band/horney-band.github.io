@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c19">
+  <meta name="description" content="HORNEY, quarteto de Joinville, SC. Ouça as quatro faixas de ANTI-RASO e tire uma carta no Tarô do Olho.">
+  <title>HORNEY — ANTI-RASO e Tarô do Olho</title>
+  <link rel="icon" href="olho.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="../assets/taro.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body id="inicio">
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols" width="0" height="0">
+    <symbol id="externo" viewBox="0 0 16 16">
+      <path fill="none" stroke="currentColor" stroke-width="1.4" d="M2 14 14 2M3 2h11v11"/>
+    </symbol>
+    <symbol id="estrela" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 0C13.2 10.5 13.5 10.8 24 12 13.5 13.2 13.2 13.5 12 24 10.8 13.5 10.5 13.2 0 12 10.5 10.8 10.8 10.5 12 0Z"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#musica">Ir para a música</a>
+  <header class="masthead wrap">
+    <div class="origin micro">
+      <img src="../assets/eye-sun.png" width="42" height="42" alt="">
+      <span>Joinville <span aria-hidden="true">—</span> SC</span>
+    </div>
+    <nav aria-label="Principal">
+      <a href="#musica">Música</a>
+      <a href="#taro">Tarô do Olho</a>
+      <a href="#banda">A banda</a>
+    </nav>
+  </header>
+  <main>
+    <div class="stage wrap">
+      <section class="release" id="musica" aria-labelledby="nome">
+        <h1 id="nome"><img src="horney.svg" width="654" height="115" alt="HORNEY"></h1>
+        <div class="album">
+          <img class="cover" alt="Capa de ANTI-RASO: uma porta aberta no mar, sob raios azuis e um olho em magenta." src="../assets/cover-anti-raso.jpg" width="640" height="640">
+          <div>
+            <p class="micro">EP <span aria-hidden="true">·</span> 2026</p>
+            <h2>ANTI-RASO</h2>
+            <a class="listen" href="https://open.spotify.com/album/7EM81z5ydGQq04ZbkIE5aS">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21">
+                <circle cx="12" cy="12" r="12" fill="currentColor"/>
+                <path d="M5 8.7Q13 6.3 19.6 10" fill="none" stroke="var(--ink)" stroke-width="2.15" stroke-linecap="round"/>
+                <path d="M6 12.1Q12.6 10.2 18.2 13.4" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M6.9 15.4Q12.5 13.9 17.1 16.6" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              Ouvir no Spotify
+              <svg class="arrow" aria-hidden="true"><use href="#externo"/></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="oracle" id="taro" aria-label="Tarô do Olho">
+        <button type="button" data-taro-draw aria-label="Tirar uma carta no Tarô do Olho" aria-describedby="pergunta">
+          <span class="plate">
+            <img class="sky" src="ceu.svg" width="800" height="646" alt="">
+            <img class="eye" src="olho.svg" width="640" height="350" alt="">
+          </span>
+          <span id="pergunta">Pense numa pergunta.</span>
+          <span class="draw micro">
+            <svg aria-hidden="true"><use href="#estrela"/></svg>
+            Tirar uma carta
+            <svg aria-hidden="true"><use href="#estrela"/></svg>
+          </span>
+        </button>
+        <div class="reading" hidden>
+          <div data-taro-result tabindex="-1" role="group" aria-labelledby="arcano" aria-describedby="leitura">
+            <div class="card" aria-hidden="true">
+              <img src="olho.svg" alt="" width="80" height="44">
+              <div class="symbol"></div>
+              <span class="number"></span>
+            </div>
+            <h2 id="arcano"></h2>
+            <p id="leitura"></p>
+          </div>
+          <div class="choices">
+            <button type="button" data-taro-again>Tirar outra carta</button>
+            <button type="button" class="return">Voltar ao Olho</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="songs" aria-label="Faixas de ANTI-RASO no Spotify">
+        <h2 class="micro">Faixas de ANTI-RASO</h2>
+        <ol>
+          <li><a href="https://open.spotify.com/track/7KteAUfbNB4CtxnbMudBad">
+            <span class="index">01</span><span>OFF!</span><time datetime="PT3M19S">3:19</time>
+            <svg class="arrow" aria-hidden="true"><use href="#externo"/></svg>
+          </a></li>
+          <li><a href="https://open.spotify.com/track/3SYpLwh1ChHyNEOn5TNOWy">
+            <span class="index">02</span><span>QUEBRA-CABEÇA <em>com Dani Buarque</em></span><time datetime="PT4M20S">4:20</time>
+            <svg class="arrow" aria-hidden="true"><use href="#externo"/></svg>
+          </a></li>
+          <li><a href="https://open.spotify.com/track/0aJtgSakI5r87CfAqNdDXP">
+            <span class="index">03</span><span>MERGULHAR</span><time datetime="PT3M45S">3:45</time>
+            <svg class="arrow" aria-hidden="true"><use href="#externo"/></svg>
+          </a></li>
+          <li><a href="https://open.spotify.com/track/2p5r9m60eSDxMGey8GRubR">
+            <span class="index">04</span><span>ROMÂNTICA</span><time datetime="PT2M28S">2:28</time>
+            <svg class="arrow" aria-hidden="true"><use href="#externo"/></svg>
+          </a></li>
+        </ol>
+      </section>
+    </div>
+
+    <section id="banda" class="band wrap" aria-labelledby="sobre">
+      <img src="../assets/ig-post-2.jpg" width="640" height="640" loading="lazy" alt="Duda Maiolini canta ao microfone em um show da HORNEY.">
+      <div>
+        <h2 class="micro" id="sobre">A banda</h2>
+        <figure>
+          <blockquote>“ANTI-RASO significa mergulhar fundo nas coisas. É se recusar a viver apenas na superfície.”</blockquote>
+          <figcaption>Duda Maiolini, voz e letras</figcaption>
+        </figure>
+        <p>A HORNEY é um quarteto de Joinville, Santa Catarina. Duda Maiolini e Rafa Bello assinam as composições. O primeiro EP, <i lang="en">Four Rooms for Four Fools</i>, saiu em 2022.</p>
+        <div class="videos">
+          <a href="https://www.youtube.com/watch?v=V9Rpgtc2vTs">HORNEY ao vivo <svg class="arrow" aria-hidden="true"><use href="#externo"/></svg></a>
+          <a href="https://www.youtube.com/watch?v=9uP1P11at9M">Clipe de <span lang="en">Fool’s Game</span> <svg class="arrow" aria-hidden="true"><use href="#externo"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <nav aria-label="Redes da HORNEY">
+      <a href="https://www.instagram.com/horney.band/">Instagram</a>
+      <a href="https://www.youtube.com/@bandaHorney">YouTube</a>
+      <a href="https://open.spotify.com/artist/5zJVmieIGGEeOKbIrXmhZi">Spotify</a>
+      <a href="https://www.tiktok.com/@horney.band">TikTok</a>
+    </nav>
+    <a href="#inicio" class="top" aria-label="Voltar ao topo"><svg class="arrow" aria-hidden="true"><use href="#externo"/></svg></a>
+  </footer>
+</body>
+</html>

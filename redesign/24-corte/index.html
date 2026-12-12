@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e2fa09">
+  <meta name="description" content="HORNEY, quarteto de Joinville, SC. Ouça as quatro faixas de ANTI-RASO e tire uma carta com o Olho da banda.">
+  <title>HORNEY — ANTI-RASO</title>
+  <link rel="icon" href="../assets/eye-sun.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../assets/taro.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body id="topo">
+  <a class="skip" href="#musica">Pular para a música</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="seta" viewBox="0 0 24 24">
+        <path d="M3 21 21 3M3 3h18v18" fill="none" stroke="currentColor" stroke-width="2.6"/>
+      </symbol>
+      <symbol id="cartas" viewBox="0 0 36 36">
+        <path d="M14 4h20v28H14zM11 5 1 9l9 25 2-1-1-3L5 11l6-2z"/>
+        <path d="M24 10q0 8 7 8-7 0-7 8 0-8-7-8 7 0 7-8" fill="var(--paper)"/>
+      </symbol>
+      <path id="raio" d="M-38  -114Q-4 -127 11 -155Q10 -135 0 -119L-9 -96Z"/>
+      <g id="quadrante">
+        <use href="#raio"/>
+        <use href="#raio" transform="rotate(18)"/>
+        <use href="#raio" transform="rotate(36)"/>
+        <use href="#raio" transform="rotate(54)"/>
+        <use href="#raio" transform="rotate(72)"/>
+      </g>
+      <g id="sol">
+        <circle r="121"/>
+        <use href="#quadrante"/>
+        <use href="#quadrante" transform="rotate(90)"/>
+        <use href="#quadrante" transform="rotate(180)"/>
+        <use href="#quadrante" transform="rotate(270)"/>
+      </g>
+      <path id="amendoa" d="M-106 0C-44-92 44-92 106 0 44 92-44 92-106 0Z"/>
+      <clipPath id="palpebras"><use href="#amendoa"/></clipPath>
+      <g id="iris" clip-path="url(#palpebras)">
+        <use href="#amendoa" fill="var(--acid)"/>
+        <g class="pupil">
+          <circle cy="-11" r="65"/>
+          <circle cx="-22" cy="-28" r="14" fill="var(--acid)"/>
+        </g>
+      </g>
+    </defs>
+  </svg>
+
+  <header class="wrap masthead">
+    <div class="origin">
+      <svg viewBox="0 0 64 36" aria-hidden="true">
+        <path fill-rule="evenodd" d="M0 18Q32-18 64 18 32 54 0 18ZM9 18Q32-7 55 18 32 43 9 18Z"/>
+        <circle cx="32" cy="18" r="11"/>
+      </svg>
+      <span>Joinville, SC</span>
+    </div>
+    <nav aria-label="Principal">
+      <a href="#musica">Música</a>
+      <a href="#banda">A banda</a>
+      <button type="button" data-taro-open aria-haspopup="dialog" aria-controls="taro">
+        <svg class="cards" aria-hidden="true"><use href="#cartas"/></svg>
+        Tarô do Olho
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap wordmark">
+      <h1 class="visually-hidden">HORNEY</h1>
+      <div class="hor">
+        <svg viewBox="0 0 722 312" aria-hidden="true">
+          <path d="M0 10H73V119H121V10H194V302H121V184H73V302H0Z"/>
+          <path fill-rule="evenodd" d="M518 10H624Q718 10 718 99Q718 153 679 173L722 302H643L610 194H591V302H518ZM591 70V136H610Q644 136 644 103T610 70Z"/>
+        </svg>
+        <button class="sun" type="button" data-taro-open aria-label="Abrir o Tarô do Olho" aria-haspopup="dialog" aria-controls="taro">
+          <svg viewBox="-156 -156 312 312" aria-hidden="true">
+            <use class="rays" href="#sol"/>
+            <use href="#iris"/>
+          </svg>
+        </button>
+      </div>
+      <svg class="ney" viewBox="730 0 610 312" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M730 302V10H800L875 153V10H939V302H870L794 158V302Z"/>
+        <path d="M951 10H1112V73H1024V121H1147V184H1024V239H1183V302H951Z"/>
+        <path d="M1124 10H1203L1232 112L1262 10H1340L1269 200V302H1195V200Z"/>
+      </svg>
+    </div>
+
+    <section class="wrap release" id="musica" aria-labelledby="ep">
+      <img class="cover" src="../assets/cover-anti-raso.jpg" width="640" height="640" alt="Capa de ANTI-RASO: uma porta e um olho sobre o mar, entre raios azuis e magenta.">
+      <div class="record">
+        <div>
+          <p class="format">EP <span aria-hidden="true">/</span> 2026</p>
+          <h2 id="ep">ANTI-RASO</h2>
+        </div>
+        <a class="action listen" href="https://open.spotify.com/album/7EM81z5ydGQq04ZbkIE5aS">
+          <svg viewBox="0 0 16 18" aria-hidden="true"><path d="M0 0 16 9 0 18Z"/></svg>
+          Ouvir no Spotify
+        </a>
+      </div>
+      <ol class="tracks" aria-label="Faixas no Spotify">
+        <li><a href="https://open.spotify.com/track/7KteAUfbNB4CtxnbMudBad">
+          <span class="num" aria-hidden="true">01</span><span>OFF!</span>
+          <time datetime="PT3M19S">3:19</time><svg class="arrow" aria-hidden="true"><use href="#seta"/></svg>
+        </a></li>
+        <li><a href="https://open.spotify.com/track/3SYpLwh1ChHyNEOn5TNOWy">
+          <span class="num" aria-hidden="true">02</span><span>QUEBRA-CABEÇA <small>com Dani Buarque</small></span>
+          <time datetime="PT4M20S">4:20</time><svg class="arrow" aria-hidden="true"><use href="#seta"/></svg>
+        </a></li>
+        <li><a href="https://open.spotify.com/track/0aJtgSakI5r87CfAqNdDXP">
+          <span class="num" aria-hidden="true">03</span><span>MERGULHAR</span>
+          <time datetime="PT3M45S">3:45</time><svg class="arrow" aria-hidden="true"><use href="#seta"/></svg>
+        </a></li>
+        <li><a href="https://open.spotify.com/track/2p5r9m60eSDxMGey8GRubR">
+          <span class="num" aria-hidden="true">04</span><span>ROMÂNTICA</span>
+          <time datetime="PT2M28S">2:28</time><svg class="arrow" aria-hidden="true"><use href="#seta"/></svg>
+        </a></li>
+      </ol>
+    </section>
+
+    <section class="inverse" id="banda" aria-labelledby="sobre">
+      <div class="wrap band">
+        <div class="photo">
+          <img src="../assets/ig-post-2.jpg" loading="lazy" width="640" height="640" alt="Duda Maiolini canta de olhos fechados, com o microfone junto à boca.">
+        </div>
+        <div class="bio">
+          <h2 id="sobre">A banda</h2>
+          <p>A HORNEY é um quarteto de Joinville, Santa Catarina. Duda Maiolini canta e compõe com Rafa Bello. O primeiro EP, <i>Four Rooms for Four Fools</i>, saiu em 2022.</p>
+          <div class="videos">
+            <a href="https://www.youtube.com/watch?v=V9Rpgtc2vTs">HORNEY ao vivo <svg class="arrow" aria-hidden="true"><use href="#seta"/></svg></a>
+            <a href="https://www.youtube.com/watch?v=9uP1P11at9M">Clipe de Fool’s Game <svg class="arrow" aria-hidden="true"><use href="#seta"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="inverse">
+    <div class="wrap links">
+      <nav aria-label="HORNEY nas redes">
+        <a href="https://www.instagram.com/horney.band/">Instagram</a>
+        <a href="https://www.tiktok.com/@horney.band">TikTok</a>
+        <a href="https://www.youtube.com/@bandaHorney">YouTube</a>
+        <a href="https://open.spotify.com/artist/5zJVmieIGGEeOKbIrXmhZi">Spotify</a>
+      </nav>
+      <a href="#topo" class="top">Topo <svg class="arrow" aria-hidden="true"><use href="#seta"/></svg></a>
+    </div>
+  </footer>
+
+  <dialog id="taro" class="inverse" aria-labelledby="titulo-taro" closedby="any">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 id="titulo-taro"><svg class="cards" aria-hidden="true"><use href="#cartas"/></svg>Tarô do Olho</h2>
+        <form method="dialog">
+          <button class="close" type="submit">Fechar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2 22 22M2 22 22 2" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button>
+        </form>
+      </div>
+      <div class="reading">
+        <div class="card" aria-hidden="true">
+          <span class="corner">✦</span>
+          <svg class="back" viewBox="-156 -156 312 312"><use href="#sol"/><use href="#iris"/></svg>
+          <div class="illustration"></div>
+          <span class="corner">✦</span>
+        </div>
+        <div class="message">
+          <div class="question">
+            <h3>Pense numa pergunta.</h3>
+            <p>Eu sou o Olho da HORNEY. Vou tirar uma carta e ler pra você.</p>
+          </div>
+          <div role="status" aria-atomic="true">
+            <div data-taro-result hidden>
+              <h3></h3>
+              <p></p>
+            </div>
+          </div>
+          <button class="action draw" type="button" data-taro-draw data-taro-again autofocus>Tirar uma carta</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
