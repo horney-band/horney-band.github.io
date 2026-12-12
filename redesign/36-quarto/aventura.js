@@ -33,16 +33,14 @@
   const note = pixels('7 8', '<path fill="currentColor" d="M3 0h3v1h1v2H6V1H4v6H3zM1 5h2v3H1V7H0V6h1z"/>');
 
   const oracles = [
-    'Apaga a tela. Repara quem fica com fome.',
-    'Se o espelho insistir que tu não mudou, pergunta pro rio.',
-    'Diz enquanto dá pé. A maré não leva recado.',
-    'Antes de pedir sorte no amor, olha quem sentou do teu lado.',
-    'Lê a letra miúda. Tem pacto que se assina com o polegar.',
-    'Quando o reflexo pedir socorro, estende a mão do teu lado do vidro.',
-    'Não confunde pupila dilatada com sinal verde.',
-    'Nunca promete “última vez” com a boca tão perto de outra.',
-    'Antes de comprar a cura, confere a assinatura na receita e no veneno.',
-    'Guarda a peça que sobrou. Pode ser que a foto da caixa esteja velha.',
+    'Antes de mandar “tanto faz”, lembra qual resposta tu tava torcendo pra receber.',
+    'Da próxima vez que tu te olhar no espelho e ouvir uma crítica, tenta reconhecer a voz.',
+    'Repara no que tentam te vender logo depois de te convencer que tem algo errado contigo.',
+    'Tu lembra do beijo. Tenta lembrar também por que jurou que era o último.',
+    'Quando alguém te disser que não quer nada sério, acredita. Mesmo que te dê a mão na rua.',
+    'Põe no modo avião. Faz quanto tempo que tu não ouve um disco inteiro?',
+    'Conta pra alguém como tu tá antes de chegar no ponto de não conseguir sair da cama.',
+    'Se era sério, tira o “kkkk” do fim da mensagem.',
   ];
   const locked = [
     'Trancada. O trinco é de latão, miudinho.',
@@ -173,6 +171,62 @@
     ], 850);
     say(oracles[oracle++ % oracles.length]);
   });
+
+  const album = part('.album');
+  const prints = [
+    ['retrato-voz.webp', 'Duda no microfone'],
+    ['retrato-guitarra.webp', 'Guitarra no palco'],
+    ['retrato-palco.webp', 'Do lado de cá do palco'],
+    ['retrato-plateia.webp', 'Na primeira fila'],
+    ['../assets/sympla-rock-night.jpg', 'Rock Night · São Paulo'],
+  ];
+  let photo;
+  function showPrint(index) {
+    photo = (index + prints.length) % prints.length;
+    const [src, caption] = prints[photo];
+    const image = album.querySelector('img');
+    image.alt = caption;
+    image.src = src;
+    album.querySelector('span').textContent = `${photo + 1}/${prints.length} · ${caption}`;
+  }
+  room.querySelectorAll('.retrato').forEach((button, i) => {
+    button.addEventListener('click', () => {
+      showPrint(i);
+      album.showModal();
+    });
+  });
+  part('.anterior').addEventListener('click', () => showPrint(photo - 1));
+  part('.proxima').addEventListener('click', () => showPrint(photo + 1));
+  part('.fechar').addEventListener('click', () => album.close());
+  album.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') showPrint(photo - 1);
+    if (event.key === 'ArrowRight') showPrint(photo + 1);
+  });
+  album.addEventListener('click', event => {
+    if (event.target === album) album.close();
+  });
+
+  const tape = part('.fita');
+  const recording = new Audio();
+  recording.preload = 'none';
+  recording.src = 'viagem.mp3';
+  recording.addEventListener('play', () => tape.setAttribute('aria-pressed', 'true'));
+  recording.addEventListener('pause', () => tape.setAttribute('aria-pressed', 'false'));
+  tape.addEventListener('click', async () => {
+    if (!recording.paused) {
+      recording.pause();
+      hush();
+      return;
+    }
+    try {
+      await recording.play();
+      say('Lado B · OFF! (instrumental)');
+    } catch (error) {
+      if (error.name !== 'AbortError') say('A fita não tocou. Tenta de novo.');
+    }
+  });
+  room.addEventListener('troca', () => recording.pause());
+  addEventListener('pagehide', () => recording.pause());
 
   guitar.addEventListener('click', () => {
     strum(chords[strums % chords.length], strums % 2);

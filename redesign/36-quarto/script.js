@@ -35,7 +35,7 @@
     foto: {
       title: 'No verso da foto',
       note: 'Escrevi metade da pergunta. A outra metade, tu respondeu segurando a minha mão.',
-      wide: [840, 88, 124], tall: [633, 154, 109],
+      wide: [840, 88, 124], tall: [649, 130, 109],
     },
   };
 

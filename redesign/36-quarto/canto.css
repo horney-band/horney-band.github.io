@@ -1,4 +1,4 @@
-/* The chill corner: one pixel canvas and its touch targets.
+/* The chill corner: one canvas and its touch targets.
    --a is the drawing's ratio and --b how far down it must stay in view: the stage
    covers the room from the top, and shrinks only to keep the ashtray on screen. */
 #canto { --a: 1.875; --b: .87; }
@@ -36,7 +36,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 #canto .palco button:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; box-shadow: none; }
-#canto .palco .gaveta { translate: -50% -50%; border-radius: 12%; }
+#canto .palco .gaveta { border-radius: 12%; }
 #canto .gaveta:not(.visto) .lampejo { animation-duration: 4s; }
 #canto .gaveta[aria-expanded="true"] .lampejo { display: none; }
 .room:has(.bolso button:nth-child(2)) .aviso { --pocket-width: 106px; }

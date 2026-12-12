@@ -16,13 +16,12 @@
     tall: {
       w: 384, h: 296, top: 256,
       drawer: [102, 154], rug: [192, 239, 149, 34],
-      lamps: [[146, 92], [241, 86]], bag: [138, 152, 116, 76], ash: [117, 199], eye: [187, 58],
+      lamps: [[122, 92], [241, 86]], bag: [138, 152, 116, 76], ash: [117, 199], eye: [187, 58],
       bulbs: [13, 25, 30, 29, 47, 31, 64, 30, 81, 26, 104, 24, 120, 31, 137, 34, 154, 33, 170, 28, 185, 20, 199, 21, 215, 28, 231, 33, 248, 33, 265, 31, 281, 25, 296, 25, 312, 30, 329, 32, 346, 31, 363, 27, 379, 21],
     },
   };
+  const scale = 3; // atlas pixels per drawing unit
   const GLASS = 40;
-  // The white of the poster's eye, as [dx, dy, length] runs.
-  const eye = [[0, 0, 3], [0, 1, 3], [-3, 2, 1], [1, 2, 1], [12, 2, 1], [-4, 3, 2], [12, 3, 2], [-5, 4, 3], [11, 4, 4], [-6, 5, 4], [11, 5, 4], [-6, 6, 5], [10, 6, 4], [-4, 7, 4], [9, 7, 3], [-2, 8, 3], [7, 8, 3], [0, 9, 8]];
   const colours = [
     { name: 'rosa', hue: 330, light: 60 },
     { name: 'âmbar', hue: 32, light: 58 },
@@ -34,22 +33,19 @@
     'Sem fumaça, esse canto é só um pufe.',
   ];
   const thoughts = [
-    'Distração virou produto. Hoje eu não tô à venda.',
-    'Quem lucra com a tua pressa?',
-    'Se atenção é moeda, hoje eu sonego.',
-    'O feed não acaba porque foi feito pra não acabar.',
-    'Raso é tudo que cabe num anúncio.',
-    'Descansar sem postar. Pequena sabotagem.',
-    'Devagar também é protesto.',
-    'Desliga. OFF! também é verbo.',
-    'Fundo demais pra ser controlado.',
+    'Vim aqui pra responder uma mensagem. Faz quarenta minutos que eu tô vendo vídeo.',
+    'Pera. O que foi mesmo que eu vim fazer aqui?',
+    'Eu sabia o telefone dela de cor. Ainda sei.',
+    'Será que ela guardou a passagem também?',
+    'Na volta daquele show a gente andou duas horas. Eu ainda dei a volta na quadra pra demorar mais.',
+    'Acho que eu vou ligar.',
   ];
 
   canto.innerHTML = `
     <button class="voltar" type="button" data-voltar aria-label="Voltar ao quarto"><span aria-hidden="true">←</span> Quarto</button>
     <button class="viagem" type="button" hidden></button>
     <div class="palco">
-      <canvas role="img" aria-label="Canto do quarto ao anoitecer: um pufe pêssego no tapete, entre duas lâmpadas de lava acesas."></canvas>
+      <canvas role="img" aria-label="Uma gata dorme sobre o pufe entre duas lâmpadas de lava. No chão, um tapete redondo e uma caixa de discos."></canvas>
       <button class="lava" type="button" aria-label="Lâmpada de lava da esquerda"><span class="lampejo" style="animation-delay: 3.4s"></span></button>
       <button class="gaveta" type="button" aria-label="Abrir gaveta" aria-expanded="false"><span class="lampejo"></span></button>
       <button class="pufe" type="button" aria-label="Pufe"><span class="lampejo" style="animation-delay: 1.2s"></span></button>
@@ -110,9 +106,10 @@
 
   function fit() {
     view = narrow.matches ? views.tall : views.wide;
-    for (const { canvas } of [stage, scene, ...glow]) {
-      canvas.width = view.w;
-      canvas.height = view.h;
+    for (const ctx of [stage, scene, ...glow]) {
+      ctx.canvas.width = view.w * scale;
+      ctx.canvas.height = view.h * scale;
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
     }
     lamps.forEach((lamp, i) => {
       lamp.tinted = '';
@@ -124,105 +121,111 @@
     draw();
   }
 
+  function paintLayer(ctx, column) {
+    const { w, h, top } = view;
+    ctx.drawImage(atlas, column * w * scale, top * scale, w * scale, h * scale, 0, 0, w, h);
+  }
+
   function tint(i, hue, light) {
     const colour = `hsl(${Math.round(hue)} 100% ${Math.round(light)}%)`;
     if (lamps[i].tinted === colour) return;
     lamps[i].tinted = colour;
     const context = glow[i];
     context.globalCompositeOperation = 'source-over';
-    context.drawImage(atlas, (i + 1) * view.w, view.top, view.w, view.h, 0, 0, view.w, view.h);
+    paintLayer(context, i + 1);
     context.globalCompositeOperation = 'multiply';
     context.fillStyle = colour;
     context.fillRect(0, 0, view.w, view.h);
   }
 
-  // Blobs wander a glass that narrows toward the cap. Their summed pull is cut into
-  // three flat tones, so the wax merges and splits like the real thing.
+  const glass = new Path2D('M-4 1H4L8 39Q0 41 -8 39Z');
+  const glint = new Path2D('M-3 4L-6.2 35 M3 5L4.3 17');
   function lava(lamp, cx, top, hue, light) {
     const time = lamp.clock;
-    const blobs = [[0, GLASS + 1.5, 6.4 + .5 * Math.sin(time * .6)], [0, -2, 3]];
-    for (let k = 0; k < 4; k++) {
+    scene.save();
+    scene.translate(cx, top);
+    scene.clip(glass);
+    const tint = scene.createLinearGradient(-8, 0, 8, 0);
+    for (const [pos, l] of [[0, 12], [.42, 36], [.72, 26], [1, 12]]) {
+      tint.addColorStop(pos, `hsl(${hue} 90% ${l}%)`);
+    }
+    scene.fillStyle = tint;
+    scene.fillRect(-8, 0, 16, GLASS);
+    // A soft, additive field lets wax droplets flow together as they pass.
+    scene.globalCompositeOperation = 'lighter';
+    for (let k = -2; k < 4; k++) {
       const phase = time * (.2 + k * .075) + k * 1.9;
-      const y = GLASS * (.5 + .44 * Math.sin(phase));
-      blobs.push([1.7 * Math.sin(phase * .7 + k), y, 2.1 + 1.5 * y / GLASS + .35 * Math.sin(phase * 2.3)]);
+      const y = k === -2 ? 42 : k === -1 ? -2 : GLASS * (.5 + .44 * Math.sin(phase));
+      const x = k < 0 ? 0 : 2 * Math.sin(phase * .7 + k);
+      const r = k === -2 ? 8 : 2.7 + 1.6 * y / GLASS + .55 * Math.sin(phase * 2.3);
+      const wax = scene.createRadialGradient(x - .45, y - .7, 0, x, y, r);
+      wax.addColorStop(0, `hsl(${hue + 18} 100% ${light + 12}%)`);
+      wax.addColorStop(.64, `hsl(${hue} 100% ${light - 3}%)`);
+      wax.addColorStop(.76, `hsl(${hue} 100% 43% / .6)`);
+      wax.addColorStop(1, 'transparent');
+      scene.fillStyle = wax;
+      scene.fillRect(x - r, y - r, 2 * r, 2 * r);
     }
-    const tones = ['', `hsl(${hue} 100% ${light}%)`, `hsl(${hue} 100% ${light + 22}%)`];
-    for (let y = 0; y < GLASS; y++) {
-      const half = 3 + 5 * ((y + .5) / GLASS) ** .7;
-      const from = Math.ceil(cx - half - .5);
-      const to = Math.floor(cx + half - .5);
-      tones[0] = `hsl(${hue} 90% ${9 + 15 * y / GLASS}%)`;
-      let start = from, tone = -1;
-      for (let x = from; x <= to + 1; x++) {
-        let next = -1;
-        if (x <= to) {
-          let pull = 0;
-          for (const [bx, by, r] of blobs) pull += r * r / ((x + .5 - cx - bx) ** 2 + (y - by) ** 2 + .01);
-          next = pull > 2.2 ? 2 : pull > 1 ? 1 : 0;
-        }
-        if (next === tone) continue;
-        if (tone >= 0) {
-          scene.fillStyle = tones[tone];
-          scene.fillRect(start, top + y, x - start, 1);
-        }
-        start = x;
-        tone = next;
-      }
-    }
-    scene.fillStyle = '#ffffff36';
-    scene.fillRect(cx - 3, top + 15, 1, 17);
+    scene.strokeStyle = '#ffeed494';
+    scene.lineWidth = .63;
+    scene.stroke(glint);
+    scene.restore();
   }
 
-  // A little walnut box takes up one cubby beside the records.
+  const tray = new Path2D('M3 3H31L36 20H-2Z');
+  const mushroom = new Path2D('M-7 0Q0 -13 7 0Q0 3 -7 0Z');
   function cabinet() {
     const [x, y] = view.drawer;
-    function rect(colour, left, top, width, height) {
-      scene.fillStyle = colour;
-      scene.fillRect(x + left, y + top, width, height);
-    }
-    const edge = '#231421';
-    rect(edge, 0, 0, 34, 30);
-    rect('#8d5248', 1, 0, 32, 1);
-    rect('#59303b', 1, 1, 1, 27);
-    rect('#744040', 32, 1, 1, 27);
-    rect('#120d1b', 2, 2, 30, 26);
-    const front = open ? 18 : 3;
+    scene.save();
+    scene.translate(x, y);
+    scene.lineWidth = .75;
+    scene.fillStyle = '#180f22';
+    scene.fillRect(1, 1, 32, 28);
     if (open) {
-      for (let i = 0; i < 5; i++) {
-        rect('#ab6150', 3 - i, 4 + 3 * i, 2, 3);
-        rect('#df9563', 29 + i, 4 + 3 * i, 2, 3);
-      }
+      scene.fillStyle = '#51263b';
+      scene.fill(tray);
+      scene.strokeStyle = '#ef9467';
+      scene.stroke(tray);
       if (!collected) {
-        rect('#68284d', 5, 11, 24, 7);
-        rect('#ffe9ad', 11, 10, 3, 8);
-        rect('#ffe9ad', 12, 15, 4, 3);
-        rect('#ffe9ad', 21, 14, 3, 4);
-        rect('#fc506f', 5, 9, 15, 3);
-        rect('#ff765d', 7, 6, 11, 4);
-        rect('#ff9877', 10, 4, 5, 2);
-        rect('#ec3784', 6, 12, 13, 1);
-        rect('#3cadca', 17, 13, 11, 2);
-        rect('#50ead7', 19, 11, 7, 3);
-        rect('#50ead7', 21, 10, 3, 1);
-        rect('#fffbd3', 11, 5, 3, 2);
-        rect('#fffbd3', 8, 9, 2, 2);
-        rect('#fffbd3', 15, 8, 2, 2);
-        rect('#fffbd3', 21, 11, 2, 2);
+        for (const [mx, my, colour] of [[12, 11, '#ff5365'], [23, 14, '#41daca']]) {
+          scene.save();
+          scene.translate(mx, my);
+          scene.fillStyle = '#ffedbe';
+          scene.fillRect(-1.5, 0, 3, 8);
+          scene.fillStyle = colour;
+          scene.fill(mushroom);
+          scene.fillStyle = '#fff4c9';
+          for (const [dx, dy] of [[-3, -2], [0, -4], [3, -1]]) {
+            scene.beginPath();
+            scene.arc(dx, dy, 1, 0, 2 * Math.PI);
+            scene.fill();
+          }
+          scene.restore();
+        }
       }
     }
-    const left = open ? -2 : 3;
-    const width = 34 - left * 2;
-    rect(edge, left - 1, front, width + 2, 24);
-    rect('#733841', left, front, width, 21);
-    rect('#cf7954', left, front, width, 1);
-    rect('#a25346', left + 1, front + 1, width - 2, 2);
-    rect('#482135', left + 2, front + 4, width - 4, 14);
-    rect('#884147', left + 3, front + 5, width - 6, 12);
-    rect('#ad5950', left + 4, front + 6, 8, 1);
-    rect('#6c303b', 18, front + 14, 9, 1);
-    rect(edge, 12, front + 10, 10, 4);
-    rect('#bd713f', 13, front + 9, 8, 3);
-    rect('#ffe89d', 14, front + 9, 6, 1);
+    scene.translate(17, open ? 18 : 2);
+    const half = open ? 19 : 15;
+    const wood = scene.createLinearGradient(0, 0, 0, 25);
+    wood.addColorStop(0, '#cb7453');
+    wood.addColorStop(.12, '#92434a');
+    wood.addColorStop(1, '#55203a');
+    scene.fillStyle = wood;
+    scene.fillRect(-half, 0, half * 2, 25);
+    scene.strokeStyle = '#241023';
+    scene.strokeRect(-half, 0, half * 2, 25);
+    scene.strokeStyle = '#e58a5f';
+    scene.strokeRect(2 - half, 3, half * 2 - 4, 19);
+    scene.strokeStyle = '#562037';
+    scene.strokeRect(3 - half, 4, half * 2 - 6, 17);
+    scene.beginPath();
+    scene.ellipse(0, 12, 4.7, 2.6, 0, 0, 2 * Math.PI);
+    scene.fillStyle = '#dc895a';
+    scene.fill();
+    scene.stroke();
+    scene.fillStyle = '#ffdb95';
+    scene.fillRect(-3, 10.4, 6, 1);
+    scene.restore();
   }
 
   function twinkle(time) {
@@ -251,8 +254,25 @@
     const blink = moving && time % 6.5 < .16;
     if (!travelling) {
       scene.globalAlpha = blink ? 1 : high;
-      scene.fillStyle = blink ? '#1a1730' : `hsl(${Math.round(24 + 12 * Math.sin(time))} 100% ${Math.round(72 + 8 * Math.sin(time * 1.7))}%)`;
-      for (const [dx, dy, length] of eye) scene.fillRect(ex + dx, ey + dy, length, 1);
+      scene.save();
+      scene.translate(ex + 4, ey + 5);
+      scene.fillStyle = '#090815';
+      scene.beginPath();
+      scene.ellipse(0, 0, 10, 7, 0, 0, 2 * Math.PI);
+      scene.fill();
+      if (!blink) {
+        scene.fillStyle = `hsl(${24 + 12 * Math.sin(time)} 100% ${72 + 8 * Math.sin(time * 1.7)}%)`;
+        scene.beginPath();
+        scene.moveTo(-10, 0);
+        scene.quadraticCurveTo(0, -11, 10, 0);
+        scene.quadraticCurveTo(0, 10, -10, 0);
+        scene.fill();
+        scene.fillStyle = '#0d0a1f';
+        scene.beginPath();
+        scene.arc(Math.sin(time) * 2, -.5, 4.5, 0, 2 * Math.PI);
+        scene.fill();
+      }
+      scene.restore();
     }
 
     for (let n = 0; n < 14; n++) {
@@ -412,13 +432,14 @@
 
   function draw(now = performance.now()) {
     if (!view || !atlas.naturalWidth) return;
-    const { w, h, top } = view;
+    const { w, h } = view;
     const moving = !calm.matches;
     const time = moving ? now / 1000 : 0;
 
     scene.globalCompositeOperation = 'source-over';
     scene.globalAlpha = 1;
-    scene.drawImage(atlas, 0, top, w, h, 0, 0, w, h);
+    paintLayer(scene, 0);
+    cabinet();
     const t = moving ? elapsed : 3;
     const strength = travelling ? Math.min(1, t / 1.25) : 0;
     const hues = lamps.map((lamp, i) => Math.round(lamp.hue + high * 38 * Math.sin(time * .33 + i * 2.4) + strength * (t * 44 + i * 80)));
@@ -426,24 +447,20 @@
     lamps.forEach((lamp, i) => {
       tint(i, hues[i], lamp.light);
       scene.globalAlpha = .9 + .1 * Math.sin(time * (.9 + i * .23) + i * 2);
-      scene.drawImage(glow[i].canvas, 0, 0);
+      scene.drawImage(glow[i].canvas, 0, 0, w, h);
       const extra = high * (.22 + .12 * Math.sin(time * .6 + i * 3)) + lamp.stir * .35 + strength * (.3 + pulse * .6);
       if (extra > .01) {
         scene.globalAlpha = Math.min(1, extra);
-        scene.drawImage(glow[i].canvas, 0, 0);
+        scene.drawImage(glow[i].canvas, 0, 0, w, h);
       }
     });
     scene.globalCompositeOperation = 'source-over';
     scene.globalAlpha = 1;
-    cabinet();
-    scene.fillStyle = `hsla(${hues[0]} 100% 65% / .18)`;
-    scene.fillRect(...view.drawer, 34, open ? 40 : 30);
     lamps.forEach((lamp, i) => lava(lamp, ...view.lamps[i], hues[i], Math.round(lamp.light)));
     if (travelling) bloom(t, strength);
     twinkle(time);
     if (lit) trip(time, moving);
 
-    stage.imageSmoothingEnabled = false;
     if (moving && (high > .02 || travelling)) {
       // Afterimages, and rows that slide a pixel or two in slow bands.
       stage.globalAlpha = 1 - .38 * Math.max(high, strength);
@@ -451,13 +468,13 @@
         const next = y < h ? Math.round(high * 1.5 * Math.sin(y / 14 + time * .9)
           + strength * (3 + pulse) * Math.sin(y / 22 - t * 1.6)) : NaN;
         if (next === shift) continue;
-        if (y > from) stage.drawImage(scene.canvas, 0, from, w, y - from, shift, from, w, y - from);
+        if (y > from) stage.drawImage(scene.canvas, 0, from * scale, w * scale, (y - from) * scale, shift, from, w, y - from);
         from = y;
         shift = next;
       }
       stage.globalAlpha = 1;
     } else {
-      stage.drawImage(scene.canvas, 0, 0);
+      stage.drawImage(scene.canvas, 0, 0, w, h);
     }
 
     // The bag gives under the weight and springs back.
@@ -465,7 +482,8 @@
     const give = 4 * Math.exp(-6 * since) * Math.cos(13 * since);
     if (moving && since >= 0 && Math.abs(give) > .25) {
       const [x, y, width, height] = view.bag;
-      stage.drawImage(scene.canvas, x - 4, y - 6, width + 8, height + 8, x - 4 - give / 2, y - 6 + give, width + 8 + give, height + 8 - give);
+      stage.drawImage(scene.canvas, (x - 4) * scale, (y - 6) * scale, (width + 8) * scale, (height + 8) * scale,
+        x - 4 - give / 2, y - 6 + give, width + 8 + give, height + 8 - give);
     }
   }
 

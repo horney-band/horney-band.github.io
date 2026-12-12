@@ -173,11 +173,17 @@ header .listen { margin-left: auto; }
 .fone { left: 24.08%; top: 72.5%; width: 12.33%; height: 14%; }
 .chave { z-index: 2; left: 31%; top: 83%; width: 3.6%; aspect-ratio: 3/2; translate: -50% -50%; }
 
-/* The Olho sits over the painted one, inside the O of the poster. */
+.voz { left: 29%; top: 16%; width: 9.5%; height: 21%; }
+.solo { left: 32.5%; top: 41%; width: 7.5%; height: 12%; }
+.retrato.palco { left: 60.8%; top: 16.8%; width: 9.4%; height: 15.4%; }
+.turma { left: 58%; top: 35.8%; width: 9%; height: 7%; }
+.ingresso { left: 43.3%; top: 39.8%; width: 11.5%; height: 7.5%; }
+.fita { left: 58%; top: 45%; width: 7.5%; height: 7%; }
+.fita[aria-pressed="true"] { box-shadow: 0 0 17px #ff994d; }
 .olho-poster {
-  left: 39.375%;
-  top: 16.17%;
-  width: 4.667%;
+  left: 43.47%;
+  top: 17.03%;
+  width: 3.04%;
   aspect-ratio: 1;
   min-width: 0;
   min-height: 0;
@@ -309,6 +315,25 @@ header .listen { margin-left: auto; }
 }
 @keyframes sumir { 88% { opacity: 1; } to { opacity: 0; visibility: hidden; } }
 
+.album {
+  width: min(92vw, 72dvh, 680px);
+  max-width: none;
+  max-height: 95dvh;
+  padding: clamp(8px, 1.5vw, 16px);
+  border: none;
+  background: #ffe5bd;
+  color: #371e29;
+  box-shadow: 0 14px 60px #04020dcc;
+  font: bold .92rem/1.3 var(--type);
+}
+.album::backdrop { background: #0c081dd9; }
+.album img { max-height: 70dvh; object-fit: contain; background: #181120; }
+.album div { display: flex; justify-content: space-between; align-items: center; text-align: center; }
+.album button { width: 46px; height: 46px; font-size: 1.5rem; flex: none; }
+.album button:hover, .album button:focus-visible { color: #b13027; }
+.album .fechar { position: absolute; top: 0; right: 0; background: #ffe5bd; }
+html:has(.album[open]) { overflow: hidden; }
+
 /* The dialogue opens opposite the object, leaving its new state in view. */
 html:has(.papel[open]) { overflow: hidden; }
 .room:has(.papel[open]) :is(.stage button, .prompt, .pro-canto, .girar) { visibility: hidden; }
@@ -424,10 +449,16 @@ footer nav { flex-wrap: wrap; }
   .guitarra::after { inset: 50% -200% 0; }
   .tv { left: 61.67%; top: 43.51%; width: 19.17%; height: 22.16%; }
   .notebook { left: 37.81%; top: 47.84%; width: 22.71%; height: 21.08%; }
-  .olho-poster { left: 40.26%; top: 17.43%; width: 4.48%; }
+  .olho-poster { left: 43.09%; top: 19.18%; width: 2.92%; }
+  .voz { left: 29.5%; top: 18.5%; width: 9%; height: 14%; }
+  .solo { left: 32%; top: 35%; width: 8%; height: 8%; }
+  .retrato.palco { left: 59.6%; top: 19%; width: 9%; height: 10%; }
+  .turma { left: 57%; top: 31%; width: 8.8%; height: 5%; }
+  .ingresso { left: 43%; top: 34%; width: 11%; height: 6%; }
+  .fita { left: 57%; top: 37%; width: 7.5%; height: 5.6%; }
   .caderno { left: 53.75%; top: 68.51%; width: 21.56%; height: 14.86%; }
   .luz { left: 21.77%; top: 42.16%; width: 16.88%; height: 24.46%; }
-  .foto { left: 66.67%; top: 21.76%; width: 9.38%; height: 14.32%; }
+  .foto { left: 69%; top: 19.4%; width: 8.6%; height: 11.6%; }
   .fone { left: 25.94%; top: 69.73%; width: 15%; height: 12.3%; }
   .chave { left: 34%; top: 79%; }
   :is(.foto, .caderno, .tv) .spark span { left: auto; right: -4px; translate: none; }
