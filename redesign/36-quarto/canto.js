@@ -48,7 +48,7 @@
       <canvas role="img" aria-label="Uma gata dorme no chão ao lado do pufe. Duas lâmpadas de lava iluminam o tapete redondo e a caixa de discos."></canvas>
       <button class="lava" type="button" aria-label="Lâmpada de lava da esquerda"><span class="lampejo" style="animation-delay: 3.4s"></span></button>
       <button class="gaveta" type="button" aria-label="Abrir gaveta" aria-expanded="false"><span class="lampejo"></span></button>
-      <button class="pufe" type="button" aria-label="Pufe"><span class="lampejo" style="animation-delay: 1.2s"></span></button>
+      <button class="pufe" type="button" aria-label="Pufe" aria-haspopup="dialog"><span class="lampejo" style="animation-delay: 1.2s"></span></button>
       <button class="lava" type="button" aria-label="Lâmpada de lava da direita"><span class="lampejo" style="animation-delay: 5.1s"></span></button>
     </div>`;
   const bag = canto.querySelector('.pufe');
@@ -543,7 +543,6 @@
     if (open && !collected) {
       collected = true;
       window.quarto.take('cogumelos', drawer);
-      window.quarto.say('Cogumelos no bolso. Selecione os cogumelos e clique no pufe.');
       music.src = '/redesign/36-quarto/viagem.mp3';
       bag.classList.remove('visto');
       blip(480, 960, .22);
@@ -589,7 +588,7 @@
       }
       await attempt;
       if (pending !== attempt) return;
-      if (!played && !window.quarto.use('cogumelos')) return stop();
+      if (!played) window.quarto.use('cogumelos');
       played = true;
       window.quarto.say('OFF! · HORNEY');
     } catch (error) {
@@ -605,27 +604,29 @@
 
   playback.addEventListener('click', () => travelling ? stop() : play());
 
+  function useOnBag(item) {
+    if (item === 'cogumelos') return play();
+    window.quarto.use(item);
+    lit = true;
+    puff = 1;
+    canto.classList.add('aceso');
+    bag.setAttribute('aria-label', 'Pufe, com o baseado aceso no cinzeiro');
+    blip(2600, 1500, .03, .03, .12);
+    blip(2600, 1500, .03, .03, .22);
+    blip(96, 62, .6, .04, .3);
+    window.quarto.say('Aceso. O quarto respira mais devagar.');
+    if (calm.matches) still();
+  }
+
   bag.addEventListener('click', () => {
+    if (pending) return;
     sunk = performance.now();
     blip(150, 55, .16, .08);
-    if (window.quarto.selected === 'cogumelos') {
-      play();
-    } else if (window.quarto.use('baseado')) {
-      lit = true;
-      puff = 1;
-      canto.classList.add('aceso');
-      bag.setAttribute('aria-label', 'Pufe, com o baseado aceso no cinzeiro');
-      blip(2600, 1500, .03, .03, .12);
-      blip(2600, 1500, .03, .03, .22);
-      blip(96, 62, .6, .04, .3);
-      window.quarto.say('Aceso. O quarto respira mais devagar.');
-    } else if (window.quarto.has('baseado') || window.quarto.has('cogumelos')) {
-      window.quarto.say('Selecione um item no bolso e clique no pufe.');
-    } else if (travelling || lit) {
+    if ((travelling || lit) && !window.quarto.has('baseado') && !window.quarto.has('cogumelos')) {
       if (lit) puff = 1;
       window.quarto.say(thoughts[thought++ % thoughts.length]);
     } else {
-      window.quarto.say(empty[Math.min(tries++, empty.length - 1)]);
+      window.quarto.choose(bag, 'Pufe', empty[Math.min(tries++, empty.length - 1)], useOnBag);
     }
     touched(bag);
   });

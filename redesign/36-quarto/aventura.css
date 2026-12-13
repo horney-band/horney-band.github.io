@@ -21,13 +21,40 @@
 .bolso svg { width: 26px; rotate: -24deg; }
 .bolso img { width: 37px; pointer-events: none; }
 .bolso [data-item="baseado"] img { width: 41px; rotate: -32deg; }
-.bolso button[aria-pressed="true"] {
-  border-color: #fff1b6;
-  background: #733e37;
-  box-shadow: 0 0 0 3px var(--hot), 0 0 18px #ff955998;
-  translate: 0 -5px;
+html:has(.inventario[open]) { overflow: hidden; }
+.inventario {
+  width: min(92vw, 390px);
+  max-height: 94dvh;
+  padding: 7px;
+  border: 0;
+  background: transparent;
+  color: var(--paper);
+  font: bold 1rem/1.3 var(--type);
 }
-.room[data-usando] :is(.stage, #canto .palco, .sacada-cena) button { cursor: crosshair; }
+.inventario::backdrop { background: #09061799; }
+.inventario .scrap { padding: 16px 20px 6px; }
+.inventario h2 { font-size: 1.2em; color: #ffc181; }
+.inventario p { margin: 6px 0 12px; font-weight: normal; }
+.opcoes { display: flex; gap: 8px; }
+.opcoes button {
+  flex: 1;
+  display: grid;
+  grid-template-rows: 52px auto;
+  place-items: center;
+  padding: 6px;
+  border: 2px solid #87505b;
+  background: #100b1b99;
+  font-size: .9rem;
+}
+.opcoes button:is(:hover, :focus-visible) {
+  border-color: #ffc181;
+  background: #673944;
+  color: #fffbd3;
+}
+.opcoes svg { width: 54px; height: auto; rotate: -24deg; }
+.opcoes img { width: 68px; max-height: 52px; object-fit: contain; }
+.opcoes [data-item="baseado"] img { rotate: -24deg; }
+.inventario .back { display: flex; margin-left: auto; }
 .aviso {
   inset-inline: 0;
   bottom: calc(var(--chao) + 54px);
