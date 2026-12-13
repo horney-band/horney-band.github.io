@@ -191,7 +191,6 @@
     }
     quarto.take('baseado', cinza);
     esvaziar();
-    quarto.say('Baseado no bolso. Selecione o baseado e clique no pufe.');
   });
 
   room.addEventListener('troca', event => {

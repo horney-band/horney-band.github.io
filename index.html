@@ -26,17 +26,17 @@
   <meta name="twitter:image:alt" content="Logo amarelo da HORNEY sobre uma foto de Duda Maiolini cantando de frente para o público.">
   <link rel="icon" href="/redesign/assets/eye.png">
   <link rel="stylesheet" href="/redesign/36-quarto/style.css?v=estante">
-  <link rel="stylesheet" href="/redesign/36-quarto/aventura.css?v=equilibrio">
+  <link rel="stylesheet" href="/redesign/36-quarto/aventura.css?v=inventario">
   <link rel="stylesheet" href="/redesign/36-quarto/horkut.css">
   <link rel="stylesheet" href="/redesign/36-quarto/sacada.css?v=poster">
   <link rel="stylesheet" href="/redesign/36-quarto/canto.css">
   <script defer src="/redesign/assets/olho.js"></script>
   <script defer src="/redesign/assets/versos.js"></script>
   <script defer src="/redesign/36-quarto/script.js?v=inicio"></script>
-  <script defer src="/redesign/36-quarto/aventura.js?v=estante"></script>
+  <script defer src="/redesign/36-quarto/aventura.js?v=inventario"></script>
   <script defer src="/redesign/36-quarto/horkut.js?v=inicio"></script>
-  <script defer src="/redesign/36-quarto/sacada.js?v=inicio"></script>
-  <script defer src="/redesign/36-quarto/canto.js?v=inicio"></script>
+  <script defer src="/redesign/36-quarto/sacada.js?v=inventario"></script>
+  <script defer src="/redesign/36-quarto/canto.js?v=inventario"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -83,7 +83,7 @@
           <span class="abajur"></span><span class="tubo"></span>
         </div>
         <div role="group" aria-label="Objetos do quarto">
-          <button class="porta" type="button" aria-label="Porta da sacada">
+          <button class="porta" type="button" aria-label="Fechadura da porta da sacada" aria-haspopup="dialog">
             <svg class="cadeado" viewBox="0 0 10 12" shape-rendering="crispEdges" aria-hidden="true"><path class="arco" d="M2 6V3H3V2H7V3H8V6H7V3H3V6Z"/><path d="M1 6H9V12H1Z"/><path class="furo" d="M4 8H6V10H4Z"/></svg>
           </button>
           <button class="guitarra" type="button" aria-label="Guitarra"></button>
@@ -116,6 +116,14 @@
       <button class="pro-canto" type="button" aria-label="Ir pro canto do quarto"><svg aria-hidden="true"><use href="#ir"/></svg></button>
       <div class="bolso" role="group" aria-label="Bolso"></div>
       <p class="aviso" role="status"></p>
+      <dialog class="inventario" aria-labelledby="alvo" aria-describedby="pergunta">
+        <div class="scrap">
+          <h2 id="alvo"></h2>
+          <p id="pergunta" role="status"></p>
+          <div class="opcoes"></div>
+          <button class="back" type="button">Cancelar <span aria-hidden="true">×</span></button>
+        </div>
+      </dialog>
       <dialog class="album" aria-label="Fotos e lembranças de shows">
         <button type="button" class="fechar" aria-label="Guardar foto" autofocus>×</button>
         <img alt="">

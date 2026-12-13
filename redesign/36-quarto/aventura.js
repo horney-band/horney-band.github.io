@@ -7,6 +7,9 @@
   const door = part('.porta');
   const key = part('.chave');
   const pocket = part('.bolso');
+  const inventory = part('.inventario');
+  const options = part('.opcoes');
+  const question = part('#pergunta');
   const status = part('.aviso');
   const scenes = { sacada: part('#sacada'), canto: part('#canto') };
   const doors = { sacada: door, canto: part('.pro-canto') };
@@ -23,19 +26,19 @@
   const things = {
     chave: {
       name: 'Chave',
-      hint: 'Chave selecionada. Clique na porta da sacada.',
+      hint: 'Chave no bolso. Clique na fechadura da sacada.',
       target: '.porta',
       art: pixels('13 5', '<path fill="#e8b04a" d="M1 0h3v1H1zM0 1h2v1H0zM3 1h2v1H3zM0 2h1v1H0zM4 2h9v1H4zM0 3h2v1H0zM3 3h2v1H3zM1 4h3v1H1zM10 3h1v2h-1zM12 3h1v1h-1z"/><path fill="#fff3b0" d="M1 0h2v1H1zM0 1h1v1H0zM6 2h3v1H6z"/><path fill="#a8742c" d="M3 3h2v1H3zM2 4h2v1H2zM10 4h1v1h-1z"/>'),
     },
     cogumelos: {
       name: 'Cogumelos mágicos',
-      hint: 'Cogumelos selecionados. Clique no pufe.',
+      hint: 'Cogumelos no bolso. Clique no pufe.',
       target: '.pufe',
       art: illustration('cogumelos'),
     },
     baseado: {
       name: 'Baseado',
-      hint: 'Baseado selecionado. Clique no pufe.',
+      hint: 'Baseado no bolso. Clique no pufe.',
       target: '.pufe',
       art: illustration('baseado'),
     },
@@ -57,7 +60,6 @@
   const chords = ['022000', 'x32010', '320003', 'xx0232'];
 
   const items = new Map();
-  let selected;
   let quiet, audio, oracle = 0, strums = 0, keyFound = false;
 
   function hush() {
@@ -74,27 +76,27 @@
     quiet = setTimeout(hush, 2400 + text.length * 50);
   }
 
-  function select(item) {
-    items.get(selected)?.setAttribute('aria-pressed', 'false');
-    selected = item;
-    room.toggleAttribute('data-usando', !!item);
-    if (item) {
-      items.get(item).setAttribute('aria-pressed', 'true');
-      say(things[item].hint);
-    } else {
-      hush();
-    }
+  function choose(target, title, empty, apply) {
+    part('#alvo').textContent = title;
+    question.textContent = items.size ? 'O que usar do bolso?' : `Bolso vazio. ${empty}`;
+    options.onclick = event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      const { item } = button.dataset;
+      if (!target.matches(things[item].target)) {
+        question.textContent = 'Esse item não serve aqui.';
+        return;
+      }
+      inventory.close();
+      apply(item);
+    };
+    inventory.showModal();
   }
 
-  room.addEventListener('click', event => {
-    if (!selected) return;
-    if (!event.target.closest('.stage, #canto .palco, .sacada-cena')) return;
-    const target = event.target.closest('button, a, video');
-    if (!target) return select();
-    if (target.matches(things[selected].target) || target === door) return;
-    event.stopPropagation();
-    say('Não dá pra usar aqui. ' + things[selected].hint);
-  }, true);
+  inventory.querySelector('.back').addEventListener('click', () => inventory.close());
+  inventory.addEventListener('click', event => {
+    if (event.target === inventory) inventory.close();
+  });
 
   // `from` is optional: the thing flies from that element into the pocket.
   function take(item, from) {
@@ -104,12 +106,15 @@
     button.type = 'button';
     button.setAttribute('aria-label', name);
     button.dataset.item = item;
-    button.setAttribute('aria-pressed', 'false');
     if (typeof art === 'string') button.innerHTML = art;
     else button.append(art);
-    button.addEventListener('click', () => select(selected === item ? undefined : item));
+    button.addEventListener('click', () => say(things[item].hint));
     pocket.append(button);
-    items.set(item, button);
+    const option = button.cloneNode(true);
+    option.append(name);
+    options.append(option);
+    items.set(item, { button, option });
+    say(things[item].hint);
     if (!motion.matches) return;
     let start = 'scale(.2)';
     if (from) {
@@ -124,10 +129,10 @@
   }
 
   function use(item) {
-    if (selected !== item) return false;
-    select();
-    items.get(item).remove();
-    return items.delete(item);
+    const { button, option } = items.get(item);
+    button.remove();
+    option.remove();
+    items.delete(item);
   }
 
   function go(scene) {
@@ -263,22 +268,21 @@
     key.hidden = true;
     headphones.focus({ preventScroll: true });
     ting();
-    say('Chave no bolso. Selecione a chave e clique na porta.');
   });
 
   door.addEventListener('click', () => {
-    if (!door.classList.contains('destrancada')) {
-      if (!use('chave')) {
-        tone(92, .09, 'square', .05);
-        tone(80, .12, 'square', .05, .11);
-        say('A porta pra sacada está trancada. Encontre a chave.');
-        return;
-      }
+    if (door.classList.contains('destrancada')) return go('sacada');
+    tone(92, .09, 'square', .05);
+    tone(80, .12, 'square', .05, .11);
+    choose(door, 'Fechadura da sacada', 'Onde tá a chave?', item => {
+      use(item);
       door.classList.add('destrancada');
+      door.removeAttribute('aria-haspopup');
+      door.setAttribute('aria-label', 'Ir pra sacada');
       tone(1400, .03, 'square', .05);
       tone(700, .08, 'square', .06, .06);
-    }
-    go('sacada');
+      go('sacada');
+    });
   });
 
   doors.canto.addEventListener('click', () => go('canto'));
@@ -287,14 +291,12 @@
   });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || event.defaultPrevented || event.target.closest('dialog')) return;
-    if (selected) select();
-    else go('quarto');
+    go('quarto');
   });
 
   window.quarto = {
-    say, take, use, go,
+    say, take, use, choose, go,
     has: item => items.has(item),
     art: item => things[item].art,
-    get selected() { return selected; },
   };
 })();
